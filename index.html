@@ -268,6 +268,36 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .b.warn b{display:block;font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 .b.warn span{font-weight:700}
 .bsay.warn{background:#7A0F12;color:#fff;font-weight:800}
+
+/* Einstellungen */
+#settings .set{gap:18px}
+.pcard{background:#fff;border-radius:24px;padding:26px 20px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 0 0 1.5px #DCE9FF}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font:900 38px 'Nunito',sans-serif;box-shadow:0 0 0 5px var(--sky),0 0 0 7px var(--sun)}
+.pname{margin-top:16px;font-size:26px;font-weight:900;line-height:1.1}
+.pmail{margin-top:4px;color:#6A7BA6;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
+.tag{background:var(--sky);color:var(--navy);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
+.tag.s{background:var(--navy);color:#fff}
+.pedit{margin-top:18px;height:46px;font-size:15px;max-width:240px}
+.group{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1.5px #DCE9FF}
+.gt{padding:14px 18px 6px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#6A7BA6}
+.srow{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 18px;border:0;background:#fff;text-align:left;font:inherit;color:var(--navy);cursor:pointer;border-top:1px solid #EEF3FB}
+.gt+.srow{border-top:0}
+.srow:hover{background:#F7FAFF}
+.srow.static{cursor:default}.srow.static:hover{background:#fff}
+.srow>svg{width:20px;height:20px;color:#9AA8C7;flex:none}
+.si{width:36px;height:36px;border-radius:10px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex:none}
+.si svg{width:20px;height:20px}
+.st{flex:1;font-weight:800;font-size:16px;display:flex;flex-direction:column}
+.st small{font-weight:600;font-size:13px;color:#6A7BA6}
+.srow.danger .st{color:#B42323}.srow.danger .si{background:#FFE8E8;color:#B42323}
+.sw{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:16px;background:#D5DEEE;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.sw:checked{background:var(--navy)}.sw:checked::after{transform:translateX(20px)}
+.sw:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.flist{display:flex;flex-direction:column;gap:8px}
+.frow{background:#FFF1F1;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;color:#7A0F12}
+.frow small{display:block;font-size:12px;color:#B42323;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -362,7 +392,6 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
               <div class="clist" id="chatList"></div>
               <div class="dfoot">
                 <button class="ditem" id="openSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einstellungen</button>
-                <button class="ditem" id="editProf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mein Profil</button>
                 <button class="ditem" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Abmelden</button>
               </div>
             </aside>
@@ -414,8 +443,35 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
             </div>
           </section>
           <section class="view" id="settings">
-            <div class="sbar"><button class="back" id="closeSet" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2>Einstellungen</h2></div>
-            <div class="set">
+            <div class="sbar"><button class="back" id="closeSet" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2 id="setTitle">Einstellungen</h2></div>
+            <div class="set" id="setMain">
+              <div class="pcard">
+                <div class="avatar" id="pAv">?</div>
+                <div class="pname" id="pName">–</div>
+                <div class="pmail" id="pMail">–</div>
+                <div class="ptags" id="pTags"></div>
+                <button class="btn google pedit" id="pEdit" type="button">Profil bearbeiten</button>
+              </div>
+              <div class="group">
+                <div class="gt">App</div>
+                <label class="srow"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span><span class="st">Antworten vorlesen<small>Lumo liest am Whiteboard laut vor</small></span><input type="checkbox" class="sw" id="optSpeak"></label>
+                <label class="srow"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><span class="st">Startanimation<small>Splash beim Öffnen der App</small></span><input type="checkbox" class="sw" id="optSplash"></label>
+              </div>
+              <div class="group">
+                <div class="gt">Konto</div>
+                <button class="srow" type="button" id="setLogout"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="st">Abmelden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+                <button class="srow danger" type="button" id="delChats"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></span><span class="st">Alle Chats löschen<small id="delHint">Kann nicht rückgängig gemacht werden</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="group" id="devGroup" hidden>
+                <div class="gt">Entwickler</div>
+                <button class="srow" type="button" id="openDev"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span><span class="st">Entwicklereinstellungen<small>KI-Schlüssel, Kosten, Modell, Warnungen</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="group">
+                <div class="gt">Info</div>
+                <div class="srow static"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="st">Lumo Lernen<small>Version 0.9 · Beta</small></span></div>
+              </div>
+            </div>
+            <div class="set" id="setDev" hidden>
               <div class="box">
                 <h3>KI-Kosten</h3>
                 <div class="row"><span>Heute</span><span class="big" id="cToday">0,00 €</span></div>
@@ -446,6 +502,12 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
                 <h3>Umrechnung</h3>
                 <div class="field"><label for="rate">1 US-Dollar in Euro</label><input id="rate" type="number" min="0.1" max="5" step="0.01" inputmode="decimal"></div>
                 <p class="hint">Claude rechnet in Dollar ab. Hier stellst du den aktuellen Kurs ein.</p>
+              </div>
+            
+              <div class="box">
+                <h3>Sicherheitswarnungen</h3>
+                <div class="row"><span>Verdächtige Anfragen (7 Tage)</span><b id="fCount">0</b></div>
+                <div class="flist" id="fList"></div>
               </div>
             </div>
           </section>
@@ -513,6 +575,8 @@ function splash(){
   show('splash');app.offsetWidth;
   for(const id of views)$(id).style.transition='';
   const sp=$('splash');sp.classList.remove('on');sp.offsetWidth;sp.classList.add('on');
+  let noSplash=false;try{noSplash=localStorage.getItem('lumo-nosplash')==='1'}catch(e){}
+  if(noSplash){later(()=>{afterSplash()},250);return}
   later(flyStroke,reduce?300:1800);
 }
 
@@ -659,7 +723,7 @@ async function askClaude(messages,system,maxTokens){
 async function checkAdmin(uid){
   isAdmin=false;if(!sb)return;
   const{data}=await sb.from('app_admins').select('user_id').eq('user_id',uid).maybeSingle();
-  isAdmin=!!data;$('openSet').hidden=!isAdmin;
+  isAdmin=!!data;$('devGroup').hidden=!isAdmin;
 }
 async function renderSet(){
   if(!isAdmin||!sb)return;
@@ -698,8 +762,35 @@ $('m-haiku').addEventListener('click',()=>setConf({model:'haiku'}));
 $('m-sonnet').addEventListener('click',()=>setConf({model:'sonnet'}));
 $('limit').addEventListener('change',()=>{const v=parseFloat(String($('limit').value).replace(',','.'));setConf({daily_limit_eur:v>0?v:0})});
 $('rate').addEventListener('change',()=>{const v=parseFloat(String($('rate').value).replace(',','.'));if(v>0)setConf({usd_eur:v})});
-$('openSet').addEventListener('click',()=>{drawer(false);renderSet();show('settings')});
-$('closeSet').addEventListener('click',()=>show('main'));
+function setPage(dev){$('setMain').hidden=dev;$('setDev').hidden=!dev;$('setTitle').textContent=dev?'Entwickler':'Einstellungen';$('settings').scrollTop=0}
+$('openSet').addEventListener('click',()=>{drawer(false);setPage(false);renderProfile();show('settings')});
+$('closeSet').addEventListener('click',()=>{if(!$('setDev').hidden){setPage(false);return}show('main')});
+$('openDev').addEventListener('click',()=>{setPage(true);renderSet();renderFlags()});
+async function renderProfile(){
+  if(!sb)return;const{data}=await sb.auth.getUser();const u=data&&data.user;if(!u)return;
+  const n=(u.user_metadata&&(u.user_metadata.first_name||u.user_metadata.full_name||u.user_metadata.name))||u.email.split('@')[0];
+  $('pName').textContent=n;$('pMail').textContent=u.email;$('pAv').textContent=n.trim().charAt(0).toUpperCase();
+  const p=await loadProfile(),T=$('pTags');T.textContent='';
+  const tag=(t,strong)=>{const e=document.createElement('span');e.className='tag'+(strong?' s':'');e.textContent=t;T.appendChild(e)};
+  if(p){tag(p.klasse+'. Klasse',true);tag(p.schulform,true);tag(p.bundesland);tag(p.alter_jahre+' Jahre');(p.faecher||[]).forEach(f=>tag(f))}else tag('Noch kein Lernprofil');
+}
+$('pEdit').addEventListener('click',async()=>{const p=await loadProfile();openOnboard(p,()=>{renderProfile();show('settings')})});
+$('setLogout').addEventListener('click',()=>$('logout').click());
+let delArmed=false;
+$('delChats').addEventListener('click',async()=>{
+  if(!delArmed){delArmed=true;$('delHint').textContent='Nochmal tippen zum Bestätigen';setTimeout(()=>{delArmed=false;$('delHint').textContent='Kann nicht rückgängig gemacht werden'},4000);return}
+  delArmed=false;if(sb)await sb.from('chats').delete().eq('user_id',uid);chats=[];chat=null;renderList();renderMsgs();$('delHint').textContent='Alle Chats gelöscht';
+});
+try{$('optSplash').checked=localStorage.getItem('lumo-nosplash')!=='1'}catch(e){$('optSplash').checked=true}
+$('optSplash').addEventListener('change',()=>{try{localStorage.setItem('lumo-nosplash',$('optSplash').checked?'0':'1')}catch(e){}});
+async function renderFlags(){
+  const since=new Date(Date.now()-7*864e5).toISOString();
+  const{data}=await sb.from('security_flags').select('created_at,message,user_id').gte('created_at',since).order('created_at',{ascending:false}).limit(30);
+  $('fCount').textContent=(data||[]).length;const L=$('fList');L.textContent='';
+  if(!data||!data.length){const e=document.createElement('p');e.className='hint';e.textContent='Keine Warnungen. Alles ruhig.';L.appendChild(e);return}
+  for(const f of data){const r=document.createElement('div');r.className='frow';const t=document.createElement('small');t.textContent=new Date(f.created_at).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · Konto …'+String(f.user_id).slice(-6);const m=document.createElement('div');m.textContent=f.message;r.append(t,m);L.appendChild(r)}
+}
+
 
 let session=null;
 async function afterSplash(){
@@ -840,7 +931,7 @@ function renderMsgs(){
   for(const m of chat.msgs)bubble(m.role,m.content);
 }
 function startMain(user){
-  uid=user&&user.id?user.id:'gast';$('openSet').hidden=true;checkAdmin(uid);chat=null;renderMsgs();loadChats();panel('pChat','Chat');show('main');
+  uid=user&&user.id?user.id:'gast';$('devGroup').hidden=true;checkAdmin(uid);chat=null;renderMsgs();loadChats();panel('pChat','Chat');show('main');
 }
 const ta=$('ask');
 ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px'});
@@ -1079,9 +1170,10 @@ function speak(text){
   stopSpeak();const clean=text.replace(/```[\s\S]*?```/g,'').replace(/\*\*/g,'').replace(/^\s*[-•]\s+/gm,'').trim();if(!clean)return;
   const u=new SpeechSynthesisUtterance(clean);u.lang='de-DE';if(voice)u.voice=voice;u.rate=1.02;u.pitch=1.05;speechSynthesis.speak(u);
 }
-function setSpk(on){$('spk').classList.toggle('on',on);$('spk').setAttribute('aria-pressed',on);try{localStorage.setItem('lumo-spk',on?'1':'0')}catch(e){}if(!on)stopSpeak()}
+function setSpk(on){$('spk').classList.toggle('on',on);if($('optSpeak'))$('optSpeak').checked=on;$('spk').setAttribute('aria-pressed',on);try{localStorage.setItem('lumo-spk',on?'1':'0')}catch(e){}if(!on)stopSpeak()}
 try{setSpk(localStorage.getItem('lumo-spk')==='1')}catch(e){}
 $('spk').addEventListener('click',()=>setSpk(!$('spk').classList.contains('on')));
+$('optSpeak').addEventListener('change',()=>setSpk($('optSpeak').checked));
 attachMic($('micChat'),$('ask'),null);
 attachMic($('micBoard'),$('bask'),()=>$('bform').requestSubmit());
 $('lookBtn').addEventListener('click',()=>{$('bask').value='Schau dir an, was ich auf das Whiteboard gezeichnet oder geschrieben habe, und hilf mir dabei.';$('bform').requestSubmit()});
@@ -1116,7 +1208,7 @@ $('bform').addEventListener('submit',async e=>{
   bbusy=false;$('bsend').disabled=false;
 });
 
-$('editProf').addEventListener('click',async()=>{drawer(false);const p=await loadProfile();openOnboard(p,()=>show('main'))});
+
 $('restart').addEventListener('click',splash);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 layout();
