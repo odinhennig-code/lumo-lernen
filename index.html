@@ -364,7 +364,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
                   <form class="bform" id="bform">
                     <button type="button" class="mic" id="micBoard" aria-label="Mit Lumo sprechen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
                     <input id="bask" autocomplete="off" placeholder="Sag Lumo, was er zeichnen soll …" aria-label="Nachricht an Lumo">
-                    <button type="button" class="spk on" id="spk" aria-label="Vorlesen an oder aus" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+                    <button type="button" class="spk" id="spk" aria-label="Vorlesen an oder aus" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
                     <button class="send small" id="bsend" aria-label="Senden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
                   </form>
                 </div>
@@ -716,11 +716,13 @@ function openOnboard(existing,done){
 async function loadProfile(){if(!sb)return null;const{data}=await sb.from('profiles').select('*').maybeSingle();return data||null}
 
 /* ---------- Hauptbildschirm: Menü, Chats, Whiteboard ---------- */
+const extractSvg=a=>{const m=a.match(/<svg[\s\S]*?<\/svg>/i);return m?m[0]:null};
+const stripCode=a=>a.replace(/```svg[\s\S]*?(```|$)/gi,'').replace(/<svg[\s\S]*?(<\/svg>|$)/gi,'').replace(/```\w*/g,'').replace(/\*\*/g,'').trim();
 const OFF_TXT='Das ist kein Schulthema. Frag mich etwas zur Schule, dann helfe ich dir gern!';
 const SYS=['Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Schüler der 1. bis 10. Klasse in Deutschland. Antworte immer auf Deutsch.',
 'STIL: Sehr kurz und übersichtlich. HÖCHSTENS 60 WÖRTER pro Antwort (ohne Zeichnung). Lieber eine kurze Liste mit "- " als lange Absätze. Begrüßung nur ein kurzer Satz. Einfache Wörter, passend zum Alter. Keine langen Einleitungen, keine Wiederholungen. Erkläre Schritt für Schritt und stelle am Ende höchstens eine kurze Rückfrage, damit das Kind mitdenkt. Löse Hausaufgaben nicht einfach komplett, sondern hilf beim Lösen.',
 'FORMAT: Kein Markdown außer "- " für Listen und **fett** für ein wichtiges Wort.',
-'ZEICHNEN: Wenn jemand dich bittet, etwas zu zeichnen, zu malen, zu skizzieren oder zu veranschaulichen (oder eine Zeichnung beim Erklären wirklich hilft), dann zeichne es als SVG. Schreibe erst einen kurzen Satz, dann genau einen Block: ```svg ... ```. Regeln für das SVG: viewBox="0 0 400 300", keine width/height, weißer Hintergrund, klare Formen, kräftige Farben (Dunkelblau #0E1E4A, Blau #3D7BF7, Gelb #FFC23D, Grün #2BB673, Rot #E5484D), Beschriftungen mit font-family="Nunito, Arial" und font-size mindestens 16. Kein Script, keine Bilder von außen, keine Links. Halte die Zeichnung einfach (unter 60 Elementen).'].join('\n');
+'ZEICHNEN: Wenn jemand dich bittet, etwas zu zeichnen, zu malen, zu skizzieren oder zu veranschaulichen (oder eine Zeichnung beim Erklären wirklich hilft), dann zeichne es als SVG. Schreibe erst einen kurzen Satz, dann genau einen Block: ```svg ... ```. Regeln für das SVG: viewBox="0 0 400 300", keine width/height, weißer Hintergrund, klare Formen, kräftige Farben (Dunkelblau #0E1E4A, Blau #3D7BF7, Gelb #FFC23D, Grün #2BB673, Rot #E5484D), Beschriftungen mit font-family="Nunito, Arial" und font-size mindestens 16. Kein Script, keine Bilder von außen, keine Links. Halte die Zeichnung einfach (höchstens 30 Elemente) und schließe sie immer mit </svg> und ``` ab.'].join('\n');
 
 let uid='gast',chats=[],chat=null,busy=false;
 /* Chats liegen in Supabase: auf jedem Gerät gleich */
@@ -771,7 +773,8 @@ function bubble(role,text,cls){
   const d=document.createElement('div');d.className='b '+(role==='user'?'u':'a')+(cls?' '+cls:'');
   if(role!=='user'&&!cls&&/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(text.trim())){d.classList.add('off');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';const sp=document.createElement('span');sp.textContent=OFF_TXT;d.appendChild(sp)}
   else if(role==='user'||cls){d.textContent=text}else{
-    const segs=text.split(/```svg\s*([\s\S]*?)```/);
+    const norm=text.replace(/```svg\s*/gi,'').replace(/```\w*/g,'').replace(/<svg(?![\s\S]*<\/svg>)[\s\S]*$/i,'');
+    const segs=norm.split(/(<svg[\s\S]*?<\/svg>)/i);
     segs.forEach((seg,i)=>{
       if(i%2){const ok=svgSafe(seg);if(!ok)return;const fig=document.createElement('figure');fig.className='draw';
         const img=document.createElement('img');img.alt='Zeichnung von Lumo';img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ok);
@@ -913,25 +916,35 @@ function speak(text){
   stopSpeak();const clean=text.replace(/```[\s\S]*?```/g,'').replace(/\*\*/g,'').replace(/^\s*[-•]\s+/gm,'').trim();if(!clean)return;
   const u=new SpeechSynthesisUtterance(clean);u.lang='de-DE';if(voice)u.voice=voice;u.rate=1.02;u.pitch=1.05;speechSynthesis.speak(u);
 }
-$('spk').addEventListener('click',()=>{const on=!$('spk').classList.contains('on');$('spk').classList.toggle('on',on);$('spk').setAttribute('aria-pressed',on);if(!on)stopSpeak()});
+function setSpk(on){$('spk').classList.toggle('on',on);$('spk').setAttribute('aria-pressed',on);try{localStorage.setItem('lumo-spk',on?'1':'0')}catch(e){}if(!on)stopSpeak()}
+try{setSpk(localStorage.getItem('lumo-spk')==='1')}catch(e){}
+$('spk').addEventListener('click',()=>setSpk(!$('spk').classList.contains('on')));
 attachMic($('micChat'),$('ask'),null);
 attachMic($('micBoard'),$('bask'),()=>$('bform').requestSubmit());
 
+function boardImage(){
+  if(!cv.width||!cv.height)return null;
+  const w=Math.min(800,cv.width),h=Math.round(cv.height*w/cv.width),c=document.createElement('canvas');c.width=w;c.height=h;
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(cv,0,0,w,h);
+  return c.toDataURL('image/jpeg',0.7).split(',')[1];
+}
 /* Mini-Chat am Whiteboard: Lumo antwortet kurz, spricht und zeichnet mit */
-const BOARD_SYS=SYS+'\nWHITEBOARD: Du bist gerade am Whiteboard. Antworte in höchstens 2 kurzen Sätzen, weil deine Antwort vorgelesen wird. Wenn eine Zeichnung hilft oder gewünscht ist, füge einen ```svg``` Block hinzu, den du dann selbst aufs Whiteboard zeichnest. Zeichne vor allem mit Linien (stroke) wie mit einem Stift und nur wenige Flächen.';
+const BOARD_SYS=SYS+'\nWHITEBOARD: Du bist gerade am Whiteboard und bekommst ein Bild davon, was gerade darauf steht (auch was das Kind selbst geschrieben oder gemalt hat). Beziehe dich darauf, z. B. auf eine Rechnung, die dort steht. Antworte in höchstens 2 kurzen Sätzen, weil deine Antwort vorgelesen wird. Wenn eine Zeichnung hilft oder gewünscht ist, füge einen ```svg``` Block hinzu, den du dann selbst aufs Whiteboard zeichnest. Zeichne vor allem mit Linien (stroke) wie mit einem Stift und nur wenige Flächen.';
 let boardMsgs=[],bbusy=false;
 $('bform').addEventListener('submit',async e=>{
   e.preventDefault();const t=$('bask').value.trim();if(!t||bbusy)return;
   bbusy=true;$('bsend').disabled=true;$('bask').value='';
   boardMsgs.push({role:'user',content:t});boardMsgs=boardMsgs.slice(-8);
-  const say=$('bsay');say.hidden=false;say.textContent='Lumo denkt nach …';
+  const say=$('bsay');say.hidden=false;say.textContent='Lumo schaut aufs Whiteboard …';
   try{
-    const a=await askClaude(context(boardMsgs),BOARD_SYS,1500);
-    boardMsgs.push({role:'assistant',content:a});
+    const msgs=context(boardMsgs),img=boardImage();
+    if(img){const lastM=msgs[msgs.length-1];lastM.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:lastM.content}]}
+    const a=await askClaude(msgs,BOARD_SYS,1800);
+    boardMsgs.push({role:'assistant',content:stripCode(a)||'(Zeichnung)'});
     if(/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(a.trim())){say.textContent=OFF_TXT;speak(OFF_TXT);bbusy=false;$('bsend').disabled=false;return}
-    const txt=a.replace(/```svg[\s\S]*?```/g,'').replace(/\*\*/g,'').trim();say.textContent=txt||'Schau mal aufs Whiteboard!';
+    const txt=stripCode(a);say.textContent=txt||'Schau mal aufs Whiteboard!';
     speak(txt);
-    const m=a.match(/```svg\s*([\s\S]*?)```/);if(m){const ok=svgSafe(m[1]);if(ok)lumoDraw(ok)}
+    const sv=extractSvg(a);if(sv){const ok=svgSafe(sv);if(ok)lumoDraw(ok)}
   }catch(err){say.textContent=err.message}
   bbusy=false;$('bsend').disabled=false;
 });
