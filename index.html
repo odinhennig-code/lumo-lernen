@@ -570,7 +570,7 @@ async function setConf(patch){const{error}=await sb.from('app_config').update({.
 const msg=(t,ok)=>{$('kMsg').textContent=t;$('kMsg').className='msg '+(ok?'ok':'bad')};
 $('kSave').addEventListener('click',async()=>{
   const v=$('key').value.trim(),days=Math.max(1,parseInt($('days').value,10)||7);
-  if(!/^sk-ant-/.test(v)){msg('Das sieht nicht nach einem Claude-Schlüssel aus. Er beginnt mit sk-ant-.',false);return}
+  if(v.length<20||/\s/.test(v)){msg('Bitte füge den ganzen Schlüssel ohne Leerzeichen ein.',false);return}
   if(await setConf({claude_key:v,key_expires:new Date(Date.now()+days*864e5).toISOString()})){$('key').value='';msg('Schlüssel gespeichert. Er gilt jetzt für die ganze App.',true)}
 });
 $('kTest').addEventListener('click',async()=>{
