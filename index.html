@@ -130,6 +130,62 @@ body.solo .app{position:fixed}
 .bars em{font-style:normal;font-size:11px;font-weight:700;color:#6A7BA6}
 .msg{font-size:14px;font-weight:700;margin:0;min-height:0}
 .msg.ok{color:#18794E}.msg.bad{color:#C42B2B}
+
+/* Hauptbildschirm */
+#main{background:#fff;flex-direction:row;align-items:stretch;justify-content:flex-start}
+.pane{flex:1;display:flex;flex-direction:column;min-width:0;position:relative;background:#fff}
+.top{height:64px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1.5px solid #EEF3FB}
+.ttl{flex:1;text-align:center;font-weight:900;font-size:18px}
+.ib,.ib-sp{width:44px;height:44px;flex:none}
+.ib{border:0;border-radius:12px;background:transparent;display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.ib:hover{background:var(--sky)}
+.ib svg{width:24px;height:24px}
+.drawer{position:absolute;left:0;top:0;bottom:0;width:min(300px,84%);background:var(--sky);z-index:8;display:flex;flex-direction:column;padding:12px;gap:4px;transform:translateX(-102%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none;box-shadow:8px 0 30px rgba(14,30,74,.15)}
+.scrim{position:absolute;inset:0;background:rgba(14,30,74,.25);z-index:7;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.app.wide .drawer{position:relative;transform:none;box-shadow:none;width:280px;flex:none;border-right:1.5px solid #DCE9FF}
+.app.wide .scrim,.app.wide #openDrawer,.app.wide #closeDrawer{display:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 10px}
+.logo.mini{--s:34px}
+.ditem{display:flex;align-items:center;gap:12px;width:100%;height:48px;border:0;background:transparent;border-radius:12px;padding:0 12px;font-weight:800;font-size:16px;color:var(--navy);text-align:left}
+.ditem svg{width:22px;height:22px;flex:none}
+.ditem:hover,.citem:hover{background:rgba(255,255,255,.7)}
+.ditem[aria-current=true]{background:#fff}
+.dsep{height:1.5px;background:var(--sky2);margin:10px 6px}
+.chead{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 6px 12px;font-size:13px;font-weight:900;color:#6A7BA6;letter-spacing:.04em}
+.newc{display:flex;align-items:center;gap:4px;border:0;background:#fff;border-radius:10px;height:32px;padding:0 10px;font-weight:800;font-size:14px;color:var(--navy)}
+.newc svg{width:16px;height:16px}
+.clist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.citem{border:0;background:transparent;text-align:left;border-radius:10px;padding:10px 12px;font-weight:700;font-size:15px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.citem[aria-current=true]{background:#fff}
+.cempty{font-size:14px;color:#6A7BA6;padding:6px 12px}
+.dfoot{border-top:1.5px solid var(--sky2);padding-top:8px;margin-top:6px}
+.panel{display:none;flex:1;flex-direction:column;min-height:0}
+.panel.on{display:flex}
+.msgs{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:12px}
+.msgs .hi{margin:auto;text-align:center;color:#6A7BA6;display:flex;flex-direction:column;align-items:center;gap:14px;font-weight:700}
+.msgs .hi .logo{--s:56px}
+.b{max-width:min(82%,640px);padding:12px 16px;border-radius:20px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.b.u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:6px}
+.b.a{align-self:flex-start;background:var(--sky);color:var(--navy);border-bottom-left-radius:6px}
+.b.err{background:#FFF1F1;color:#B42323}
+.dots{display:flex;gap:5px;padding:16px 18px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#6A7BA6;animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.composer{display:flex;align-items:flex-end;gap:10px;margin:8px 12px 14px;padding:8px 8px 8px 16px;background:#fff;border-radius:26px;box-shadow:0 0 0 1.5px var(--sky2),0 6px 20px rgba(14,30,74,.06)}
+.composer textarea{flex:1;border:0;outline:0;resize:none;font:600 16px/1.45 'Nunito',sans-serif;color:var(--navy);padding:9px 0;max-height:140px;background:transparent}
+.send{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
+.send svg{width:22px;height:22px}
+.send:disabled{opacity:.35}
+.tools{display:flex;gap:8px;padding:10px 12px;border-bottom:1.5px solid #EEF3FB;flex-wrap:wrap}
+.tool{width:44px;height:44px;border:0;border-radius:12px;background:var(--sky);display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.tool i{width:18px;height:18px;border-radius:50%;display:block}
+.tool svg{width:22px;height:22px}
+.tool.on{box-shadow:0 0 0 2.5px var(--navy)}
+#board{flex:1;width:100%;touch-action:none;cursor:crosshair;display:block;min-height:0}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;color:#6A7BA6;font-weight:700;font-size:17px}
 </style>
 </head>
 <body>
@@ -192,14 +248,45 @@ body.solo .app{position:fixed}
           </section>
 
           <section class="view" id="done">
-            <button class="gear" id="openSet" aria-label="Einstellungen öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
             <div class="logo" role="img" aria-label="Lumo Lernen">
               <div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div>
               <svg class="line" viewBox="0 0 330 30" preserveAspectRatio="none" aria-hidden="true"><path d="M8 18 C80 7 190 5 322 14"/></svg>
             </div>
             <h2 id="hello">Willkommen!</h2>
             <p id="doneTxt">Dein Konto ist fertig.</p>
-            <button class="btn google" id="logout" type="button" style="max-width:220px;margin-top:24px">Abmelden</button>
+          </section>
+
+          <section class="view" id="main">
+            <aside class="drawer" id="drawer" aria-label="Menü">
+              <div class="dhead"><div class="logo mini" aria-label="Lumo"><div class="word">lum<span class="o"></span></div></div><button class="ib" id="closeDrawer" aria-label="Menü schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+              <nav class="dnav">
+                <button class="ditem" id="goBoard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 12l3-3 2 2 4-4"/></svg>Whiteboard</button>
+                <button class="ditem" id="goMore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Weitere Optionen</button>
+              </nav>
+              <div class="dsep"></div>
+              <div class="chead"><span>Chats</span><button class="newc" id="newChat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Neu</button></div>
+              <div class="clist" id="chatList"></div>
+              <div class="dfoot">
+                <button class="ditem" id="openSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einstellungen</button>
+                <button class="ditem" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Abmelden</button>
+              </div>
+            </aside>
+            <div class="scrim" id="scrim"></div>
+            <div class="pane">
+              <header class="top"><button class="ib" id="openDrawer" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="ttl" id="paneTitle">Chat</div><span class="ib-sp"></span></header>
+              <div class="panel on" id="pChat">
+                <div class="msgs" id="msgs"></div>
+                <form class="composer" id="composer">
+                  <textarea id="ask" rows="1" placeholder="Frag Lumo etwas …" aria-label="Nachricht an Lumo"></textarea>
+                  <button class="send" id="sendBtn" aria-label="Senden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                </form>
+              </div>
+              <div class="panel" id="pBoard">
+                <div class="tools"><button class="tool on" data-c="#0E1E4A" aria-label="Stift dunkelblau"><i style="background:#0E1E4A"></i></button><button class="tool" data-c="#3D7BF7" aria-label="Stift blau"><i style="background:#3D7BF7"></i></button><button class="tool" data-c="#E8A400" aria-label="Stift gelb"><i style="background:#FFC23D"></i></button><button class="tool" data-c="erase" aria-label="Radierer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4-4L14 6l6 6-9 9H7z"/><path d="M21 21H7"/></svg></button><button class="tool" id="clearBoard" aria-label="Alles löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>
+                <canvas id="board"></canvas>
+              </div>
+              <div class="panel" id="pMore"><div class="empty"><p>Hier ist noch nichts.</p></div></div>
+            </div>
           </section>
           <section class="view" id="settings">
             <div class="sbar"><button class="back" id="closeSet" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2>Einstellungen</h2></div>
@@ -258,6 +345,7 @@ try{const s=JSON.parse(localStorage.getItem('lumo-dev')||'{}');if(D[s.d])cur=s.d
 const solo=()=>window.innerWidth<700;
 function size(){
   const W=app.clientWidth,H=app.clientHeight;
+  app.classList.toggle('wide',W>=900);
   $('splashLogo').style.setProperty('--s',Math.round(Math.min(W*0.3,H*0.2,170))+'px');
   $('ringWrap').style.setProperty('--r',Math.round(Math.min(W*0.7,H*0.45,340)));
 }
@@ -284,7 +372,7 @@ const ro=new ResizeObserver(layout);ro.observe(stage);
 window.addEventListener('resize',layout);
 
 /* ---------- App-Ablauf ---------- */
-const views=['splash','signup','loading','done','settings'];
+const views=['splash','signup','loading','done','main','settings'];
 function show(v){for(const id of views)$(id).classList.toggle('on',id===v)}
 let timers=[],raf=0;
 const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
@@ -371,7 +459,7 @@ function splashAt(fx,cx,cy){
     core.style.transform='translate('+(cx-30)+'px,'+(cy-30)+'px) scale('+cs+')';
     for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.vx*=.985;p.life-=.022;
       p.el.style.transform='translate('+(p.x-p.sz/2)+'px,'+(p.y-p.sz/2)+'px) scale('+Math.max(0,p.life)+')'}
-    if(!shown&&t>.55){shown=true;$('form').reset();clearErrs();$('fMsg').textContent='';if(session){$('logout').hidden=false;$('openSet').hidden=false;welcome(session.user)}else show('signup')}
+    if(!shown&&t>.55){shown=true;$('form').reset();clearErrs();$('fMsg').textContent='';if(session){welcome(session.user)}else show('signup')}
     if(t<1)raf=requestAnimationFrame(step);else{fx.style.transition='opacity .4s';fx.style.opacity='0';later(()=>fx.remove(),450)}
   }
   raf=requestAnimationFrame(step);
@@ -414,7 +502,7 @@ function fail(t){show('signup');$('fMsg').textContent=t}
 const de=m=>/already registered|already exists/i.test(m)?'Mit dieser E-Mail gibt es schon ein Konto. Melde dich an.':/Invalid login/i.test(m)?'E-Mail oder Passwort stimmt nicht.':/Email not confirmed/i.test(m)?'Bitte bestätige zuerst deine E-Mail.':/rate limit/i.test(m)?'Zu viele Versuche. Warte kurz und versuch es nochmal.':m;
 function welcome(user){
   const n=(user&&user.user_metadata&&(user.user_metadata.first_name||user.user_metadata.given_name||user.user_metadata.name))||'';
-  $('hello').textContent=n?'Willkommen, '+n.split(' ')[0]+'!':'Willkommen!';$('doneTxt').textContent='Du bist angemeldet.';show('done');
+  startMain(user);
 }
 async function auth(name,mail,pw){
   $('fMsg').textContent='';
@@ -424,8 +512,8 @@ async function auth(name,mail,pw){
     mode==='login'?sb.auth.signInWithPassword({email:mail,password:pw}):sb.auth.signUp({email:mail,password:pw,options:{data:{first_name:name},emailRedirectTo:location.origin+location.pathname}}),
     wait(1800)]);
   if(res.error)return fail(de(res.error.message));
-  if(!res.data.session){$('hello').textContent='Fast geschafft, '+name+'!';$('doneTxt').textContent='Wir haben dir eine E-Mail geschickt. Tippe auf den Link darin, dann ist dein Konto fertig.';$('logout').hidden=true;$('openSet').hidden=true;show('done');return}
-  $('logout').hidden=false;$('openSet').hidden=false;welcome(res.data.user);
+  if(!res.data.session){$('hello').textContent='Fast geschafft, '+name+'!';$('doneTxt').textContent='Wir haben dir eine E-Mail geschickt. Tippe auf den Link darin, dann ist dein Konto fertig.';show('done');return}
+  welcome(res.data.user);
 }
 $('logout').addEventListener('click',async()=>{if(sb)await sb.auth.signOut();splash()});
 
@@ -485,11 +573,72 @@ $('m-haiku').addEventListener('click',()=>{const c=cfg();c.model='haiku';AI.save
 $('m-sonnet').addEventListener('click',()=>{const c=cfg();c.model='sonnet';AI.save(c);renderSet()});
 $('limit').addEventListener('change',()=>{const c=cfg();const v=parseFloat(String($('limit').value).replace(',','.'));c.limit=v>0?v:0;AI.save(c)});
 $('rate').addEventListener('change',()=>{const c=cfg();const v=parseFloat(String($('rate').value).replace(',','.'));if(v>0)c.rate=v;AI.save(c);renderSet()});
-$('openSet').addEventListener('click',()=>{renderSet();show('settings')});
-$('closeSet').addEventListener('click',()=>show('done'));
+$('openSet').addEventListener('click',()=>{drawer(false);renderSet();show('settings')});
+$('closeSet').addEventListener('click',()=>show('main'));
 
 let session=null;
 if(sb){sb.auth.getSession().then(r=>{session=r.data.session});sb.auth.onAuthStateChange((ev,se)=>{session=se})}
+
+/* ---------- Hauptbildschirm: Menü, Chats, Whiteboard ---------- */
+const SYS='Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Schüler der 1. bis 10. Klasse (Haupt-, Realschule, Gymnasium) in Deutschland. Antworte auf Deutsch, kurz und klar, passend zum Alter. Erkläre Schritt für Schritt und rege zum Mitdenken an, statt Hausaufgaben einfach komplett zu lösen. Nutze kein Markdown außer einfachen Aufzählungen.';
+let uid='gast',chats=[],chat=null,busy=false;
+const ck=()=> 'lumo-chats-'+uid;
+const loadChats=()=>{try{chats=JSON.parse(localStorage.getItem(ck())||'[]')}catch(e){chats=[]}};
+const saveChats=()=>{try{localStorage.setItem(ck(),JSON.stringify(chats.slice(0,50)))}catch(e){}};
+function drawer(o){$('drawer').classList.toggle('open',o);$('scrim').classList.toggle('on',o)}
+$('openDrawer').addEventListener('click',()=>drawer(true));
+$('closeDrawer').addEventListener('click',()=>drawer(false));
+$('scrim').addEventListener('click',()=>drawer(false));
+function panel(id,title){for(const p of['pChat','pBoard','pMore'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
+  $('goBoard').setAttribute('aria-current',id==='pBoard');$('goMore').setAttribute('aria-current',id==='pMore');
+  if(id==='pBoard')fitBoard();renderList();drawer(false)}
+$('goBoard').addEventListener('click',()=>panel('pBoard','Whiteboard'));
+$('goMore').addEventListener('click',()=>panel('pMore','Weitere Optionen'));
+$('newChat').addEventListener('click',()=>{chat=null;renderMsgs();panel('pChat','Neuer Chat');$('ask').focus()});
+function renderList(){
+  const L=$('chatList');L.textContent='';
+  if(!chats.length){const e=document.createElement('div');e.className='cempty';e.textContent='Noch keine Chats';L.appendChild(e);return}
+  for(const c of chats){const b=document.createElement('button');b.className='citem';b.textContent=c.title;
+    b.setAttribute('aria-current',!!(chat&&chat.id===c.id&&$('pChat').classList.contains('on')));
+    b.addEventListener('click',()=>{chat=c;renderMsgs();panel('pChat',c.title)});L.appendChild(b)}
+}
+function bubble(role,text,cls){const d=document.createElement('div');d.className='b '+(role==='user'?'u':'a')+(cls?' '+cls:'');d.textContent=text;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
+function renderMsgs(){
+  const M=$('msgs');M.textContent='';
+  if(!chat||!chat.msgs.length){M.innerHTML='<div class="hi"><div class="logo"><div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div></div>Was möchtest du heute lernen?</div>';return}
+  for(const m of chat.msgs)bubble(m.role,m.content);
+}
+function startMain(user){
+  uid=user&&user.id?user.id:'gast';loadChats();chat=null;renderMsgs();panel('pChat','Chat');show('main');
+}
+const ta=$('ask');
+ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px'});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('composer').requestSubmit()}});
+$('composer').addEventListener('submit',async e=>{
+  e.preventDefault();const t=ta.value.trim();if(!t||busy)return;
+  if(!chat){chat={id:Date.now().toString(36),title:t.slice(0,40),msgs:[]};chats.unshift(chat);$('msgs').textContent='';}
+  chat.msgs.push({role:'user',content:t});bubble('user',t);ta.value='';ta.style.height='auto';saveChats();renderList();$('paneTitle').textContent=chat.title;
+  busy=true;$('sendBtn').disabled=true;
+  const dots=document.createElement('div');dots.className='b a dots';dots.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(dots);$('msgs').scrollTop=1e9;
+  try{
+    const ctx=chat.msgs.slice(-10);
+    const a=await askClaude(ctx,SYS,700);
+    dots.remove();chat.msgs.push({role:'assistant',content:a});bubble('assistant',a);saveChats();
+  }catch(err){dots.remove();chat.msgs.pop();saveChats();
+    bubble('assistant',/Kein Claude-Schlüssel/.test(err.message)?'Ich kann noch nicht antworten: Trag zuerst in den Einstellungen einen Claude-Schlüssel ein.':err.message,'err')}
+  busy=false;$('sendBtn').disabled=false;
+});
+/* Whiteboard */
+const cv=$('board'),cx=cv.getContext('2d');let pen='#0E1E4A',drawing=false,last=null,snap=null;
+function fitBoard(){const r=cv.getBoundingClientRect(),k=app.getBoundingClientRect().width/app.clientWidth||1,w=Math.round(r.width/k),h=Math.round(r.height/k);if(!w||!h)return;
+  if(cv.width&&cv.height)snap=cx.getImageData(0,0,cv.width,cv.height);cv.width=w*2;cv.height=h*2;cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);if(snap)cx.putImageData(snap,0,0)}
+function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]}
+cv.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);cx.lineCap=cx.lineJoin='round';cx.strokeStyle=pen==='erase'?'#fff':pen;cx.lineWidth=pen==='erase'?40:6;cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(p[0],p[1]);cx.stroke();last=p});
+cv.addEventListener('pointerup',()=>drawing=false);cv.addEventListener('pointercancel',()=>drawing=false);
+document.querySelectorAll('.tool[data-c]').forEach(b=>b.addEventListener('click',()=>{pen=b.dataset.c;document.querySelectorAll('.tool[data-c]').forEach(x=>x.classList.toggle('on',x===b))}));
+$('clearBoard').addEventListener('click',()=>{cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)});
+
 $('restart').addEventListener('click',splash);
 layout();
 splash();
