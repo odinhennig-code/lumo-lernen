@@ -761,8 +761,11 @@ function renderList(){
 function inlineFmt(el,line){const parts=line.split(/\*\*(.+?)\*\*/g);parts.forEach((p,i)=>{if(i%2){const b=document.createElement('b');b.textContent=p;el.appendChild(b)}else if(p)el.appendChild(document.createTextNode(p))})}
 function svgSafe(src){
   if(!/^<svg[\s>]/i.test(src.trim()))return null;
-  const doc=new DOMParser().parseFromString(src,'image/svg+xml');const svg=doc.documentElement;
-  if(!svg||svg.nodeName.toLowerCase()!=='svg'||doc.querySelector('parsererror'))return null;
+  let doc=new DOMParser().parseFromString(src,'image/svg+xml'),svg=doc.documentElement;
+  if(!svg||svg.nodeName.toLowerCase()!=='svg'||doc.querySelector('parsererror')){
+    /* KI-Zeichnungen sind manchmal nicht ganz sauber (z. B. ein & im Text): tolerant lesen */
+    const h=new DOMParser().parseFromString(src,'text/html');svg=h.querySelector('svg');if(!svg)return null;
+  }
   svg.querySelectorAll('script,foreignObject,image,a,iframe,use[href^="http"]').forEach(n=>n.remove());
   svg.querySelectorAll('*').forEach(n=>{for(const at of[...n.attributes])if(/^on/i.test(at.name)||/javascript:/i.test(at.value))n.removeAttribute(at.name)});
   if(!svg.getAttribute('viewBox'))svg.setAttribute('viewBox','0 0 400 300');
@@ -809,7 +812,7 @@ $('composer').addEventListener('submit',async e=>{
   const dots=document.createElement('div');dots.className='b a dots';dots.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(dots);$('msgs').scrollTop=1e9;
   try{
     const want=/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich/i.test(t);
-    const a=await askClaude(context(c.msgs),SYS,want?1500:450);
+    const a=await askClaude(context(c.msgs),SYS,want?2500:450);
     dots.remove();c.msgs.push({role:'assistant',content:a});if(chat===c)bubble('assistant',a);await saveChat(c);
   }catch(err){dots.remove();if(chat===c)bubble('assistant',err.message,'err')}
   busy=false;$('sendBtn').disabled=false;
@@ -939,12 +942,13 @@ $('bform').addEventListener('submit',async e=>{
   try{
     const msgs=context(boardMsgs),img=boardImage();
     if(img){const lastM=msgs[msgs.length-1];lastM.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:lastM.content}]}
-    const a=await askClaude(msgs,BOARD_SYS,1800);
+    const a=await askClaude(msgs,BOARD_SYS,2500);
     boardMsgs.push({role:'assistant',content:stripCode(a)||'(Zeichnung)'});
     if(/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(a.trim())){say.textContent=OFF_TXT;speak(OFF_TXT);bbusy=false;$('bsend').disabled=false;return}
     const txt=stripCode(a);say.textContent=txt||'Schau mal aufs Whiteboard!';
     speak(txt);
-    const sv=extractSvg(a);if(sv){const ok=svgSafe(sv);if(ok)lumoDraw(ok)}
+    const sv=extractSvg(a);if(sv){const ok=svgSafe(sv);if(ok)lumoDraw(ok);else say.textContent=(txt?txt+' ':'')+'(Die Zeichnung war kaputt. Frag nochmal!)'}
+    else if(/<svg|```svg/i.test(a))say.textContent=(txt?txt+' ':'')+'(Die Zeichnung war zu groß und wurde abgeschnitten. Frag nochmal!)';
   }catch(err){say.textContent=err.message}
   bbusy=false;$('bsend').disabled=false;
 });

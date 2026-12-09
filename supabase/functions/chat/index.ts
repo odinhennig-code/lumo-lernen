@@ -54,7 +54,7 @@ Deno.serve(async (req) => {
       headers: { "content-type": "application/json", "x-api-key": cfg.claude_key, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
         model: m.id,
-        max_tokens: Math.min(Number(body.max_tokens) || 600, 1600),
+        max_tokens: Math.min(Number(body.max_tokens) || 600, 2500),
         system: (typeof body.system === "string" ? body.system.slice(0, 4000) : "") + who + RULE,
         messages,
       }),
