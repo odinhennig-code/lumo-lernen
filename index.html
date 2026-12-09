@@ -119,7 +119,7 @@ body.solo .app{position:fixed}
     <div class="dev" id="dev">
       <div class="screen" id="screen">
         <div class="app" id="app">
-          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter></defs></svg>
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter><filter id="goo2"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/></filter></defs></svg>
 
           <section class="view" id="splash">
             <div class="logo" id="splashLogo" role="img" aria-label="Lumo Lernen">
@@ -234,27 +234,44 @@ function bezD(p0,p1,p2,p3,t){const u=1-t;return 3*u*u*(p1-p0)+6*u*t*(p2-p1)+3*t*
 function flyStroke(){
   const A=app.getBoundingClientRect(),k=A.width/app.clientWidth||1;
   const line=$('splashLine'),r=line.getBoundingClientRect();
-  const w=r.width/k,h=r.height/k,x0=(r.left-A.left)/k+w/2,y0=(r.top-A.top)/k+h/2;
+  const w=r.width/k,h=r.height/k,lx=(r.left-A.left)/k,ly=(r.top-A.top)/k;
   const W=app.clientWidth,H=app.clientHeight;
   const s=parseFloat(getComputedStyle($('splashLogo')).getPropertyValue('--s'));
+  const th=Math.max(7,s*0.047);
   const fx=document.createElement('div');fx.className='fx';app.appendChild(fx);
-  const fly=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  fly.setAttribute('class','flyer');fly.setAttribute('viewBox','0 0 330 30');fly.setAttribute('preserveAspectRatio','none');
-  fly.style.width=w+'px';fly.style.height=h+'px';
-  fly.innerHTML='<path d="M8 18 C80 7 190 5 322 14" stroke-width="'+(s*0.047*330/w)+'"/>';
-  fx.appendChild(fly);line.style.visibility='hidden';
+  const goo=document.createElement('div');goo.className='goo';goo.style.filter='url(#goo2)';fx.appendChild(goo);
+  /* Punkte entlang des echten Strichs (rechts = Kopf) */
+  const N=34,pts=[];
+  const lp=t=>{const X=8+t*314,Y=bez(18,7,5,14,t);return[lx+X/330*w,ly+Y/30*h]};
+  for(let i=0;i<N;i++){const[x,y]=lp(1-i/(N-1));const d=document.createElement('div');d.className='dot';d.style.background='#FFC23D';goo.appendChild(d);pts.push({x,y,vx:0,vy:0,el:d})}
+  line.style.visibility='hidden';
   $('splash').classList.add('go');
-  const ex=W*0.5,ey=H*0.55;
-  const P=[[x0,y0],[x0+W*0.75,y0-H*0.55],[x0-W*0.95,y0-H*0.35],[ex,ey]];
-  const dur=reduce?10:1500,t0=performance.now();let lastA=0;
+  const hx=pts[0].x,hy=pts[0].y,ex=W*0.5,ey=H*0.55;
+  const P=[[hx,hy],[hx+W*0.55,hy-H*0.6],[hx-W*1.2,hy-H*0.45],[ex,ey]];
+  const seg=w/(N-1),dur=reduce?10:1700,t0=performance.now();
   function step(now){
     const t=Math.min(1,(now-t0)/dur),e=ease(t);
-    const px=bez(P[0][0],P[1][0],P[2][0],P[3][0],e),py=bez(P[0][1],P[1][1],P[2][1],P[3][1],e);
-    let ang=Math.atan2(bezD(P[0][1],P[1][1],P[2][1],P[3][1],e),bezD(P[0][0],P[1][0],P[2][0],P[3][0],e))*180/Math.PI;
-    if(t<.02)ang=0;lastA+= (ang-lastA)*.35;
-    const sc=1+Math.sin(e*Math.PI)*0.5-e*0.75,wob=Math.sin(now/70)*6*(1-e);
-    fly.style.transform='translate('+(px-w/2)+'px,'+(py-h/2)+'px) rotate('+(lastA*(1-e*.6)+wob)+'deg) scale('+Math.max(.15,sc)+','+Math.max(.3,sc*(1+e*1.5))+')';
-    if(t<1)raf=requestAnimationFrame(step);else{fly.remove();splashAt(fx,ex,ey)}
+    const head=pts[0];
+    head.x=bez(P[0][0],P[1][0],P[2][0],P[3][0],e);head.y=bez(P[0][1],P[1][1],P[2][1],P[3][1],e);
+    const len=seg*(1-e*0.85);
+    for(let i=1;i<N;i++){
+      const p=pts[i],q=pts[i-1];
+      /* weich hinterherfließen wie eine Flüssigkeit */
+      const dx=q.x-p.x,dy=q.y-p.y,dist=Math.hypot(dx,dy)||1;
+      const pull=(dist-len)/dist;
+      p.vx=(p.vx+dx*pull*0.5)*0.62;p.vy=(p.vy+dy*pull*0.5)*0.62+0.15*(1-e);
+      p.x+=p.vx;p.y+=p.vy;
+    }
+    const wave=now/90;
+    for(let i=0;i<N;i++){
+      const p=pts[i],f=i/(N-1);
+      const sz=th*(2.3-f*1.2)*(1+0.18*Math.sin(wave+i*.55))*(1+e*0.6);
+      p.el.style.width=p.el.style.height=sz+'px';
+      p.el.style.transform='translate('+(p.x-sz/2)+'px,'+(p.y-sz/2)+'px)';
+    }
+    const tailD=Math.hypot(pts[N-1].x-head.x,pts[N-1].y-head.y);
+    if(t<1||(tailD>th*1.5&&now-t0<dur+600))raf=requestAnimationFrame(step);
+    else{goo.remove();splashAt(fx,ex,ey)}
   }
   raf=requestAnimationFrame(step);
 }
