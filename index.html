@@ -262,6 +262,12 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .bcard.new{background:var(--sky);background-image:none;align-items:center;justify-content:center;font:800 16px 'Nunito',sans-serif}
 .bcard.new span{font-size:40px;line-height:1;font-weight:900}
 [hidden]{display:none!important}
+
+.b.warn{background:#7A0F12;color:#fff;display:flex;gap:12px;align-items:flex-start;box-shadow:0 0 0 2px #E5484D;max-width:min(90%,640px)}
+.b.warn svg{width:28px;height:28px;flex:none;color:#FFC23D}
+.b.warn b{display:block;font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.b.warn span{font-weight:700}
+.bsay.warn{background:#7A0F12;color:#fff;font-weight:800}
 </style>
 </head>
 <body>
@@ -809,7 +815,8 @@ function svgSafe(src){
 }
 function bubble(role,text,cls){
   const d=document.createElement('div');d.className='b '+(role==='user'?'u':'a')+(cls?' '+cls:'');
-  if(role!=='user'&&!cls&&/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(text.trim())){d.classList.add('off');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';const sp=document.createElement('span');sp.textContent=OFF_TXT;d.appendChild(sp)}
+  if(role!=='user'&&!cls&&/\[\[SICHERHEIT\]\]|^WARNUNG: Lumo gibt keine/.test(text.trim())){d.classList.add('warn');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';const w=document.createElement('div');const h=document.createElement('b');h.textContent='Warnung';const p1=document.createElement('span');p1.textContent=text.replace(/^WARNUNG:\s*/,'').replace('[[SICHERHEIT]]','Lumo gibt keine geheimen oder sensiblen Daten heraus.');w.append(h,p1);d.appendChild(w)}
+  else if(role!=='user'&&!cls&&/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(text.trim())){d.classList.add('off');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';const sp=document.createElement('span');sp.textContent=OFF_TXT;d.appendChild(sp)}
   else if(role==='user'||cls){d.textContent=text}else{
     const norm=text.replace(/```svg\s*/gi,'').replace(/```\w*/g,'').replace(/<svg(?![\s\S]*<\/svg>)[\s\S]*$/i,'');
     const segs=norm.split(/(<svg[\s\S]*?<\/svg>)/i);
@@ -1097,6 +1104,8 @@ $('bform').addEventListener('submit',async e=>{
     const drew=!!extractSvg(a);
     boardMsgs.push({role:'assistant',content:(stripCode(a)||'')+(drew?'\n[Ich habe dazu eine Zeichnung aufs Whiteboard gemalt.]':'')});
     if(board&&/^Whiteboard \d+$/.test(board.title)){board.title=t.slice(0,40);$('paneTitle').textContent=board.title}changed();
+    if(/^WARNUNG: Lumo gibt keine/.test(a.trim())){say.textContent=a.trim();say.classList.add('warn');speak(a);bbusy=false;$('bsend').disabled=false;return}
+    say.classList.remove('warn');
     if(/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(a.trim())){say.textContent=OFF_TXT;speak(OFF_TXT);bbusy=false;$('bsend').disabled=false;return}
     const txt=stripCode(a);say.textContent=txt||'Schau mal aufs Whiteboard!';
     speak(txt);
