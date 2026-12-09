@@ -17,12 +17,16 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
     const url = Deno.env.get("SUPABASE_URL")!;
-    const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    let sk: string | undefined;
+    try { const o = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}"); sk = o.default || Object.values(o)[0] as string; } catch { /* leer */ }
+    sk = sk || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const admin = createClient(url, sk!, { auth: { persistSession: false } });
     const token = (req.headers.get("Authorization") || "").replace("Bearer ", "");
     const { data: u } = await admin.auth.getUser(token);
     if (!u?.user) return json({ error: "Bitte melde dich an." }, 401);
 
-    const { data: cfg } = await admin.from("app_config").select("*").eq("id", 1).single();
+    const { data: cfg, error: cfgErr } = await admin.from("app_config").select("*").eq("id", 1).single();
+    if (cfgErr) return json({ error: "Server-Fehler: " + cfgErr.message }, 500);
     if (!cfg?.claude_key) return json({ error: "Die KI ist gerade nicht eingerichtet." }, 503);
     if (cfg.key_expires && new Date(cfg.key_expires) < new Date())
       return json({ error: "Der KI-Schlüssel ist abgelaufen." }, 503);
