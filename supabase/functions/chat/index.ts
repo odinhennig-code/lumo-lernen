@@ -1,0 +1,65 @@
+// Lumo Lernen: sichere Verbindung zu Claude. Der Schlüssel bleibt auf dem Server.
+import { createClient } from "jsr:@supabase/supabase-js@2";
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const MODELS: Record<string, { id: string; inp: number; out: number }> = {
+  haiku: { id: "claude-haiku-5-5", inp: 0.10, out: 0.50 },
+  sonnet: { id: "claude-sonnet-5-5", inp: 2, out: 10 },
+};
+const json = (b: unknown, s = 200) =>
+  new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  try {
+    const url = Deno.env.get("SUPABASE_URL")!;
+    const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const token = (req.headers.get("Authorization") || "").replace("Bearer ", "");
+    const { data: u } = await admin.auth.getUser(token);
+    if (!u?.user) return json({ error: "Bitte melde dich an." }, 401);
+
+    const { data: cfg } = await admin.from("app_config").select("*").eq("id", 1).single();
+    if (!cfg?.claude_key) return json({ error: "Die KI ist gerade nicht eingerichtet." }, 503);
+    if (cfg.key_expires && new Date(cfg.key_expires) < new Date())
+      return json({ error: "Der KI-Schlüssel ist abgelaufen." }, 503);
+
+    // Tageslimit (deutsche Zeit)
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());
+    const start = new Date(new Date(day + "T00:00:00Z").getTime() - 3 * 3600e3).toISOString();
+    const { data: rows } = await admin.from("ai_usage").select("usd,created_at").gte("created_at", start);
+    const todayUsd = (rows || [])
+      .filter((r) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date(r.created_at)) === day)
+      .reduce((a, r) => a + Number(r.usd || 0), 0);
+    if (cfg.daily_limit_eur > 0 && todayUsd * cfg.usd_eur >= cfg.daily_limit_eur)
+      return json({ error: "Lumo macht für heute Pause. Morgen geht es weiter!" }, 429);
+
+    const body = await req.json();
+    const messages = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
+    const m = MODELS[cfg.model] || MODELS.haiku;
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-api-key": cfg.claude_key, "anthropic-version": "2023-06-01" },
+      body: JSON.stringify({
+        model: m.id,
+        max_tokens: Math.min(Number(body.max_tokens) || 600, 1000),
+        system: typeof body.system === "string" ? body.system.slice(0, 4000) : undefined,
+        messages,
+      }),
+    });
+    const j = await r.json();
+    if (!r.ok) return json({ error: j?.error?.message || "Fehler bei Claude" }, 502);
+    const usd = ((j.usage?.input_tokens || 0) * m.inp + (j.usage?.output_tokens || 0) * m.out) / 1e6;
+    await admin.from("ai_usage").insert({
+      user_id: u.user.id, model: cfg.model,
+      input_tokens: j.usage?.input_tokens || 0, output_tokens: j.usage?.output_tokens || 0, usd,
+    });
+    const text = (j.content || []).filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("");
+    return json({ text });
+  } catch (e) {
+    return json({ error: String(e?.message || e) }, 500);
+  }
+});

@@ -2,7 +2,15 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lumo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Lumo Lernen</title>
 <meta name="description" content="Lumo Lernen – die Lern-App für die 1. bis 10. Klasse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +36,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 body.solo .bar{display:none}
 body.solo .stage{padding:0}
 body.solo .holder,body.solo .dev,body.solo .screen{position:static;transform:none;width:100%!important;height:100%!important;border-radius:0!important;box-shadow:none}
-body.solo .app{position:fixed}
+body.solo .app{position:fixed;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 
 /* App – helles Theme durchgehend */
 .app{--navy:#0E1E4A;--sky:#EAF3FF;--sky2:#BFD9FF;--blue:#3D7BF7;--sun:#FFC23D;position:absolute;inset:0;overflow:hidden;font-family:'Nunito',sans-serif;color:var(--navy);background:#fff}
@@ -298,7 +307,7 @@ body.solo .app{position:fixed}
                 <div class="row"><span>Letzte 7 Tage</span><b id="cWeek">0,00 €</b></div>
                 <div class="row"><span>Anfragen heute</span><b id="cReq">0</b></div>
                 <div class="field"><label for="limit">Tageslimit in €</label><input id="limit" type="number" min="0" step="0.05" inputmode="decimal" placeholder="z. B. 0,50"></div>
-                <p class="hint">Ist das Limit erreicht, stellt Lumo für heute keine KI-Anfragen mehr.</p>
+                <p class="hint">Ist das Limit erreicht, macht Lumo für alle Nutzer bis morgen Pause. Die Kosten zählen für die ganze App.</p>
               </div>
               <div class="box">
                 <h3>Claude-Schlüssel</h3>
@@ -308,7 +317,7 @@ body.solo .app{position:fixed}
                 <div class="field"><label for="days">Gültig für (Tage)</label><input id="days" type="number" min="1" max="365" value="7" inputmode="numeric"></div>
                 <div class="btns"><button class="btn main" id="kSave" type="button">Speichern</button><button class="btn soft" id="kTest" type="button">Testen</button><button class="btn warn" id="kDel" type="button">Löschen</button></div>
                 <p class="msg" id="kMsg" role="status"></p>
-                <p class="hint">Der Schlüssel wird nur auf diesem Gerät gespeichert, nicht auf GitHub.</p>
+                <p class="hint">Der Schlüssel liegt geschützt auf dem Server und gilt für die ganze App. Nur du als Admin siehst diese Einstellungen.</p>
               </div>
               <div class="box">
                 <h3>KI-Modell</h3>
@@ -342,7 +351,8 @@ const app=$('app'),stage=$('stage'),holder=$('holder'),dev=$('dev');
 const D={phone:{w:390,h:844,r:40},tablet:{w:820,h:1180,r:28},desktop:{w:1440,h:900,r:16}};
 let cur='phone',land=false;
 try{const s=JSON.parse(localStorage.getItem('lumo-dev')||'{}');if(D[s.d])cur=s.d;land=!!s.l}catch(e){}
-const solo=()=>window.innerWidth<700;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const solo=()=>standalone||window.innerWidth<700;
 function size(){
   const W=app.clientWidth,H=app.clientHeight;
   app.classList.toggle('wide',W>=900);
@@ -518,61 +528,59 @@ async function auth(name,mail,pw){
 $('logout').addEventListener('click',async()=>{if(sb)await sb.auth.signOut();splash()});
 
 
-/* ---------- KI: Schlüssel, Modell, Kosten ---------- */
-const AI={
-  models:{haiku:{id:'claude-haiku-5-5',inp:0.10,out:0.50},sonnet:{id:'claude-sonnet-5-5',inp:2,out:10}},
-  load(){try{return JSON.parse(localStorage.getItem('lumo-ai')||'{}')}catch(e){return{}}},
-  save(o){try{localStorage.setItem('lumo-ai',JSON.stringify(o))}catch(e){}}
-};
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* ---------- KI über den Server (Schlüssel gilt für die ganze App) ---------- */
+let isAdmin=false,conf=null;
+const berlin=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(d);
 const eur=v=>v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:v<0.1&&v>0?4:2})+' €';
-function cfg(){const c=AI.load();c.model=c.model||'haiku';c.rate=c.rate||0.86;c.days=c.days||{};return c}
-function costUSD(model,u){const m=AI.models[model];return(u.input_tokens*m.inp+u.output_tokens*m.out)/1e6}
 async function askClaude(messages,system,maxTokens){
-  const c=cfg();
-  if(!c.key)throw new Error('Kein Claude-Schlüssel eingetragen.');
-  if(c.exp&&Date.now()>c.exp)throw new Error('Der Schlüssel ist abgelaufen.');
-  const d=c.days[today()]||{usd:0,n:0};
-  if(c.limit&&d.usd*c.rate>=c.limit)throw new Error('Das Tageslimit ist erreicht.');
-  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-    body:JSON.stringify({model:AI.models[c.model].id,max_tokens:maxTokens||600,system,messages})});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(j.error&&j.error.message?j.error.message:'Fehler '+r.status);
-  const c2=cfg(),k=today(),day=c2.days[k]||{usd:0,n:0};
-  day.usd+=costUSD(c2.model,j.usage||{input_tokens:0,output_tokens:0});day.n++;c2.days[k]=day;
-  const keep=Object.keys(c2.days).sort().slice(-30);c2.days=Object.fromEntries(keep.map(x=>[x,c2.days[x]]));
-  AI.save(c2);renderSet();
-  return(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+  if(!sb)throw new Error('Keine Verbindung zum Server.');
+  const{data,error}=await sb.functions.invoke('chat',{body:{messages,system,max_tokens:maxTokens||600}});
+  if(error){let m=error.message;try{const j=await error.context.json();if(j&&j.error)m=j.error}catch(e){}throw new Error(m)}
+  if(isAdmin)renderSet();
+  return data.text||'';
 }
-window.askClaude=askClaude;
-function renderSet(){
-  const c=cfg(),t=today(),d=c.days[t]||{usd:0,n:0};
-  $('cToday').textContent=eur(d.usd*c.rate);$('cReq').textContent=d.n;
-  let week=0,html='',max=0;const list=[];
-  for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');const v=(c.days[k]||{usd:0}).usd*c.rate;week+=v;max=Math.max(max,v);list.push([x,v,i===0])}
-  for(const[x,v,isT]of list)html+='<div class="'+(isT?'today':'')+'"><i style="height:'+(max?Math.max(4,v/max*70):4)+'px" title="'+eur(v)+'"></i><em>'+x.toLocaleDateString('de-DE',{weekday:'short'}).slice(0,2)+'</em></div>';
-  $('cBars').innerHTML=html;$('cWeek').textContent=eur(week);
-  if(document.activeElement!==$('limit'))$('limit').value=c.limit||'';
-  if(document.activeElement!==$('rate'))$('rate').value=c.rate;
-  $('kState').textContent=c.key?'Gespeichert (…'+c.key.slice(-4)+')':'Kein Schlüssel';
-  $('kExp').textContent=c.exp?new Date(c.exp).toLocaleDateString('de-DE',{day:'numeric',month:'long'})+(Date.now()>c.exp?' (abgelaufen)':' (noch '+Math.ceil((c.exp-Date.now())/864e5)+' Tage)'):'–';
-  $('m-haiku').setAttribute('aria-pressed',c.model==='haiku');$('m-sonnet').setAttribute('aria-pressed',c.model==='sonnet');
+async function checkAdmin(uid){
+  isAdmin=false;if(!sb)return;
+  const{data}=await sb.from('app_admins').select('user_id').eq('user_id',uid).maybeSingle();
+  isAdmin=!!data;$('openSet').hidden=!isAdmin;
 }
+async function renderSet(){
+  if(!isAdmin||!sb)return;
+  const{data:c}=await sb.from('app_config').select('*').eq('id',1).single();conf=c||{};
+  const since=new Date(Date.now()-8*864e5).toISOString();
+  const{data:u}=await sb.from('ai_usage').select('usd,created_at').gte('created_at',since).limit(5000);
+  const rate=Number(conf.usd_eur)||0.86,days={},cnt={};
+  for(const r of u||[]){const k=berlin(new Date(r.created_at));days[k]=(days[k]||0)+Number(r.usd);cnt[k]=(cnt[k]||0)+1}
+  const t=berlin(new Date());
+  $('cToday').textContent=eur((days[t]||0)*rate);$('cReq').textContent=cnt[t]||0;
+  let week=0,max=0;const list=[];
+  for(let i=6;i>=0;i--){const x=new Date(Date.now()-i*864e5),k=berlin(x),v=(days[k]||0)*rate;week+=v;max=Math.max(max,v);list.push([x,v,i===0])}
+  const B=$('cBars');B.textContent='';
+  for(const[x,v,isT]of list){const d=document.createElement('div');if(isT)d.className='today';const i=document.createElement('i');i.style.height=(max?Math.max(4,v/max*70):4)+'px';i.title=eur(v);const em=document.createElement('em');em.textContent=x.toLocaleDateString('de-DE',{weekday:'short',timeZone:'Europe/Berlin'}).slice(0,2);d.append(i,em);B.appendChild(d)}
+  $('cWeek').textContent=eur(week);
+  if(document.activeElement!==$('limit'))$('limit').value=conf.daily_limit_eur||'';
+  if(document.activeElement!==$('rate'))$('rate').value=rate;
+  const exp=conf.key_expires?new Date(conf.key_expires).getTime():0;
+  $('kState').textContent=conf.claude_key?'Gespeichert (…'+conf.claude_key.slice(-4)+')':'Kein Schlüssel';
+  $('kExp').textContent=exp?new Date(exp).toLocaleDateString('de-DE',{day:'numeric',month:'long'})+(Date.now()>exp?' (abgelaufen)':' (noch '+Math.ceil((exp-Date.now())/864e5)+' Tage)'):'–';
+  $('m-haiku').setAttribute('aria-pressed',conf.model!=='sonnet');$('m-sonnet').setAttribute('aria-pressed',conf.model==='sonnet');
+}
+async function setConf(patch){const{error}=await sb.from('app_config').update({...patch,updated_at:new Date().toISOString()}).eq('id',1);if(error)msg(error.message,false);await renderSet();return!error}
 const msg=(t,ok)=>{$('kMsg').textContent=t;$('kMsg').className='msg '+(ok?'ok':'bad')};
-$('kSave').addEventListener('click',()=>{
+$('kSave').addEventListener('click',async()=>{
   const v=$('key').value.trim(),days=Math.max(1,parseInt($('days').value,10)||7);
   if(!/^sk-ant-/.test(v)){msg('Das sieht nicht nach einem Claude-Schlüssel aus. Er beginnt mit sk-ant-.',false);return}
-  const c=cfg();c.key=v;c.exp=Date.now()+days*864e5;AI.save(c);$('key').value='';msg('Schlüssel gespeichert.',true);renderSet();
+  if(await setConf({claude_key:v,key_expires:new Date(Date.now()+days*864e5).toISOString()})){$('key').value='';msg('Schlüssel gespeichert. Er gilt jetzt für die ganze App.',true)}
 });
 $('kTest').addEventListener('click',async()=>{
   msg('Teste …',true);
   try{const a=await askClaude([{role:'user',content:'Antworte nur mit: OK'}],'',5);msg('Funktioniert. Antwort: '+a.trim(),true)}catch(e){msg(e.message,false)}
 });
-$('kDel').addEventListener('click',()=>{const c=cfg();delete c.key;delete c.exp;AI.save(c);msg('Schlüssel gelöscht.',true);renderSet()});
-$('m-haiku').addEventListener('click',()=>{const c=cfg();c.model='haiku';AI.save(c);renderSet()});
-$('m-sonnet').addEventListener('click',()=>{const c=cfg();c.model='sonnet';AI.save(c);renderSet()});
-$('limit').addEventListener('change',()=>{const c=cfg();const v=parseFloat(String($('limit').value).replace(',','.'));c.limit=v>0?v:0;AI.save(c)});
-$('rate').addEventListener('change',()=>{const c=cfg();const v=parseFloat(String($('rate').value).replace(',','.'));if(v>0)c.rate=v;AI.save(c);renderSet()});
+$('kDel').addEventListener('click',async()=>{if(await setConf({claude_key:null,key_expires:null}))msg('Schlüssel gelöscht.',true)});
+$('m-haiku').addEventListener('click',()=>setConf({model:'haiku'}));
+$('m-sonnet').addEventListener('click',()=>setConf({model:'sonnet'}));
+$('limit').addEventListener('change',()=>{const v=parseFloat(String($('limit').value).replace(',','.'));setConf({daily_limit_eur:v>0?v:0})});
+$('rate').addEventListener('change',()=>{const v=parseFloat(String($('rate').value).replace(',','.'));if(v>0)setConf({usd_eur:v})});
 $('openSet').addEventListener('click',()=>{drawer(false);renderSet();show('settings')});
 $('closeSet').addEventListener('click',()=>show('main'));
 
@@ -609,7 +617,7 @@ function renderMsgs(){
   for(const m of chat.msgs)bubble(m.role,m.content);
 }
 function startMain(user){
-  uid=user&&user.id?user.id:'gast';loadChats();chat=null;renderMsgs();panel('pChat','Chat');show('main');
+  uid=user&&user.id?user.id:'gast';$('openSet').hidden=true;checkAdmin(uid);loadChats();chat=null;renderMsgs();panel('pChat','Chat');show('main');
 }
 const ta=$('ask');
 ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px'});
@@ -625,7 +633,7 @@ $('composer').addEventListener('submit',async e=>{
     const a=await askClaude(ctx,SYS,700);
     dots.remove();chat.msgs.push({role:'assistant',content:a});bubble('assistant',a);saveChats();
   }catch(err){dots.remove();chat.msgs.pop();saveChats();
-    bubble('assistant',/Kein Claude-Schlüssel/.test(err.message)?'Ich kann noch nicht antworten: Trag zuerst in den Einstellungen einen Claude-Schlüssel ein.':err.message,'err')}
+    bubble('assistant',err.message,'err')}
   busy=false;$('sendBtn').disabled=false;
 });
 /* Whiteboard */
@@ -640,6 +648,7 @@ document.querySelectorAll('.tool[data-c]').forEach(b=>b.addEventListener('click'
 $('clearBoard').addEventListener('click',()=>{cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)});
 
 $('restart').addEventListener('click',splash);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 layout();
 splash();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
