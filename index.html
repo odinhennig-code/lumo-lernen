@@ -202,6 +202,28 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .draw{margin:8px 0 4px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1.5px var(--sky2)}
 .draw img{display:block;width:100%;height:auto;aspect-ratio:4/3}
 .toboard{display:block;width:100%;border:0;border-top:1.5px solid var(--sky2);background:#fff;padding:10px;font:800 14px 'Nunito',sans-serif;color:var(--navy)}
+
+/* Sprache */
+.mic,.spk{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--sky);color:var(--navy);display:flex;align-items:center;justify-content:center;position:relative}
+.mic svg,.spk svg{width:22px;height:22px}
+.mic.rec{background:#E5484D;color:#fff}
+.mic.rec::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2.5px solid #E5484D;animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.spk:not(.on) .w{display:none}.spk:not(.on){opacity:.55}
+.composer .mic{margin-left:-8px}
+/* Tafel mit Punkten */
+.bwrap{position:relative;flex:1;min-height:0;background-color:#FCFDFF;background-image:radial-gradient(circle,#C5D3EC 1.3px,transparent 1.6px);background-size:24px 24px;overflow:hidden}
+.bwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.lpen{position:absolute;left:0;top:0;width:34px;height:34px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:3;will-change:transform}
+.lpen.on{opacity:1}
+.lpen svg{width:34px;height:34px;transform:translate(-4px,-28px);filter:drop-shadow(0 3px 4px rgba(14,30,74,.25))}
+.lpen span{position:absolute;left:24px;top:-6px;background:var(--navy);color:#fff;font:800 11px 'Nunito',sans-serif;padding:2px 7px;border-radius:8px;white-space:nowrap}
+.bbar{border-top:1.5px solid #EEF3FB;background:#fff;padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px}
+.bsay{background:var(--sky);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600;max-height:120px;overflow-y:auto;line-height:1.45}
+.bform{display:flex;align-items:center;gap:8px}
+.bform input{flex:1;height:44px;border-radius:22px;border:1.5px solid var(--sky2);padding:0 16px;font:600 16px 'Nunito',sans-serif;color:var(--navy);background:#fff}
+.bform input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.send.small{width:44px;height:44px}
 </style>
 </head>
 <body>
@@ -293,13 +315,26 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
               <div class="panel on" id="pChat">
                 <div class="msgs" id="msgs"></div>
                 <form class="composer" id="composer">
+                  <button type="button" class="mic" id="micChat" aria-label="Sprechen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
                   <textarea id="ask" rows="1" placeholder="Frag Lumo etwas …" aria-label="Nachricht an Lumo"></textarea>
                   <button class="send" id="sendBtn" aria-label="Senden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
                 </form>
               </div>
               <div class="panel" id="pBoard">
                 <div class="tools"><button class="tool on" data-c="#0E1E4A" aria-label="Stift dunkelblau"><i style="background:#0E1E4A"></i></button><button class="tool" data-c="#3D7BF7" aria-label="Stift blau"><i style="background:#3D7BF7"></i></button><button class="tool" data-c="#E8A400" aria-label="Stift gelb"><i style="background:#FFC23D"></i></button><button class="tool" data-c="erase" aria-label="Radierer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4-4L14 6l6 6-9 9H7z"/><path d="M21 21H7"/></svg></button><button class="tool" id="clearBoard" aria-label="Alles löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>
-                <canvas id="board"></canvas>
+                <div class="bwrap" id="bwrap">
+                  <canvas id="board"></canvas>
+                  <div class="lpen" id="lpen" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 28l3.5-9.5L22 4l6 6L13.5 24.5z" fill="#FFC23D" stroke="#0E1E4A" stroke-width="2" stroke-linejoin="round"/><path d="M4 28l3.5-9.5 6 6z" fill="#0E1E4A"/></svg><span>Lumo</span></div>
+                </div>
+                <div class="bbar">
+                  <div class="bsay" id="bsay" hidden></div>
+                  <form class="bform" id="bform">
+                    <button type="button" class="mic" id="micBoard" aria-label="Mit Lumo sprechen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+                    <input id="bask" autocomplete="off" placeholder="Sag Lumo, was er zeichnen soll …" aria-label="Nachricht an Lumo">
+                    <button type="button" class="spk on" id="spk" aria-label="Vorlesen an oder aus" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+                    <button class="send small" id="bsend" aria-label="Senden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                  </form>
+                </div>
               </div>
               <div class="panel" id="pMore"><div class="empty"><p>Hier ist noch nichts.</p></div></div>
             </div>
@@ -659,7 +694,7 @@ function bubble(role,text,cls){
       if(i%2){const ok=svgSafe(seg);if(!ok)return;const fig=document.createElement('figure');fig.className='draw';
         const img=document.createElement('img');img.alt='Zeichnung von Lumo';img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ok);
         const bt=document.createElement('button');bt.type='button';bt.className='toboard';bt.textContent='Aufs Whiteboard';
-        bt.addEventListener('click',()=>{panel('pBoard','Whiteboard');setTimeout(()=>{const W=cv.width,H=cv.height,sc=Math.min(W/400,H/300)*0.9;cx.drawImage(img,(W-400*sc)/2,(H-300*sc)/2,400*sc,300*sc)},60)});
+        bt.addEventListener('click',()=>{panel('pBoard','Whiteboard');setTimeout(()=>lumoDraw(ok),350)});
         fig.append(img,bt);d.appendChild(fig);return}
       const lines=seg.replace(/^\n+|\n+$/g,'').split('\n');let ul=null;
       for(const ln of lines){
@@ -696,14 +731,127 @@ $('composer').addEventListener('submit',async e=>{
 });
 /* Whiteboard */
 const cv=$('board'),cx=cv.getContext('2d');let pen='#0E1E4A',drawing=false,last=null,snap=null;
-function fitBoard(){const r=cv.getBoundingClientRect(),k=app.getBoundingClientRect().width/app.clientWidth||1,w=Math.round(r.width/k),h=Math.round(r.height/k);if(!w||!h)return;
-  if(cv.width&&cv.height)snap=cx.getImageData(0,0,cv.width,cv.height);cv.width=w*2;cv.height=h*2;cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);if(snap)cx.putImageData(snap,0,0)}
+const scaleK=()=>app.getBoundingClientRect().width/app.clientWidth||1;
+function fitBoard(){const r=cv.getBoundingClientRect(),k=scaleK(),w=Math.round(r.width/k),h=Math.round(r.height/k);if(!w||!h)return;
+  if(cv.width===w*2&&cv.height===h*2)return;
+  if(cv.width&&cv.height)snap=cx.getImageData(0,0,cv.width,cv.height);cv.width=w*2;cv.height=h*2;if(snap)cx.putImageData(snap,0,0)}
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]}
 cv.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);cx.lineCap=cx.lineJoin='round';cx.strokeStyle=pen==='erase'?'#fff':pen;cx.lineWidth=pen==='erase'?40:6;cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(p[0],p[1]);cx.stroke();last=p});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);cx.save();cx.globalCompositeOperation=pen==='erase'?'destination-out':'source-over';cx.lineCap=cx.lineJoin='round';cx.strokeStyle=pen==='erase'?'#000':pen;cx.lineWidth=pen==='erase'?44:6;cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(p[0],p[1]);cx.stroke();cx.restore();last=p});
 cv.addEventListener('pointerup',()=>drawing=false);cv.addEventListener('pointercancel',()=>drawing=false);
 document.querySelectorAll('.tool[data-c]').forEach(b=>b.addEventListener('click',()=>{pen=b.dataset.c;document.querySelectorAll('.tool[data-c]').forEach(x=>x.classList.toggle('on',x===b))}));
-$('clearBoard').addEventListener('click',()=>{cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)});
+$('clearBoard').addEventListener('click',()=>{cx.clearRect(0,0,cv.width,cv.height)});
+new ResizeObserver(()=>{if($('pBoard').classList.contains('on'))fitBoard()}).observe($('bwrap'));
+
+/* Lumo zeichnet wie ein Mensch: eigener Stift, Strich für Strich */
+const lpen=$('lpen');let penAt=null,drawQueue=Promise.resolve();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const frame=()=>new Promise(r=>requestAnimationFrame(r));
+function penTo(x,y){lpen.style.transform='translate('+(x/2)+'px,'+(y/2)+'px)';penAt=[x,y]}
+async function penMove(x,y,ms){
+  const s=penAt||[cv.width*0.92,cv.height*0.92],t0=performance.now(),cxp=(s[0]+x)/2+(Math.random()-.5)*80,cyp=(s[1]+y)/2-60-Math.random()*60;
+  for(;;){const t=Math.min(1,(performance.now()-t0)/ms),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,u=1-e;
+    penTo(u*u*s[0]+2*u*e*cxp+e*e*x,u*u*s[1]+2*u*e*cyp+e*e*y);if(t>=1)break;await frame()}
+}
+function geom(svgText){
+  const host=document.createElement('div');host.style.cssText='position:fixed;left:-9999px;top:0;width:400px;height:300px;opacity:0;pointer-events:none';
+  host.innerHTML=svgText;document.body.appendChild(host);const svg=host.querySelector('svg');svg.setAttribute('width','400');svg.setAttribute('height','300');
+  const vb=svg.viewBox.baseVal,root=svg.getScreenCTM().inverse(),items=[];
+  for(const el of svg.querySelectorAll('path,line,polyline,polygon,rect,circle,ellipse,text')){
+    const cs=getComputedStyle(el),m=root.multiply(el.getScreenCTM());
+    const P=(x,y)=>{const q=new DOMPoint(x,y).matrixTransform(m);return[q.x,q.y]};
+    if(el.tagName==='text'){const bb=el.getBBox(),p=P(bb.x,bb.y+bb.height*0.8);items.push({type:'text',text:el.textContent.trim(),x:p[0],y:p[1],size:parseFloat(cs.fontSize)||16,color:cs.fill&&cs.fill!=='none'?cs.fill:'#0E1E4A'});continue}
+    if(el.tagName==='rect'){const w=el.width.baseVal.value,h=el.height.baseVal.value;if(w>=(vb.width||400)*0.95&&h>=(vb.height||300)*0.95)continue}
+    let L=0;try{L=el.getTotalLength()}catch(e){}if(!L)continue;
+    const n=Math.max(8,Math.min(220,Math.round(L/2.5))),pts=[];for(let i=0;i<=n;i++){const q=el.getPointAtLength(L*i/n);pts.push(P(q.x,q.y))}
+    const stroke=cs.stroke&&cs.stroke!=='none'?cs.stroke:null;
+    const fill=cs.fill&&cs.fill!=='none'&&cs.fill!=='rgba(0, 0, 0, 0)'&&el.tagName!=='line'&&el.tagName!=='polyline'?cs.fill:null;
+    const sw=parseFloat(cs.strokeWidth)||3;
+    items.push({type:'shape',pts,stroke:stroke||fill||'#0E1E4A',fill,sw:stroke?sw:3,closed:/polygon|rect|circle|ellipse/.test(el.tagName)||/z\s*$/i.test(el.getAttribute('d')||'')});
+  }
+  host.remove();return{items,vb:[vb.x||0,vb.y||0,vb.width||400,vb.height||300]};
+}
+function lumoDraw(svgText){drawQueue=drawQueue.then(()=>drawSvg(svgText)).catch(()=>{lpen.classList.remove('on')});return drawQueue}
+async function drawSvg(svgText){
+  fitBoard();const{items,vb}=geom(svgText);if(!items.length)return;
+  const W=cv.width,H=cv.height,sc=Math.min(W/vb[2],H/vb[3])*0.86,ox=(W-vb[2]*sc)/2-vb[0]*sc,oy=(H-vb[3]*sc)/2-vb[1]*sc;
+  const T=p=>[ox+p[0]*sc,oy+p[1]*sc];
+  lpen.classList.add('on');if(!penAt)penTo(W*0.92,H*0.92);
+  const speed=0.9*sc;
+  for(const it of items){
+    if(it.type==='text'){
+      const[x,y]=T([it.x,it.y]);await penMove(x,y-it.size*sc*0.3,280+Math.random()*200);
+      cx.save();cx.fillStyle=it.color;cx.font='800 '+(it.size*sc)+'px Nunito, Arial';cx.textBaseline='alphabetic';
+      let xx=x;for(const ch of it.text){cx.fillText(ch,xx+(Math.random()-.5)*1.2,y+(Math.random()-.5)*1.2);xx+=cx.measureText(ch).width;penTo(xx,y-it.size*sc*0.3);await sleep(55+Math.random()*60)}
+      cx.restore();await sleep(120);continue}
+    const pts=it.pts.map(T);
+    await penMove(pts[0][0],pts[0][1],220+Math.random()*260);
+    cx.save();cx.lineCap=cx.lineJoin='round';cx.strokeStyle=it.stroke;cx.lineWidth=Math.max(3,it.sw*sc*0.9);
+    let jx=0,jy=0,prev=pts[0];
+    for(let i=1;i<pts.length;i++){
+      jx=jx*0.8+(Math.random()-.5)*1.4;jy=jy*0.8+(Math.random()-.5)*1.4;
+      const p=[pts[i][0]+jx,pts[i][1]+jy],d=Math.hypot(p[0]-prev[0],p[1]-prev[1]);
+      cx.beginPath();cx.moveTo(prev[0],prev[1]);cx.lineTo(p[0],p[1]);cx.stroke();penTo(p[0],p[1]);prev=p;
+      if(i%3===0)await sleep(Math.max(4,d*3/speed*(0.7+Math.random()*0.6)))
+    }
+    if(it.fill){
+      const path=new Path2D();path.moveTo(pts[0][0],pts[0][1]);for(const q of pts)path.lineTo(q[0],q[1]);path.closePath();
+      let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;for(const q of pts){mnx=Math.min(mnx,q[0]);mny=Math.min(mny,q[1]);mxx=Math.max(mxx,q[0]);mxy=Math.max(mxy,q[1])}
+      cx.save();cx.clip(path);cx.strokeStyle=it.fill;cx.lineWidth=Math.max(10,(mxy-mny)/10);cx.globalAlpha=0.9;
+      const step=cx.lineWidth*0.8;let dir=1;
+      for(let yy=mny;yy<=mxy+step;yy+=step){const a=dir>0?mnx:mxx,b2=dir>0?mxx:mnx;cx.beginPath();cx.moveTo(a,yy);cx.lineTo(b2,yy+step*0.6);cx.stroke();penTo(b2,yy);dir=-dir;await sleep(16)}
+      cx.restore();
+      cx.beginPath();for(let i=0;i<pts.length;i++)i?cx.lineTo(pts[i][0],pts[i][1]):cx.moveTo(pts[0][0],pts[0][1]);if(it.closed)cx.closePath();cx.stroke();
+    }
+    cx.restore();await sleep(90+Math.random()*160);
+  }
+  await penMove(W*0.9,H*0.88,500);await sleep(500);lpen.classList.remove('on');
+}
+
+/* Sprache: Sprechen (Speech-to-Text) und Vorlesen (Text-to-Speech) im Browser, kostenlos */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function attachMic(btn,field,onFinal){
+  if(!SR){btn.hidden=true;return}
+  let rec=null,base='';
+  btn.addEventListener('click',()=>{
+    if(rec){rec.stop();return}
+    stopSpeak();rec=new SR();rec.lang='de-DE';rec.interimResults=true;rec.continuous=false;base=field.value?field.value.trim()+' ':'';
+    rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;field.value=base+t;field.dispatchEvent(new Event('input'))};
+    rec.onend=()=>{btn.classList.remove('rec');rec=null;if(onFinal&&field.value.trim())onFinal()};
+    rec.onerror=()=>{btn.classList.remove('rec');rec=null};
+    btn.classList.add('rec');try{rec.start()}catch(e){btn.classList.remove('rec');rec=null}
+  });
+}
+let voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang));voice=v.find(x=>/natural|online|neural/i.test(x.name))||v.find(x=>/google/i.test(x.name))||v.find(x=>/anna|petra|helena|katja/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function stopSpeak(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+function speak(text){
+  if(!('speechSynthesis' in window)||!$('spk').classList.contains('on'))return;
+  stopSpeak();const clean=text.replace(/```[\s\S]*?```/g,'').replace(/\*\*/g,'').replace(/^\s*[-•]\s+/gm,'').trim();if(!clean)return;
+  const u=new SpeechSynthesisUtterance(clean);u.lang='de-DE';if(voice)u.voice=voice;u.rate=1.02;u.pitch=1.05;speechSynthesis.speak(u);
+}
+$('spk').addEventListener('click',()=>{const on=!$('spk').classList.contains('on');$('spk').classList.toggle('on',on);$('spk').setAttribute('aria-pressed',on);if(!on)stopSpeak()});
+attachMic($('micChat'),$('ask'),null);
+attachMic($('micBoard'),$('bask'),()=>$('bform').requestSubmit());
+
+/* Mini-Chat am Whiteboard: Lumo antwortet kurz, spricht und zeichnet mit */
+const BOARD_SYS=SYS+'\nWHITEBOARD: Du bist gerade am Whiteboard. Antworte in höchstens 2 kurzen Sätzen, weil deine Antwort vorgelesen wird. Wenn eine Zeichnung hilft oder gewünscht ist, füge einen ```svg``` Block hinzu, den du dann selbst aufs Whiteboard zeichnest. Zeichne vor allem mit Linien (stroke) wie mit einem Stift und nur wenige Flächen.';
+let boardMsgs=[],bbusy=false;
+$('bform').addEventListener('submit',async e=>{
+  e.preventDefault();const t=$('bask').value.trim();if(!t||bbusy)return;
+  bbusy=true;$('bsend').disabled=true;$('bask').value='';
+  boardMsgs.push({role:'user',content:t});boardMsgs=boardMsgs.slice(-8);
+  const say=$('bsay');say.hidden=false;say.textContent='Lumo denkt nach …';
+  try{
+    const a=await askClaude(context(boardMsgs),BOARD_SYS,1500);
+    boardMsgs.push({role:'assistant',content:a});
+    const txt=a.replace(/```svg[\s\S]*?```/g,'').replace(/\*\*/g,'').trim();say.textContent=txt||'Schau mal aufs Whiteboard!';
+    speak(txt);
+    const m=a.match(/```svg\s*([\s\S]*?)```/);if(m){const ok=svgSafe(m[1]);if(ok)lumoDraw(ok)}
+  }catch(err){say.textContent=err.message}
+  bbusy=false;$('bsend').disabled=false;
+});
 
 $('restart').addEventListener('click',splash);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
