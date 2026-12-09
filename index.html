@@ -954,7 +954,7 @@ function geom(svgText){
   }
   host.remove();return{items:out,vb:[vb.x||0,vb.y||0,vb.width||400,vb.height||300]};
 }
-function lumoDraw(svgText){drawQueue=drawQueue.then(()=>drawSvg(svgText)).catch(err=>{console.error(err);lpen.classList.remove('on')});return drawQueue}
+function lumoDraw(svgText){drawQueue=drawQueue.then(()=>Promise.race([drawSvg(svgText),sleep(90000)])).catch(err=>{console.error(err)}).finally(()=>lpen.classList.remove('on'));return drawQueue}
 async function writeText(str,x,y,size,color){
   const it={k:'t',c:color,f:+size.toFixed(1),ch:[]};items.push(it);
   cx.save();cx.font=hand(size);const total=cx.measureText(str).width;cx.restore();
@@ -1080,7 +1080,7 @@ attachMic($('micBoard'),$('bask'),()=>$('bform').requestSubmit());
 $('lookBtn').addEventListener('click',()=>{$('bask').value='Schau dir an, was ich auf das Whiteboard gezeichnet oder geschrieben habe, und hilf mir dabei.';$('bform').requestSubmit()});
 
 /* Mini-Chat am Whiteboard: Lumo antwortet kurz, spricht und zeichnet mit */
-const BOARD_SYS=SYS+'\nWHITEBOARD: Du bist gerade am Whiteboard und bekommst ein Bild davon, was gerade darauf steht (auch was das Kind selbst geschrieben oder gemalt hat). Beziehe dich darauf, z. B. auf eine Rechnung, die dort steht. Antworte in höchstens 2 kurzen Sätzen, weil deine Antwort vorgelesen wird. Wenn eine Zeichnung hilft oder gewünscht ist, füge einen ```svg``` Block hinzu, den du dann selbst aufs Whiteboard zeichnest. Zeichne vor allem mit Linien (stroke) wie mit einem Stift und nur wenige Flächen.';
+const BOARD_SYS=SYS+'\nWHITEBOARD: Du bist gerade am Whiteboard und bekommst ein Bild davon, was gerade darauf steht (auch was das Kind selbst geschrieben oder gemalt hat). Beziehe dich darauf, z. B. auf eine Rechnung, die dort steht. Antworte in höchstens 2 kurzen Sätzen, weil deine Antwort vorgelesen wird. Wenn eine Zeichnung hilft oder gewünscht ist, füge IMMER einen neuen ```svg``` Block hinzu (bei jeder Bitte erneut, auch wenn du vorher schon gezeichnet hast), den du dann selbst aufs Whiteboard zeichnest. Zeichne vor allem mit Linien (stroke) wie mit einem Stift und nur wenige Flächen.';
 let boardMsgs=[],bbusy=false;
 $('bform').addEventListener('submit',async e=>{
   e.preventDefault();const t=$('bask').value.trim();if(!t||bbusy)return;
@@ -1089,15 +1089,20 @@ $('bform').addEventListener('submit',async e=>{
   const say=$('bsay');say.hidden=false;say.textContent='Lumo schaut aufs Whiteboard …';
   try{
     const msgs=context(boardMsgs),img=boardImage();
-    if(img){const lastM=msgs[msgs.length-1];lastM.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:lastM.content}]}
+    const wantDraw=/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig mir|aufmal|auf\s*mal/i.test(t);
+    const lastM=msgs[msgs.length-1];let utext=lastM.content;
+    if(wantDraw)utext+='\n\n(Wichtig: Zeichne das jetzt als NEUE Zeichnung in einem ```svg``` Block, auch wenn schon etwas auf dem Whiteboard ist. Die alten Zeichnungen bleiben stehen, deine neue kommt darunter.)';
+    lastM.content=img?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:utext}]:utext;
     const a=await askClaude(msgs,BOARD_SYS,2500);
-    boardMsgs.push({role:'assistant',content:stripCode(a)||'(Zeichnung)'});
+    const drew=!!extractSvg(a);
+    boardMsgs.push({role:'assistant',content:(stripCode(a)||'')+(drew?'\n[Ich habe dazu eine Zeichnung aufs Whiteboard gemalt.]':'')});
     if(board&&/^Whiteboard \d+$/.test(board.title)){board.title=t.slice(0,40);$('paneTitle').textContent=board.title}changed();
     if(/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(a.trim())){say.textContent=OFF_TXT;speak(OFF_TXT);bbusy=false;$('bsend').disabled=false;return}
     const txt=stripCode(a);say.textContent=txt||'Schau mal aufs Whiteboard!';
     speak(txt);
     const sv=extractSvg(a);if(sv){const ok=svgSafe(sv);if(ok)lumoDraw(ok);else say.textContent=(txt?txt+' ':'')+'(Die Zeichnung war kaputt. Frag nochmal!)'}
     else if(/<svg|```svg/i.test(a))say.textContent=(txt?txt+' ':'')+'(Die Zeichnung war zu groß und wurde abgeschnitten. Frag nochmal!)';
+    else if(wantDraw)say.textContent=(txt?txt+' ':'')+'(Ich habe diesmal nichts gezeichnet. Sag nochmal „Zeichne …“.)';
   }catch(err){say.textContent=err.message}
   bbusy=false;$('bsend').disabled=false;
 });
