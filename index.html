@@ -224,6 +224,26 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .bform input{flex:1;height:44px;border-radius:22px;border:1.5px solid var(--sky2);padding:0 16px;font:600 16px 'Nunito',sans-serif;color:var(--navy);background:#fff}
 .bform input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 .send.small{width:44px;height:44px}
+
+/* Einführung */
+#onboard{background:var(--sky);overflow-y:auto;justify-content:flex-start;padding:max(40px,6vh) 20px 28px}
+.obcard{width:100%;max-width:560px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.obcard .logo{--s:52px;align-self:center}
+.obcard h1{margin:6px 0 0;font-size:28px;font-weight:900;line-height:1.15;text-align:center;letter-spacing:-.4px}
+.obhint{margin:0;text-align:center;color:#4E5F8A;font-weight:700;min-height:1.2em}
+.obdots{display:flex;gap:6px;justify-content:center}
+.obdots i{width:28px;height:6px;border-radius:3px;background:var(--sky2)}
+.obdots i.on{background:var(--navy)}
+.obopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.obopts.wide{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.chip{min-height:48px;border:0;border-radius:14px;background:#fff;box-shadow:0 0 0 1.5px var(--sky2);font:800 15px 'Nunito',sans-serif;color:var(--navy);padding:8px 12px;text-align:center;transition:transform .12s}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
+.obnav{display:flex;gap:10px;margin-top:6px}
+.obnav .btn{flex:1}
+/* kein Schulthema */
+.b.off{background:#FFF6DD;color:#7A5500;font-weight:700;display:flex;gap:10px;align-items:center}
+.b.off svg{width:22px;height:22px;flex:none}
 </style>
 </head>
 <body>
@@ -294,6 +314,18 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
             <p id="doneTxt">Dein Konto ist fertig.</p>
           </section>
 
+
+          <section class="view" id="onboard">
+            <div class="obcard">
+              <div class="logo" role="img" aria-label="Lumo"><div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div></div>
+              <div class="obdots" id="obDots"></div>
+              <h1 id="obQ">Aus welchem Bundesland kommst du?</h1>
+              <p class="obhint" id="obHint"></p>
+              <div class="obopts" id="obOpts"></div>
+              <p class="msg bad" id="obMsg" role="alert"></p>
+              <div class="obnav"><button type="button" class="btn google" id="obBack">Zurück</button><button type="button" class="btn main" id="obNext" hidden>Los geht's</button></div>
+            </div>
+          </section>
           <section class="view" id="main">
             <aside class="drawer" id="drawer" aria-label="Menü">
               <div class="dhead"><div class="logo mini" aria-label="Lumo"><div class="word">lum<span class="o"></span></div></div><button class="ib" id="closeDrawer" aria-label="Menü schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -306,6 +338,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
               <div class="clist" id="chatList"></div>
               <div class="dfoot">
                 <button class="ditem" id="openSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einstellungen</button>
+                <button class="ditem" id="editProf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mein Profil</button>
                 <button class="ditem" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Abmelden</button>
               </div>
             </aside>
@@ -424,7 +457,7 @@ const ro=new ResizeObserver(layout);ro.observe(stage);
 window.addEventListener('resize',layout);
 
 /* ---------- App-Ablauf ---------- */
-const views=['splash','signup','loading','done','main','settings'];
+const views=['splash','signup','loading','done','onboard','main','settings'];
 function show(v){for(const id of views)$(id).classList.toggle('on',id===v)}
 let timers=[],raf=0;
 const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
@@ -555,7 +588,7 @@ function fail(t){show('signup');$('fMsg').textContent=t}
 const de=m=>/already registered|already exists/i.test(m)?'Mit dieser E-Mail gibt es schon ein Konto. Melde dich an.':/Invalid login/i.test(m)?'E-Mail oder Passwort stimmt nicht.':/Email not confirmed/i.test(m)?'Bitte bestätige zuerst deine E-Mail.':/rate limit/i.test(m)?'Zu viele Versuche. Warte kurz und versuch es nochmal.':m;
 function welcome(user){
   const n=(user&&user.user_metadata&&(user.user_metadata.first_name||user.user_metadata.given_name||user.user_metadata.name))||'';
-  startMain(user);
+  loadProfile().then(p=>{if(p)startMain(user);else openOnboard(null,()=>startMain(user))});
 }
 async function auth(name,mail,pw){
   $('fMsg').textContent='';
@@ -635,7 +668,55 @@ async function afterSplash(){
 }
 if(sb){sb.auth.getSession().then(r=>{session=r.data.session});sb.auth.onAuthStateChange((ev,se)=>{session=se})}
 
+/* ---------- Einführung: Bundesland, Klasse, Schulform, Alter, Fächer ---------- */
+const OB={
+  laender:['Baden-Württemberg','Bayern','Berlin','Brandenburg','Bremen','Hamburg','Hessen','Mecklenburg-Vorpommern','Niedersachsen','Nordrhein-Westfalen','Rheinland-Pfalz','Saarland','Sachsen','Sachsen-Anhalt','Schleswig-Holstein','Thüringen'],
+  formen:['Grundschule','Hauptschule','Realschule','Gymnasium','Gesamtschule','Sekundarschule','Oberschule','Förderschule'],
+  faecher:['Mathe','Deutsch','Englisch','Französisch','Latein','Spanisch','Sachunterricht','Biologie','Chemie','Physik','Erdkunde','Geschichte','Sozialkunde','Ethik','Religion','Informatik','Kunst','Musik','Sport','Wirtschaft']
+};
+let prof={bundesland:'',klasse:0,schulform:'',alter_jahre:0,faecher:[]},obStep=0,afterOnboard=null;
+const OB_STEPS=[
+  {q:'Aus welchem Bundesland kommst du?',key:'bundesland',opts:()=>OB.laender},
+  {q:'In welche Klasse gehst du?',key:'klasse',opts:()=>[1,2,3,4,5,6,7,8,9,10]},
+  {q:'Auf welche Schule gehst du?',key:'schulform',opts:()=>prof.klasse<=4?['Grundschule','Förderschule']:OB.formen.filter(f=>f!=='Grundschule')},
+  {q:'Wie alt bist du?',key:'alter_jahre',opts:()=>[5,6,7,8,9,10,11,12,13,14,15,16,17,18]},
+  {q:'Welche Fächer hast du?',key:'faecher',multi:true,opts:()=>prof.klasse<=4?['Mathe','Deutsch','Englisch','Sachunterricht','Religion','Ethik','Kunst','Musik','Sport']:OB.faecher.filter(f=>f!=='Sachunterricht')}
+];
+function obRender(){
+  const st=OB_STEPS[obStep];$('obQ').textContent=st.q;$('obHint').textContent=st.multi?'Tippe alle an, die du hast.':'';
+  const box=$('obOpts');box.textContent='';box.className='obopts'+(st.key==='bundesland'?' wide':'');
+  for(const o of st.opts()){
+    const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=st.key==='klasse'?o+'. Klasse':st.key==='alter_jahre'?o+' Jahre':o;
+    const sel=st.multi?prof.faecher.includes(o):prof[st.key]===o;b.setAttribute('aria-pressed',sel);
+    b.addEventListener('click',()=>{
+      if(st.multi){prof.faecher=sel?prof.faecher.filter(x=>x!==o):[...prof.faecher,o];obRender();return}
+      prof[st.key]=o;if(st.key==='klasse'&&prof.schulform&&!OB_STEPS[2].opts().includes(prof.schulform))prof.schulform='';
+      obRender();setTimeout(()=>{if(obStep<OB_STEPS.length-1){obStep++;obRender()}},180);
+    });
+    box.appendChild(b);
+  }
+  $('obDots').textContent='';OB_STEPS.forEach((_,i)=>{const d=document.createElement('i');if(i<=obStep)d.className='on';$('obDots').appendChild(d)});
+  $('obBack').style.visibility=obStep?'visible':'hidden';
+  const last=obStep===OB_STEPS.length-1;$('obNext').hidden=!last;$('obMsg').textContent='';
+}
+$('obBack').addEventListener('click',()=>{if(obStep>0){obStep--;obRender()}});
+$('obNext').addEventListener('click',async()=>{
+  if(!prof.faecher.length){$('obMsg').textContent='Wähle mindestens ein Fach aus.';return}
+  $('obNext').disabled=true;
+  const row={bundesland:prof.bundesland,klasse:prof.klasse,schulform:prof.schulform,alter_jahre:prof.alter_jahre,faecher:prof.faecher,updated_at:new Date().toISOString()};
+  const{error}=await sb.from('profiles').upsert(row);
+  $('obNext').disabled=false;
+  if(error){$('obMsg').textContent='Speichern hat nicht geklappt: '+error.message;return}
+  if(afterOnboard)afterOnboard();
+});
+function openOnboard(existing,done){
+  prof=existing?{...existing,faecher:[...(existing.faecher||[])]}:{bundesland:'',klasse:0,schulform:'',alter_jahre:0,faecher:[]};
+  obStep=0;afterOnboard=done;obRender();show('onboard');
+}
+async function loadProfile(){if(!sb)return null;const{data}=await sb.from('profiles').select('*').maybeSingle();return data||null}
+
 /* ---------- Hauptbildschirm: Menü, Chats, Whiteboard ---------- */
+const OFF_TXT='Das ist kein Thema zur Schule. Darauf antwortet Lumo nicht.';
 const SYS=['Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Schüler der 1. bis 10. Klasse in Deutschland. Antworte immer auf Deutsch.',
 'STIL: Sehr kurz und übersichtlich. HÖCHSTENS 60 WÖRTER pro Antwort (ohne Zeichnung). Lieber eine kurze Liste mit "- " als lange Absätze. Begrüßung nur ein kurzer Satz. Einfache Wörter, passend zum Alter. Keine langen Einleitungen, keine Wiederholungen. Erkläre Schritt für Schritt und stelle am Ende höchstens eine kurze Rückfrage, damit das Kind mitdenkt. Löse Hausaufgaben nicht einfach komplett, sondern hilf beim Lösen.',
 'FORMAT: Kein Markdown außer "- " für Listen und **fett** für ein wichtiges Wort.',
@@ -688,7 +769,8 @@ function svgSafe(src){
 }
 function bubble(role,text,cls){
   const d=document.createElement('div');d.className='b '+(role==='user'?'u':'a')+(cls?' '+cls:'');
-  if(role==='user'||cls){d.textContent=text}else{
+  if(role!=='user'&&!cls&&/\[\[KEIN_SCHULTHEMA\]\]/.test(text)){d.classList.add('off');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';const sp=document.createElement('span');sp.textContent=OFF_TXT;d.appendChild(sp)}
+  else if(role==='user'||cls){d.textContent=text}else{
     const segs=text.split(/```svg\s*([\s\S]*?)```/);
     segs.forEach((seg,i)=>{
       if(i%2){const ok=svgSafe(seg);if(!ok)return;const fig=document.createElement('figure');fig.className='draw';
@@ -846,6 +928,7 @@ $('bform').addEventListener('submit',async e=>{
   try{
     const a=await askClaude(context(boardMsgs),BOARD_SYS,1500);
     boardMsgs.push({role:'assistant',content:a});
+    if(/\[\[KEIN_SCHULTHEMA\]\]/.test(a)){say.textContent=OFF_TXT;speak(OFF_TXT);bbusy=false;$('bsend').disabled=false;return}
     const txt=a.replace(/```svg[\s\S]*?```/g,'').replace(/\*\*/g,'').trim();say.textContent=txt||'Schau mal aufs Whiteboard!';
     speak(txt);
     const m=a.match(/```svg\s*([\s\S]*?)```/);if(m){const ok=svgSafe(m[1]);if(ok)lumoDraw(ok)}
@@ -853,6 +936,7 @@ $('bform').addEventListener('submit',async e=>{
   bbusy=false;$('bsend').disabled=false;
 });
 
+$('editProf').addEventListener('click',async()=>{drawer(false);const p=await loadProfile();openOnboard(p,()=>show('main'))});
 $('restart').addEventListener('click',splash);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 layout();
