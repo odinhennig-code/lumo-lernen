@@ -30,45 +30,45 @@ body.solo .stage{padding:0}
 body.solo .holder,body.solo .dev,body.solo .screen{position:static;transform:none;width:100%!important;height:100%!important;border-radius:0!important;box-shadow:none}
 body.solo .app{position:fixed}
 
-/* App */
-.app{--navy:#0E1E4A;--navy2:#1B3270;--sky:#EAF3FF;--sky2:#BFD9FF;--blue:#3D7BF7;--sun:#FFC23D;position:absolute;inset:0;overflow:hidden;font-family:'Nunito',sans-serif;color:var(--navy);background:var(--navy)}
-.view{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-[hidden]{display:none!important}
+/* App – helles Theme durchgehend */
+.app{--navy:#0E1E4A;--sky:#EAF3FF;--sky2:#BFD9FF;--blue:#3D7BF7;--sun:#FFC23D;position:absolute;inset:0;overflow:hidden;font-family:'Nunito',sans-serif;color:var(--navy);background:#fff}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:scale(1.02);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
+.view.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s}
 
 /* Logo */
 .logo{--s:110px;display:flex;flex-direction:column;align-items:center}
-.word{position:relative;display:flex;align-items:baseline;font-size:var(--s);font-weight:900;letter-spacing:-.035em;line-height:1;color:#fff}
+.word{position:relative;display:flex;align-items:baseline;font-size:var(--s);font-weight:900;letter-spacing:-.035em;line-height:1;color:var(--navy)}
 .o{width:.26em;height:.26em;border-radius:50%;border:.112em solid var(--sun);margin-left:.03em;box-sizing:content-box}
 .spark{position:absolute;width:.235em;height:.235em;top:.2em;right:-.18em;fill:var(--sun)}
 .line{width:calc(var(--s)*1.94);height:calc(var(--s)*.18);margin-top:calc(var(--s)*.01);overflow:visible}
 .line path{fill:none;stroke:var(--sun);stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-width:calc(var(--s)*.047)}
-.sub{font-size:calc(var(--s)*.176);font-weight:700;letter-spacing:.03em;color:var(--sky2);margin-top:calc(var(--s)*.08)}
-.logo.dark .word{color:var(--navy)}
-.logo.dark .sub{color:#6A7BA6}
+.sub{font-size:calc(var(--s)*.176);font-weight:700;letter-spacing:.03em;color:#6A7BA6;margin-top:calc(var(--s)*.08)}
 
 /* 1 Splash */
-#splash .logo{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
-#splash.go .word,#splash.go .sub{animation:fadeout .4s ease forwards}
-@keyframes fadeout{to{opacity:0;transform:scale(.94)}}
-.fly{position:absolute;pointer-events:none;overflow:visible;z-index:3}
-.fly path{fill:none;stroke:var(--sun);stroke-linecap:round}
-.blob{position:absolute;border-radius:50%;background:var(--sky);transform:translate(-50%,-50%) scale(0);z-index:2;pointer-events:none}
-.blob.big{transition:transform .75s cubic-bezier(.7,0,.2,1)}
-.drop{position:absolute;border-radius:50%;background:var(--sun);transform:translate(-50%,-50%);z-index:4;pointer-events:none;animation:drop .7s cubic-bezier(.2,.7,.3,1) forwards}
-@keyframes drop{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
+#splash{background:#fff}
+#splash.on .logo{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+#splash .word,#splash .sub{transition:opacity .7s ease,transform .9s cubic-bezier(.4,0,.2,1)}
+#splash.go .word,#splash.go .sub{opacity:0;transform:scale(.92) translateY(-6px)}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:5}
+.goo{position:absolute;inset:0;filter:url(#goo)}
+.dot{position:absolute;border-radius:50%;left:0;top:0;will-change:transform}
+.flyer{position:absolute;left:0;top:0;overflow:visible;will-change:transform;z-index:6}
+.flyer path{fill:none;stroke:var(--sun);stroke-linecap:round}
 
 /* 2 Konto erstellen */
 #signup{background:var(--sky);justify-content:flex-start;overflow-y:auto;padding:max(48px,8vh) 24px 32px}
-.card{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:stretch;gap:14px;animation:rise .6s .1s cubic-bezier(.2,.8,.2,1) both}
+.card{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:stretch;gap:14px}
+#signup.on .card>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+#signup.on .card>*:nth-child(2){animation-delay:.05s}#signup.on .card>*:nth-child(3){animation-delay:.1s}#signup.on .card>*:nth-child(4){animation-delay:.15s}#signup.on .card>*:nth-child(5){animation-delay:.2s}#signup.on .card>*:nth-child(n+6){animation-delay:.25s}
 .card .logo{--s:62px;align-self:center;margin-bottom:10px}
 .card h1{margin:0;font-size:30px;font-weight:900;line-height:1.1;text-align:center;letter-spacing:-.5px}
 .card .lead{margin:0 0 6px;text-align:center;color:#4E5F8A;font-size:16px}
-.btn{height:54px;border-radius:16px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;border:0;width:100%}
+.btn{height:54px;border-radius:16px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;border:0;width:100%;transition:transform .15s}
 .btn.google{background:#fff;color:var(--navy);box-shadow:0 0 0 1.5px var(--sky2)}
 .btn.google svg{width:22px;height:22px}
 .btn.main{background:var(--navy);color:#fff;margin-top:4px}
-.btn:active{transform:scale(.98)}
+.btn:active{transform:scale(.97)}
 .btn:focus-visible,.field input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .or{display:flex;align-items:center;gap:12px;color:#6A7BA6;font-size:14px;font-weight:700;margin:4px 0}
 .or::before,.or::after{content:"";flex:1;height:1.5px;background:var(--sky2)}
@@ -76,20 +76,21 @@ body.solo .app{position:fixed}
 .field label{font-size:14px;font-weight:800}
 .field input{height:52px;border-radius:14px;border:1.5px solid var(--sky2);background:#fff;padding:0 16px;font:600 16px 'Nunito',sans-serif;color:var(--navy)}
 .field input[aria-invalid=true]{border-color:#D93A3A}
-.err{font-size:13px;font-weight:700;color:#C42B2B;min-height:0}
+.err{font-size:13px;font-weight:700;color:#C42B2B}
 .small{text-align:center;font-size:15px;color:#4E5F8A;margin:6px 0 0}
 .small button{border:0;background:none;color:var(--blue);font-weight:800;padding:4px}
 
 /* 3 Laden */
-#loading{background:var(--navy)}
+#loading{background:var(--sky)}
 .ring-wrap{position:relative;display:flex;align-items:center;justify-content:center}
-.ring{position:absolute;width:calc(var(--r) * 1px);height:calc(var(--r) * 1px);animation:spin 1.4s linear infinite}
+.ring{position:absolute;width:calc(var(--r) * 1px);height:calc(var(--r) * 1px);animation:spin 1.6s cubic-bezier(.45,.1,.55,.9) infinite}
 .ring circle{fill:none;stroke-width:5}
-.ring .track{stroke:rgba(191,217,255,.18)}
-.ring .arc{stroke:var(--sun);stroke-linecap:round;stroke-dasharray:150 441}
+.ring .track{stroke:var(--sky2)}
+.ring .arc{stroke:var(--sun);stroke-linecap:round;stroke-dasharray:150 441;animation:breathe 1.6s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{stroke-dasharray:260 331}}
 #loading .logo{--s:64px}
-.status{position:absolute;bottom:12%;left:0;right:0;text-align:center;color:var(--sky2);font-weight:700;font-size:17px}
+.status{position:absolute;bottom:12%;left:0;right:0;text-align:center;color:#4E5F8A;font-weight:700;font-size:17px}
 
 /* 4 Fertig */
 #done{background:var(--sky);padding:24px;text-align:center}
@@ -118,6 +119,7 @@ body.solo .app{position:fixed}
     <div class="dev" id="dev">
       <div class="screen" id="screen">
         <div class="app" id="app">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter></defs></svg>
 
           <section class="view" id="splash">
             <div class="logo" id="splashLogo" role="img" aria-label="Lumo Lernen">
@@ -127,9 +129,9 @@ body.solo .app{position:fixed}
             </div>
           </section>
 
-          <section class="view" id="signup" hidden>
+          <section class="view" id="signup">
             <form class="card" id="form" novalidate>
-              <div class="logo dark" role="img" aria-label="Lumo Lernen">
+              <div class="logo" role="img" aria-label="Lumo Lernen">
                 <div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div>
                 <svg class="line" viewBox="0 0 330 30" preserveAspectRatio="none" aria-hidden="true"><path d="M8 18 C80 7 190 5 322 14"/></svg>
               </div>
@@ -145,7 +147,7 @@ body.solo .app{position:fixed}
             </form>
           </section>
 
-          <section class="view" id="loading" hidden>
+          <section class="view" id="loading">
             <div class="ring-wrap" id="ringWrap">
               <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="94"/><circle class="arc" cx="100" cy="100" r="94"/></svg>
               <div class="logo" role="img" aria-label="Lumo Lernen">
@@ -155,8 +157,8 @@ body.solo .app{position:fixed}
             <div class="status" id="status" role="status">Dein Konto wird erstellt …</div>
           </section>
 
-          <section class="view" id="done" hidden>
-            <div class="logo dark" role="img" aria-label="Lumo Lernen">
+          <section class="view" id="done">
+            <div class="logo" role="img" aria-label="Lumo Lernen">
               <div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div>
               <svg class="line" viewBox="0 0 330 30" preserveAspectRatio="none" aria-hidden="true"><path d="M8 18 C80 7 190 5 322 14"/></svg>
             </div>
@@ -209,55 +211,79 @@ window.addEventListener('resize',layout);
 
 /* ---------- App-Ablauf ---------- */
 const views=['splash','signup','loading','done'];
-function show(v){for(const id of views)$(id).hidden=id!==v}
-let timers=[];
+function show(v){for(const id of views)$(id).classList.toggle('on',id===v)}
+let timers=[],raf=0;
 const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
 function splash(){
-  timers.forEach(clearTimeout);timers=[];
-  app.querySelectorAll('.fly,.blob,.drop').forEach(n=>n.remove());
+  timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);
+  app.querySelectorAll('.fx').forEach(n=>n.remove());
   $('splash').classList.remove('go');$('splashLine').style.visibility='';
-  const lg=$('splashLogo');lg.style.animation='none';lg.offsetWidth;lg.style.animation='';
-  show('splash');
-  later(flyStroke,reduce?300:1700);
+  for(const id of views)$(id).style.transition='none';
+  show('splash');app.offsetWidth;
+  for(const id of views)$(id).style.transition='';
+  const sp=$('splash');sp.classList.remove('on');sp.offsetWidth;sp.classList.add('on');
+  later(flyStroke,reduce?300:1800);
 }
+
+function bez(p0,p1,p2,p3,t){const u=1-t;return u*u*u*p0+3*u*u*t*p1+3*u*t*t*p2+t*t*t*p3}
+function bezD(p0,p1,p2,p3,t){const u=1-t;return 3*u*u*(p1-p0)+6*u*t*(p2-p1)+3*t*t*(p3-p2)}
 
 function flyStroke(){
   const A=app.getBoundingClientRect(),k=A.width/app.clientWidth||1;
   const line=$('splashLine'),r=line.getBoundingClientRect();
-  const x=(r.left-A.left)/k,y=(r.top-A.top)/k,w=r.width/k,h=r.height/k;
+  const w=r.width/k,h=r.height/k,x0=(r.left-A.left)/k+w/2,y0=(r.top-A.top)/k+h/2;
   const W=app.clientWidth,H=app.clientHeight;
   const s=parseFloat(getComputedStyle($('splashLogo')).getPropertyValue('--s'));
+  const fx=document.createElement('div');fx.className='fx';app.appendChild(fx);
   const fly=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  fly.setAttribute('class','fly');fly.setAttribute('viewBox','0 0 330 30');fly.setAttribute('preserveAspectRatio','none');
+  fly.setAttribute('class','flyer');fly.setAttribute('viewBox','0 0 330 30');fly.setAttribute('preserveAspectRatio','none');
+  fly.style.width=w+'px';fly.style.height=h+'px';
   fly.innerHTML='<path d="M8 18 C80 7 190 5 322 14" stroke-width="'+(s*0.047*330/w)+'"/>';
-  Object.assign(fly.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
-  app.appendChild(fly);line.style.visibility='hidden';
+  fx.appendChild(fly);line.style.visibility='hidden';
   $('splash').classList.add('go');
-  const tx=W*0.5-(x+w/2),ty=H*0.5-(y+h/2);
-  const anim=fly.animate([
-    {transform:'translate(0,0) rotate(0) scale(1)'},
-    {transform:'translate('+(W*0.55)+'px,'+(-H*0.28)+'px) rotate(-25deg) scale(1.3)',offset:.35},
-    {transform:'translate('+(-W*0.6)+'px,'+(-H*0.12)+'px) rotate(18deg) scale(1.6)',offset:.7},
-    {transform:'translate('+tx+'px,'+(ty+H*0.05)+'px) rotate(0) scale(.2)'}
-  ],{duration:reduce?10:1100,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
-  anim.onfinish=()=>{fly.remove();burst(W/2,H/2+H*0.05)};
+  const ex=W*0.5,ey=H*0.55;
+  const P=[[x0,y0],[x0+W*0.75,y0-H*0.55],[x0-W*0.95,y0-H*0.35],[ex,ey]];
+  const dur=reduce?10:1500,t0=performance.now();let lastA=0;
+  function step(now){
+    const t=Math.min(1,(now-t0)/dur),e=ease(t);
+    const px=bez(P[0][0],P[1][0],P[2][0],P[3][0],e),py=bez(P[0][1],P[1][1],P[2][1],P[3][1],e);
+    let ang=Math.atan2(bezD(P[0][1],P[1][1],P[2][1],P[3][1],e),bezD(P[0][0],P[1][0],P[2][0],P[3][0],e))*180/Math.PI;
+    if(t<.02)ang=0;lastA+= (ang-lastA)*.35;
+    const sc=1+Math.sin(e*Math.PI)*0.5-e*0.75,wob=Math.sin(now/70)*6*(1-e);
+    fly.style.transform='translate('+(px-w/2)+'px,'+(py-h/2)+'px) rotate('+(lastA*(1-e*.6)+wob)+'deg) scale('+Math.max(.15,sc)+','+Math.max(.3,sc*(1+e*1.5))+')';
+    if(t<1)raf=requestAnimationFrame(step);else{fly.remove();splashAt(fx,ex,ey)}
+  }
+  raf=requestAnimationFrame(step);
 }
 
-function burst(cx,cy){
-  const W=app.clientWidth,H=app.clientHeight,R=Math.hypot(W,H)*2.1;
-  for(let i=0;i<10;i++){
-    const d=document.createElement('div'),a=i/10*Math.PI*2+Math.random()*.4,dist=60+Math.random()*90,sz=10+Math.random()*16;
-    d.className='drop';
-    Object.assign(d.style,{left:cx+'px',top:cy+'px',width:sz+'px',height:sz+'px'});
-    d.style.setProperty('--dx',Math.cos(a)*dist+'px');d.style.setProperty('--dy',Math.sin(a)*dist+'px');
-    app.appendChild(d);later(()=>d.remove(),800);
+function splashAt(fx,cx,cy){
+  const W=app.clientWidth,H=app.clientHeight,R=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))*1.15;
+  const flood=document.createElement('div');flood.className='goo';fx.appendChild(flood);
+  const drops=document.createElement('div');drops.className='goo';fx.appendChild(drops);
+  const mk=(par,c,sz)=>{const d=document.createElement('div');d.className='dot';d.style.background=c;d.style.width=d.style.height=sz+'px';par.appendChild(d);return d};
+  const main=mk(flood,'#EAF3FF',100);
+  const sats=[];for(let i=0;i<9;i++)sats.push({el:mk(flood,'#EAF3FF',100),a:i/9*Math.PI*2+Math.random()*.3,f:.32+Math.random()*.18,sp:.6+Math.random()*.8,ph:Math.random()*6});
+  const ps=[];for(let i=0;i<16;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*7,sz=10+Math.random()*20;ps.push({el:mk(drops,'#FFC23D',sz),x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,sz,life:1})}
+  const core=mk(drops,'#FFC23D',60);
+  const dur=reduce?10:1600,t0=performance.now();let shown=false;
+  function step(now){
+    const t=Math.min(1,(now-t0)/dur);
+    const g=t<.12?0:(t-.12)/.88,gr=1-Math.pow(1-g,3)*Math.cos(g*5)*(1-g)-(1-g)*(1-g)*0;
+    const rad=Math.max(0,R*(1-Math.pow(1-g,2.6)));
+    main.style.transform='translate('+(cx-50)+'px,'+(cy-50)+'px) scale('+(rad*2/100)+')';
+    for(const s of sats){const ang=s.a+now/1000*s.sp,rr=rad*(.78+Math.sin(now/260+s.ph)*.08),sr=rad*s.f;
+      s.el.style.transform='translate('+(cx+Math.cos(ang)*rr-50)+'px,'+(cy+Math.sin(ang)*rr-50)+'px) scale('+(sr*2/100)+')'}
+    const cs=Math.max(0,1.4*Math.sin(Math.min(1,t*3)*Math.PI));
+    core.style.transform='translate('+(cx-30)+'px,'+(cy-30)+'px) scale('+cs+')';
+    for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.vx*=.985;p.life-=.022;
+      p.el.style.transform='translate('+(p.x-p.sz/2)+'px,'+(p.y-p.sz/2)+'px) scale('+Math.max(0,p.life)+')'}
+    if(!shown&&t>.55){shown=true;$('form').reset();clearErrs();show('signup')}
+    if(t<1)raf=requestAnimationFrame(step);else{fx.style.transition='opacity .4s';fx.style.opacity='0';later(()=>fx.remove(),450)}
   }
-  const b=document.createElement('div');b.className='blob big';
-  Object.assign(b.style,{left:cx+'px',top:cy+'px',width:R+'px',height:R+'px'});
-  app.appendChild(b);b.offsetWidth;b.style.transform='translate(-50%,-50%) scale(1)';
-  later(()=>{show('signup');$('form').reset();clearErrs();b.remove()},reduce?20:780);
+  raf=requestAnimationFrame(step);
 }
 
 /* Formular */
@@ -285,7 +311,8 @@ function create(name){
 
 $('restart').addEventListener('click',splash);
 layout();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();splash()});else splash();
+splash();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 }
 </script>
 </body>
