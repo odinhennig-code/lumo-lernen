@@ -469,7 +469,7 @@ function splashAt(fx,cx,cy){
     core.style.transform='translate('+(cx-30)+'px,'+(cy-30)+'px) scale('+cs+')';
     for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.vx*=.985;p.life-=.022;
       p.el.style.transform='translate('+(p.x-p.sz/2)+'px,'+(p.y-p.sz/2)+'px) scale('+Math.max(0,p.life)+')'}
-    if(!shown&&t>.55){shown=true;$('form').reset();clearErrs();$('fMsg').textContent='';if(session){welcome(session.user)}else show('signup')}
+    if(!shown&&t>.55){shown=true;$('form').reset();clearErrs();$('fMsg').textContent='';afterSplash()}
     if(t<1)raf=requestAnimationFrame(step);else{fx.style.transition='opacity .4s';fx.style.opacity='0';later(()=>fx.remove(),450)}
   }
   raf=requestAnimationFrame(step);
@@ -506,7 +506,8 @@ $('login').addEventListener('click',()=>{
 });
 /* ---------- Supabase ---------- */
 const SB_URL='https://huknaqqjcxdtszgsrmvt.supabase.co',SB_KEY='sb_publishable_AoXsUK0FNHpiCQaQrddaYg_EZN42QjE';
-const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'lumo-auth'}}):null;
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function fail(t){show('signup');$('fMsg').textContent=t}
 const de=m=>/already registered|already exists/i.test(m)?'Mit dieser E-Mail gibt es schon ein Konto. Melde dich an.':/Invalid login/i.test(m)?'E-Mail oder Passwort stimmt nicht.':/Email not confirmed/i.test(m)?'Bitte bestätige zuerst deine E-Mail.':/rate limit/i.test(m)?'Zu viele Versuche. Warte kurz und versuch es nochmal.':m;
@@ -585,6 +586,11 @@ $('openSet').addEventListener('click',()=>{drawer(false);renderSet();show('setti
 $('closeSet').addEventListener('click',()=>show('main'));
 
 let session=null;
+async function afterSplash(){
+  let se=session;
+  if(sb){try{const r=await sb.auth.getSession();se=r.data.session}catch(e){}}
+  if(se)welcome(se.user);else show('signup');
+}
 if(sb){sb.auth.getSession().then(r=>{session=r.data.session});sb.auth.onAuthStateChange((ev,se)=>{session=se})}
 
 /* ---------- Hauptbildschirm: Menü, Chats, Whiteboard ---------- */
