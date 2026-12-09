@@ -596,9 +596,22 @@ if(sb){sb.auth.getSession().then(r=>{session=r.data.session});sb.auth.onAuthStat
 /* ---------- Hauptbildschirm: Menü, Chats, Whiteboard ---------- */
 const SYS='Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Schüler der 1. bis 10. Klasse (Haupt-, Realschule, Gymnasium) in Deutschland. Antworte auf Deutsch, kurz und klar, passend zum Alter. Erkläre Schritt für Schritt und rege zum Mitdenken an, statt Hausaufgaben einfach komplett zu lösen. Nutze kein Markdown außer einfachen Aufzählungen.';
 let uid='gast',chats=[],chat=null,busy=false;
-const ck=()=> 'lumo-chats-'+uid;
-const loadChats=()=>{try{chats=JSON.parse(localStorage.getItem(ck())||'[]')}catch(e){chats=[]}};
-const saveChats=()=>{try{localStorage.setItem(ck(),JSON.stringify(chats.slice(0,50)))}catch(e){}};
+/* Chats liegen in Supabase: auf jedem Gerät gleich */
+async function loadChats(){
+  chats=[];if(!sb)return;
+  const{data,error}=await sb.from('chats').select('id,title,messages,updated_at').order('updated_at',{ascending:false}).limit(50);
+  if(!error)chats=(data||[]).map(c=>({id:c.id,title:c.title,msgs:Array.isArray(c.messages)?c.messages:[]}));
+  renderList();
+}
+async function saveChat(c){
+  if(!sb||!c)return;
+  if(!c.id){const{data,error}=await sb.from('chats').insert({title:c.title,messages:c.msgs}).select('id').single();if(!error)c.id=data.id;return}
+  await sb.from('chats').update({title:c.title,messages:c.msgs,updated_at:new Date().toISOString()}).eq('id',c.id);
+}
+function context(msgs){
+  const out=[];for(const m of msgs.slice(-12)){const last=out[out.length-1];if(last&&last.role===m.role)last.content+='\n\n'+m.content;else out.push({role:m.role,content:m.content})}
+  while(out.length&&out[0].role!=='user')out.shift();return out;
+}
 function drawer(o){$('drawer').classList.toggle('open',o);$('scrim').classList.toggle('on',o)}
 $('openDrawer').addEventListener('click',()=>drawer(true));
 $('closeDrawer').addEventListener('click',()=>drawer(false));
@@ -613,7 +626,7 @@ function renderList(){
   const L=$('chatList');L.textContent='';
   if(!chats.length){const e=document.createElement('div');e.className='cempty';e.textContent='Noch keine Chats';L.appendChild(e);return}
   for(const c of chats){const b=document.createElement('button');b.className='citem';b.textContent=c.title;
-    b.setAttribute('aria-current',!!(chat&&chat.id===c.id&&$('pChat').classList.contains('on')));
+    b.setAttribute('aria-current',!!(chat===c&&$('pChat').classList.contains('on')));
     b.addEventListener('click',()=>{chat=c;renderMsgs();panel('pChat',c.title)});L.appendChild(b)}
 }
 function bubble(role,text,cls){const d=document.createElement('div');d.className='b '+(role==='user'?'u':'a')+(cls?' '+cls:'');d.textContent=text;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
@@ -623,23 +636,22 @@ function renderMsgs(){
   for(const m of chat.msgs)bubble(m.role,m.content);
 }
 function startMain(user){
-  uid=user&&user.id?user.id:'gast';$('openSet').hidden=true;checkAdmin(uid);loadChats();chat=null;renderMsgs();panel('pChat','Chat');show('main');
+  uid=user&&user.id?user.id:'gast';$('openSet').hidden=true;checkAdmin(uid);chat=null;renderMsgs();loadChats();panel('pChat','Chat');show('main');
 }
 const ta=$('ask');
 ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px'});
 ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('composer').requestSubmit()}});
 $('composer').addEventListener('submit',async e=>{
   e.preventDefault();const t=ta.value.trim();if(!t||busy)return;
-  if(!chat){chat={id:Date.now().toString(36),title:t.slice(0,40),msgs:[]};chats.unshift(chat);$('msgs').textContent='';}
-  chat.msgs.push({role:'user',content:t});bubble('user',t);ta.value='';ta.style.height='auto';saveChats();renderList();$('paneTitle').textContent=chat.title;
+  if(!chat){chat={id:null,title:t.slice(0,40),msgs:[]};chats.unshift(chat);$('msgs').textContent='';}
+  chat.msgs.push({role:'user',content:t});bubble('user',t);ta.value='';ta.style.height='auto';renderList();$('paneTitle').textContent=chat.title;
   busy=true;$('sendBtn').disabled=true;
+  const c=chat;await saveChat(c);
   const dots=document.createElement('div');dots.className='b a dots';dots.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(dots);$('msgs').scrollTop=1e9;
   try{
-    const ctx=chat.msgs.slice(-10);
-    const a=await askClaude(ctx,SYS,700);
-    dots.remove();chat.msgs.push({role:'assistant',content:a});bubble('assistant',a);saveChats();
-  }catch(err){dots.remove();chat.msgs.pop();saveChats();
-    bubble('assistant',err.message,'err')}
+    const a=await askClaude(context(c.msgs),SYS,700);
+    dots.remove();c.msgs.push({role:'assistant',content:a});if(chat===c)bubble('assistant',a);await saveChat(c);
+  }catch(err){dots.remove();if(chat===c)bubble('assistant',err.message,'err')}
   busy=false;$('sendBtn').disabled=false;
 });
 /* Whiteboard */
