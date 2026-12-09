@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
       input_tokens: j.usage?.input_tokens || 0, output_tokens: j.usage?.output_tokens || 0, usd,
     });
     let text = (j.content || []).filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("");
-    if (text.includes("[[KEIN_SCHULTHEMA]]")) text = "Das ist kein Thema zur Schule. Darauf antwortet Lumo nicht.";
+    if (text.includes("[[KEIN_SCHULTHEMA]]")) text = "Das ist kein Schulthema. Frag mich etwas zur Schule, dann helfe ich dir gern!";
     return json({ text });
   } catch (e) {
     return json({ error: String(e?.message || e) }, 500);
