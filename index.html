@@ -97,6 +97,39 @@ body.solo .app{position:fixed}
 #done .logo{--s:72px;margin-bottom:28px}
 #done h2{margin:0;font-size:30px;font-weight:900;line-height:1.1}
 #done p{margin:10px 0 0;color:#4E5F8A;font-size:17px}
+
+/* Einstellungen */
+.gear{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:14px;border:0;background:#fff;box-shadow:0 0 0 1.5px var(--sky2);display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.gear svg{width:24px;height:24px}
+#settings{background:var(--sky);justify-content:flex-start;overflow-y:auto;padding:0 20px 32px}
+.sbar{position:sticky;top:0;width:100%;max-width:520px;display:flex;align-items:center;gap:8px;padding:18px 0 12px;background:var(--sky);z-index:2}
+.sbar h2{margin:0;font-size:26px;font-weight:900}
+.back{width:44px;height:44px;border:0;border-radius:12px;background:#fff;box-shadow:0 0 0 1.5px var(--sky2);display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.back svg{width:22px;height:22px}
+.set{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px}
+.box{background:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 0 1.5px #DCE9FF}
+.box h3{margin:0;font-size:18px;font-weight:900}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px}
+.row span:first-child{color:#4E5F8A;font-weight:700}
+.row b{font-weight:900;text-align:right}
+.big{font-size:40px;font-weight:900;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.hint{font-size:13px;color:#6A7BA6;margin:0}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns .btn{flex:1 1 120px;height:46px;font-size:15px;border-radius:12px}
+.btn.soft{background:var(--sky);color:var(--navy)}
+.btn.warn{background:#FFE9E9;color:#B42323}
+.pick{display:flex;gap:8px}
+.pick button{flex:1;border:0;border-radius:12px;background:var(--sky);padding:10px;font-weight:800;font-size:15px;color:var(--navy);text-align:left;line-height:1.25}
+.pick button small{display:block;font-weight:600;font-size:12px;color:#6A7BA6}
+.pick button[aria-pressed=true]{background:var(--navy);color:#fff}
+.pick button[aria-pressed=true] small{color:var(--sky2)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bars i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:var(--sky2);min-height:3px}
+.bars div.today i{background:var(--sun)}
+.bars em{font-style:normal;font-size:11px;font-weight:700;color:#6A7BA6}
+.msg{font-size:14px;font-weight:700;margin:0;min-height:0}
+.msg.ok{color:#18794E}.msg.bad{color:#C42B2B}
 </style>
 </head>
 <body>
@@ -158,6 +191,7 @@ body.solo .app{position:fixed}
           </section>
 
           <section class="view" id="done">
+            <button class="gear" id="openSet" aria-label="Einstellungen öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
             <div class="logo" role="img" aria-label="Lumo Lernen">
               <div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div>
               <svg class="line" viewBox="0 0 330 30" preserveAspectRatio="none" aria-hidden="true"><path d="M8 18 C80 7 190 5 322 14"/></svg>
@@ -165,6 +199,43 @@ body.solo .app{position:fixed}
             <h2 id="hello">Willkommen!</h2>
             <p>Dein Konto ist fertig.</p>
           </section>
+          <section class="view" id="settings">
+            <div class="sbar"><button class="back" id="closeSet" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2>Einstellungen</h2></div>
+            <div class="set">
+              <div class="box">
+                <h3>KI-Kosten</h3>
+                <div class="row"><span>Heute</span><span class="big" id="cToday">0,00 €</span></div>
+                <div class="bars" id="cBars"></div>
+                <div class="row"><span>Letzte 7 Tage</span><b id="cWeek">0,00 €</b></div>
+                <div class="row"><span>Anfragen heute</span><b id="cReq">0</b></div>
+                <div class="field"><label for="limit">Tageslimit in €</label><input id="limit" type="number" min="0" step="0.05" inputmode="decimal" placeholder="z. B. 0,50"></div>
+                <p class="hint">Ist das Limit erreicht, stellt Lumo für heute keine KI-Anfragen mehr.</p>
+              </div>
+              <div class="box">
+                <h3>Claude-Schlüssel</h3>
+                <div class="row"><span>Status</span><b id="kState">Kein Schlüssel</b></div>
+                <div class="row"><span>Gültig bis</span><b id="kExp">–</b></div>
+                <div class="field"><label for="key">Neuen Schlüssel eintragen</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></div>
+                <div class="field"><label for="days">Gültig für (Tage)</label><input id="days" type="number" min="1" max="365" value="7" inputmode="numeric"></div>
+                <div class="btns"><button class="btn main" id="kSave" type="button">Speichern</button><button class="btn soft" id="kTest" type="button">Testen</button><button class="btn warn" id="kDel" type="button">Löschen</button></div>
+                <p class="msg" id="kMsg" role="status"></p>
+                <p class="hint">Der Schlüssel wird nur auf diesem Gerät gespeichert, nicht auf GitHub.</p>
+              </div>
+              <div class="box">
+                <h3>KI-Modell</h3>
+                <div class="pick" role="group" aria-label="KI-Modell">
+                  <button id="m-haiku" type="button">Haiku 5.5<small>sehr günstig</small></button>
+                  <button id="m-sonnet" type="button">Sonnet 5.5<small>klüger, ca. 20× teurer</small></button>
+                </div>
+              </div>
+              <div class="box">
+                <h3>Umrechnung</h3>
+                <div class="field"><label for="rate">1 US-Dollar in Euro</label><input id="rate" type="number" min="0.1" max="5" step="0.01" inputmode="decimal"></div>
+                <p class="hint">Claude rechnet in Dollar ab. Hier stellst du den aktuellen Kurs ein.</p>
+              </div>
+            </div>
+          </section>
+
 
         </div>
       </div>
@@ -210,7 +281,7 @@ const ro=new ResizeObserver(layout);ro.observe(stage);
 window.addEventListener('resize',layout);
 
 /* ---------- App-Ablauf ---------- */
-const views=['splash','signup','loading','done'];
+const views=['splash','signup','loading','done','settings'];
 function show(v){for(const id of views)$(id).classList.toggle('on',id===v)}
 let timers=[],raf=0;
 const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
@@ -325,6 +396,65 @@ function create(name){
   show('loading');$('status').textContent='Dein Konto wird erstellt …';
   later(()=>{$('hello').textContent=name?'Willkommen, '+name+'!':'Willkommen!';show('done')},2600);
 }
+
+
+/* ---------- KI: Schlüssel, Modell, Kosten ---------- */
+const AI={
+  models:{haiku:{id:'claude-haiku-5-5',inp:0.10,out:0.50},sonnet:{id:'claude-sonnet-5-5',inp:2,out:10}},
+  load(){try{return JSON.parse(localStorage.getItem('lumo-ai')||'{}')}catch(e){return{}}},
+  save(o){try{localStorage.setItem('lumo-ai',JSON.stringify(o))}catch(e){}}
+};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const eur=v=>v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:v<0.1&&v>0?4:2})+' €';
+function cfg(){const c=AI.load();c.model=c.model||'haiku';c.rate=c.rate||0.86;c.days=c.days||{};return c}
+function costUSD(model,u){const m=AI.models[model];return(u.input_tokens*m.inp+u.output_tokens*m.out)/1e6}
+async function askClaude(messages,system,maxTokens){
+  const c=cfg();
+  if(!c.key)throw new Error('Kein Claude-Schlüssel eingetragen.');
+  if(c.exp&&Date.now()>c.exp)throw new Error('Der Schlüssel ist abgelaufen.');
+  const d=c.days[today()]||{usd:0,n:0};
+  if(c.limit&&d.usd*c.rate>=c.limit)throw new Error('Das Tageslimit ist erreicht.');
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:AI.models[c.model].id,max_tokens:maxTokens||600,system,messages})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error&&j.error.message?j.error.message:'Fehler '+r.status);
+  const c2=cfg(),k=today(),day=c2.days[k]||{usd:0,n:0};
+  day.usd+=costUSD(c2.model,j.usage||{input_tokens:0,output_tokens:0});day.n++;c2.days[k]=day;
+  const keep=Object.keys(c2.days).sort().slice(-30);c2.days=Object.fromEntries(keep.map(x=>[x,c2.days[x]]));
+  AI.save(c2);renderSet();
+  return(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+}
+window.askClaude=askClaude;
+function renderSet(){
+  const c=cfg(),t=today(),d=c.days[t]||{usd:0,n:0};
+  $('cToday').textContent=eur(d.usd*c.rate);$('cReq').textContent=d.n;
+  let week=0,html='',max=0;const list=[];
+  for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');const v=(c.days[k]||{usd:0}).usd*c.rate;week+=v;max=Math.max(max,v);list.push([x,v,i===0])}
+  for(const[x,v,isT]of list)html+='<div class="'+(isT?'today':'')+'"><i style="height:'+(max?Math.max(4,v/max*70):4)+'px" title="'+eur(v)+'"></i><em>'+x.toLocaleDateString('de-DE',{weekday:'short'}).slice(0,2)+'</em></div>';
+  $('cBars').innerHTML=html;$('cWeek').textContent=eur(week);
+  if(document.activeElement!==$('limit'))$('limit').value=c.limit||'';
+  if(document.activeElement!==$('rate'))$('rate').value=c.rate;
+  $('kState').textContent=c.key?'Gespeichert (…'+c.key.slice(-4)+')':'Kein Schlüssel';
+  $('kExp').textContent=c.exp?new Date(c.exp).toLocaleDateString('de-DE',{day:'numeric',month:'long'})+(Date.now()>c.exp?' (abgelaufen)':' (noch '+Math.ceil((c.exp-Date.now())/864e5)+' Tage)'):'–';
+  $('m-haiku').setAttribute('aria-pressed',c.model==='haiku');$('m-sonnet').setAttribute('aria-pressed',c.model==='sonnet');
+}
+const msg=(t,ok)=>{$('kMsg').textContent=t;$('kMsg').className='msg '+(ok?'ok':'bad')};
+$('kSave').addEventListener('click',()=>{
+  const v=$('key').value.trim(),days=Math.max(1,parseInt($('days').value,10)||7);
+  if(!/^sk-ant-/.test(v)){msg('Das sieht nicht nach einem Claude-Schlüssel aus. Er beginnt mit sk-ant-.',false);return}
+  const c=cfg();c.key=v;c.exp=Date.now()+days*864e5;AI.save(c);$('key').value='';msg('Schlüssel gespeichert.',true);renderSet();
+});
+$('kTest').addEventListener('click',async()=>{
+  msg('Teste …',true);
+  try{const a=await askClaude([{role:'user',content:'Antworte nur mit: OK'}],'',5);msg('Funktioniert. Antwort: '+a.trim(),true)}catch(e){msg(e.message,false)}
+});
+$('kDel').addEventListener('click',()=>{const c=cfg();delete c.key;delete c.exp;AI.save(c);msg('Schlüssel gelöscht.',true);renderSet()});
+$('m-haiku').addEventListener('click',()=>{const c=cfg();c.model='haiku';AI.save(c);renderSet()});
+$('m-sonnet').addEventListener('click',()=>{const c=cfg();c.model='sonnet';AI.save(c);renderSet()});
+$('limit').addEventListener('change',()=>{const c=cfg();const v=parseFloat(String($('limit').value).replace(',','.'));c.limit=v>0?v:0;AI.save(c)});
+$('rate').addEventListener('change',()=>{const c=cfg();const v=parseFloat(String($('rate').value).replace(',','.'));if(v>0)c.rate=v;AI.save(c);renderSet()});
+$('openSet').addEventListener('click',()=>{renderSet();show('settings')});
+$('closeSet').addEventListener('click',()=>show('done'));
 
 $('restart').addEventListener('click',splash);
 layout();
