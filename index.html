@@ -392,7 +392,9 @@ $('form').addEventListener('submit',e=>{
   if(p.length<8){setErr(F.pw,'e-pw','Das Passwort braucht mindestens 8 Zeichen.');ok=false}
   if(ok)auth(n,m,p);
 });
+const GOOGLE_ON=false;
 $('google').addEventListener('click',async()=>{
+  if(!GOOGLE_ON){$('fMsg').textContent='Die Anmeldung mit Google kommt bald. Nutze bis dahin E-Mail.';return}
   if(!sb)return fail('Keine Verbindung zum Server.');
   const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
   if(error)fail(/not enabled|provider/i.test(error.message)?'Die Anmeldung mit Google kommt bald. Nutze bis dahin E-Mail.':error.message);
