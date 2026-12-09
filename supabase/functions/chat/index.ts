@@ -66,7 +66,8 @@ Deno.serve(async (req) => {
       user_id: u.user.id, model: cfg.model,
       input_tokens: j.usage?.input_tokens || 0, output_tokens: j.usage?.output_tokens || 0, usd,
     });
-    const text = (j.content || []).filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("");
+    let text = (j.content || []).filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("");
+    if (text.includes("[[KEIN_SCHULTHEMA]]")) text = "Das ist kein Thema zur Schule. Darauf antwortet Lumo nicht.";
     return json({ text });
   } catch (e) {
     return json({ error: String(e?.message || e) }, 500);

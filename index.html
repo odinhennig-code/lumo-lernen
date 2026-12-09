@@ -769,7 +769,7 @@ function svgSafe(src){
 }
 function bubble(role,text,cls){
   const d=document.createElement('div');d.className='b '+(role==='user'?'u':'a')+(cls?' '+cls:'');
-  if(role!=='user'&&!cls&&/\[\[KEIN_SCHULTHEMA\]\]/.test(text)){d.classList.add('off');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';const sp=document.createElement('span');sp.textContent=OFF_TXT;d.appendChild(sp)}
+  if(role!=='user'&&!cls&&/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein Thema zur Schule/.test(text.trim())){d.classList.add('off');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';const sp=document.createElement('span');sp.textContent=OFF_TXT;d.appendChild(sp)}
   else if(role==='user'||cls){d.textContent=text}else{
     const segs=text.split(/```svg\s*([\s\S]*?)```/);
     segs.forEach((seg,i)=>{
@@ -928,7 +928,7 @@ $('bform').addEventListener('submit',async e=>{
   try{
     const a=await askClaude(context(boardMsgs),BOARD_SYS,1500);
     boardMsgs.push({role:'assistant',content:a});
-    if(/\[\[KEIN_SCHULTHEMA\]\]/.test(a)){say.textContent=OFF_TXT;speak(OFF_TXT);bbusy=false;$('bsend').disabled=false;return}
+    if(/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein Thema zur Schule/.test(a.trim())){say.textContent=OFF_TXT;speak(OFF_TXT);bbusy=false;$('bsend').disabled=false;return}
     const txt=a.replace(/```svg[\s\S]*?```/g,'').replace(/\*\*/g,'').trim();say.textContent=txt||'Schau mal aufs Whiteboard!';
     speak(txt);
     const m=a.match(/```svg\s*([\s\S]*?)```/);if(m){const ok=svgSafe(m[1]);if(ok)lumoDraw(ok)}
