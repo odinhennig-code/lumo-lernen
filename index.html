@@ -195,6 +195,13 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .tool.on{box-shadow:0 0 0 2.5px var(--navy)}
 #board{flex:1;width:100%;touch-action:none;cursor:crosshair;display:block;min-height:0}
 .empty{flex:1;display:flex;align-items:center;justify-content:center;color:#6A7BA6;font-weight:700;font-size:17px}
+
+.b.a p{margin:0 0 6px}.b.a p:last-child{margin-bottom:0}
+.b.a ul{margin:4px 0 6px;padding-left:20px}.b.a li{margin:2px 0}
+.b.a{white-space:normal}
+.draw{margin:8px 0 4px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1.5px var(--sky2)}
+.draw img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.toboard{display:block;width:100%;border:0;border-top:1.5px solid var(--sky2);background:#fff;padding:10px;font:800 14px 'Nunito',sans-serif;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -594,7 +601,11 @@ async function afterSplash(){
 if(sb){sb.auth.getSession().then(r=>{session=r.data.session});sb.auth.onAuthStateChange((ev,se)=>{session=se})}
 
 /* ---------- Hauptbildschirm: Menü, Chats, Whiteboard ---------- */
-const SYS='Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Schüler der 1. bis 10. Klasse (Haupt-, Realschule, Gymnasium) in Deutschland. Antworte auf Deutsch, kurz und klar, passend zum Alter. Erkläre Schritt für Schritt und rege zum Mitdenken an, statt Hausaufgaben einfach komplett zu lösen. Nutze kein Markdown außer einfachen Aufzählungen.';
+const SYS=['Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Schüler der 1. bis 10. Klasse in Deutschland. Antworte immer auf Deutsch.',
+'STIL: Kurz und übersichtlich. Höchstens 3 bis 5 kurze Sätze oder eine kurze Liste mit "- ". Einfache Wörter, passend zum Alter. Keine langen Einleitungen, keine Wiederholungen. Erkläre Schritt für Schritt und stelle am Ende höchstens eine kurze Rückfrage, damit das Kind mitdenkt. Löse Hausaufgaben nicht einfach komplett, sondern hilf beim Lösen.',
+'FORMAT: Kein Markdown außer "- " für Listen und **fett** für ein wichtiges Wort.',
+'ZEICHNEN: Wenn jemand dich bittet, etwas zu zeichnen, zu malen, zu skizzieren oder zu veranschaulichen (oder eine Zeichnung beim Erklären wirklich hilft), dann zeichne es als SVG. Schreibe erst einen kurzen Satz, dann genau einen Block: ```svg ... ```. Regeln für das SVG: viewBox="0 0 400 300", keine width/height, weißer Hintergrund, klare Formen, kräftige Farben (Dunkelblau #0E1E4A, Blau #3D7BF7, Gelb #FFC23D, Grün #2BB673, Rot #E5484D), Beschriftungen mit font-family="Nunito, Arial" und font-size mindestens 16. Kein Script, keine Bilder von außen, keine Links. Halte die Zeichnung einfach (unter 60 Elementen).'].join('\n');
+
 let uid='gast',chats=[],chat=null,busy=false;
 /* Chats liegen in Supabase: auf jedem Gerät gleich */
 async function loadChats(){
@@ -629,7 +640,35 @@ function renderList(){
     b.setAttribute('aria-current',!!(chat===c&&$('pChat').classList.contains('on')));
     b.addEventListener('click',()=>{chat=c;renderMsgs();panel('pChat',c.title)});L.appendChild(b)}
 }
-function bubble(role,text,cls){const d=document.createElement('div');d.className='b '+(role==='user'?'u':'a')+(cls?' '+cls:'');d.textContent=text;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
+function inlineFmt(el,line){const parts=line.split(/\*\*(.+?)\*\*/g);parts.forEach((p,i)=>{if(i%2){const b=document.createElement('b');b.textContent=p;el.appendChild(b)}else if(p)el.appendChild(document.createTextNode(p))})}
+function svgSafe(src){
+  if(!/^<svg[\s>]/i.test(src.trim()))return null;
+  const doc=new DOMParser().parseFromString(src,'image/svg+xml');const svg=doc.documentElement;
+  if(!svg||svg.nodeName.toLowerCase()!=='svg'||doc.querySelector('parsererror'))return null;
+  svg.querySelectorAll('script,foreignObject,image,a,iframe,use[href^="http"]').forEach(n=>n.remove());
+  svg.querySelectorAll('*').forEach(n=>{for(const at of[...n.attributes])if(/^on/i.test(at.name)||/javascript:/i.test(at.value))n.removeAttribute(at.name)});
+  if(!svg.getAttribute('viewBox'))svg.setAttribute('viewBox','0 0 400 300');
+  svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.removeAttribute('width');svg.removeAttribute('height');
+  return new XMLSerializer().serializeToString(svg);
+}
+function bubble(role,text,cls){
+  const d=document.createElement('div');d.className='b '+(role==='user'?'u':'a')+(cls?' '+cls:'');
+  if(role==='user'||cls){d.textContent=text}else{
+    const segs=text.split(/```svg\s*([\s\S]*?)```/);
+    segs.forEach((seg,i)=>{
+      if(i%2){const ok=svgSafe(seg);if(!ok)return;const fig=document.createElement('figure');fig.className='draw';
+        const img=document.createElement('img');img.alt='Zeichnung von Lumo';img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ok);
+        const bt=document.createElement('button');bt.type='button';bt.className='toboard';bt.textContent='Aufs Whiteboard';
+        bt.addEventListener('click',()=>{panel('pBoard','Whiteboard');setTimeout(()=>{const W=cv.width,H=cv.height,sc=Math.min(W/400,H/300)*0.9;cx.drawImage(img,(W-400*sc)/2,(H-300*sc)/2,400*sc,300*sc)},60)});
+        fig.append(img,bt);d.appendChild(fig);return}
+      const lines=seg.replace(/^\n+|\n+$/g,'').split('\n');let ul=null;
+      for(const ln of lines){
+        if(/^\s*[-•]\s+/.test(ln)){if(!ul){ul=document.createElement('ul');d.appendChild(ul)}const li=document.createElement('li');inlineFmt(li,ln.replace(/^\s*[-•]\s+/,''));ul.appendChild(li);continue}
+        ul=null;if(!ln.trim()){continue}
+        const p=document.createElement('p');inlineFmt(p,ln);d.appendChild(p)}
+    });
+  }
+  $('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
 function renderMsgs(){
   const M=$('msgs');M.textContent='';
   if(!chat||!chat.msgs.length){M.innerHTML='<div class="hi"><div class="logo"><div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div></div>Was möchtest du heute lernen?</div>';return}
@@ -649,7 +688,8 @@ $('composer').addEventListener('submit',async e=>{
   const c=chat;await saveChat(c);
   const dots=document.createElement('div');dots.className='b a dots';dots.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(dots);$('msgs').scrollTop=1e9;
   try{
-    const a=await askClaude(context(c.msgs),SYS,700);
+    const want=/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich/i.test(t);
+    const a=await askClaude(context(c.msgs),SYS,want?1500:450);
     dots.remove();c.msgs.push({role:'assistant',content:a});if(chat===c)bubble('assistant',a);await saveChat(c);
   }catch(err){dots.remove();if(chat===c)bubble('assistant',err.message,'err')}
   busy=false;$('sendBtn').disabled=false;
