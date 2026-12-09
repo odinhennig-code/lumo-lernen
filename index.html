@@ -168,15 +168,16 @@ body.solo .app{position:fixed}
                 <div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div>
                 <svg class="line" viewBox="0 0 330 30" preserveAspectRatio="none" aria-hidden="true"><path d="M8 18 C80 7 190 5 322 14"/></svg>
               </div>
-              <h1>Konto erstellen</h1>
+              <h1 id="fTitle">Konto erstellen</h1>
               <p class="lead">Lernen mit Lumo, von der 1. bis zur 10. Klasse.</p>
               <button type="button" class="btn google" id="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Mit Google fortfahren</button>
               <div class="or">oder mit E-Mail</div>
-              <div class="field"><label for="name">Vorname</label><input id="name" autocomplete="given-name" placeholder="Mia"><span class="err" id="e-name"></span></div>
+              <div class="field" id="nameField"><label for="name">Vorname</label><input id="name" autocomplete="given-name" placeholder="Mia"><span class="err" id="e-name"></span></div>
               <div class="field"><label for="mail">E-Mail</label><input id="mail" type="email" autocomplete="email" placeholder="mia@beispiel.de"><span class="err" id="e-mail"></span></div>
               <div class="field"><label for="pw">Passwort</label><input id="pw" type="password" autocomplete="new-password" placeholder="Mindestens 8 Zeichen"><span class="err" id="e-pw"></span></div>
-              <button type="submit" class="btn main">Konto erstellen</button>
-              <p class="small">Schon ein Konto? <button type="button" id="login">Anmelden</button></p>
+              <p class="msg bad" id="fMsg" role="alert"></p>
+              <button type="submit" class="btn main" id="fBtn">Konto erstellen</button>
+              <p class="small"><span id="swTxt">Schon ein Konto?</span> <button type="button" id="login">Anmelden</button></p>
             </form>
           </section>
 
@@ -197,7 +198,8 @@ body.solo .app{position:fixed}
               <svg class="line" viewBox="0 0 330 30" preserveAspectRatio="none" aria-hidden="true"><path d="M8 18 C80 7 190 5 322 14"/></svg>
             </div>
             <h2 id="hello">Willkommen!</h2>
-            <p>Dein Konto ist fertig.</p>
+            <p id="doneTxt">Dein Konto ist fertig.</p>
+            <button class="btn soft" id="logout" type="button" style="max-width:220px;margin-top:24px">Abmelden</button>
           </section>
           <section class="view" id="settings">
             <div class="sbar"><button class="back" id="closeSet" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2>Einstellungen</h2></div>
@@ -243,6 +245,7 @@ body.solo .app{position:fixed}
   </div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -368,7 +371,7 @@ function splashAt(fx,cx,cy){
     core.style.transform='translate('+(cx-30)+'px,'+(cy-30)+'px) scale('+cs+')';
     for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.vx*=.985;p.life-=.022;
       p.el.style.transform='translate('+(p.x-p.sz/2)+'px,'+(p.y-p.sz/2)+'px) scale('+Math.max(0,p.life)+')'}
-    if(!shown&&t>.55){shown=true;$('form').reset();clearErrs();show('signup')}
+    if(!shown&&t>.55){shown=true;$('form').reset();clearErrs();$('fMsg').textContent='';if(session){$('logout').hidden=false;$('openSet').hidden=false;welcome(session.user)}else show('signup')}
     if(t<1)raf=requestAnimationFrame(step);else{fx.style.transition='opacity .4s';fx.style.opacity='0';later(()=>fx.remove(),450)}
   }
   raf=requestAnimationFrame(step);
@@ -384,18 +387,45 @@ F.pw.addEventListener('input',()=>setErr(F.pw,'e-pw',''));
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const n=F.name.value.trim(),m=F.mail.value.trim(),p=F.pw.value;let ok=true;
-  if(!n){setErr(F.name,'e-name','Gib deinen Vornamen ein.');ok=false}
+  if(mode==='signup'&&!n){setErr(F.name,'e-name','Gib deinen Vornamen ein.');ok=false}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){setErr(F.mail,'e-mail','Gib eine gültige E-Mail-Adresse ein.');ok=false}
   if(p.length<8){setErr(F.pw,'e-pw','Das Passwort braucht mindestens 8 Zeichen.');ok=false}
-  if(ok)create(n);
+  if(ok)auth(n,m,p);
 });
-$('google').addEventListener('click',()=>create(''));
-$('login').addEventListener('click',()=>{F.mail.focus()});
-
-function create(name){
-  show('loading');$('status').textContent='Dein Konto wird erstellt …';
-  later(()=>{$('hello').textContent=name?'Willkommen, '+name+'!':'Willkommen!';show('done')},2600);
+$('google').addEventListener('click',async()=>{
+  if(!sb)return fail('Keine Verbindung zum Server.');
+  const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  if(error)fail(/not enabled|provider/i.test(error.message)?'Die Anmeldung mit Google kommt bald. Nutze bis dahin E-Mail.':error.message);
+});
+let mode='signup';
+$('login').addEventListener('click',()=>{
+  mode=mode==='signup'?'login':'signup';const L=mode==='login';
+  $('fTitle').textContent=L?'Anmelden':'Konto erstellen';$('fBtn').textContent=L?'Anmelden':'Konto erstellen';
+  $('swTxt').textContent=L?'Noch kein Konto?':'Schon ein Konto?';$('login').textContent=L?'Registrieren':'Anmelden';
+  $('nameField').style.display=L?'none':'';F.pw.autocomplete=L?'current-password':'new-password';clearErrs();$('fMsg').textContent='';
+});
+/* ---------- Supabase ---------- */
+const SB_URL='https://huknaqqjcxdtszgsrmvt.supabase.co',SB_KEY='sb_publishable_AoXsUK0FNHpiCQaQrddaYg_EZN42QjE';
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function fail(t){show('signup');$('fMsg').textContent=t}
+const de=m=>/already registered|already exists/i.test(m)?'Mit dieser E-Mail gibt es schon ein Konto. Melde dich an.':/Invalid login/i.test(m)?'E-Mail oder Passwort stimmt nicht.':/Email not confirmed/i.test(m)?'Bitte bestätige zuerst deine E-Mail.':/rate limit/i.test(m)?'Zu viele Versuche. Warte kurz und versuch es nochmal.':m;
+function welcome(user){
+  const n=(user&&user.user_metadata&&(user.user_metadata.first_name||user.user_metadata.given_name||user.user_metadata.name))||'';
+  $('hello').textContent=n?'Willkommen, '+n.split(' ')[0]+'!':'Willkommen!';$('doneTxt').textContent='Du bist angemeldet.';show('done');
 }
+async function auth(name,mail,pw){
+  $('fMsg').textContent='';
+  if(!sb)return fail('Keine Verbindung zum Server.');
+  show('loading');$('status').textContent=mode==='login'?'Du wirst angemeldet …':'Dein Konto wird erstellt …';
+  const[res]=await Promise.all([
+    mode==='login'?sb.auth.signInWithPassword({email:mail,password:pw}):sb.auth.signUp({email:mail,password:pw,options:{data:{first_name:name},emailRedirectTo:location.origin+location.pathname}}),
+    wait(1800)]);
+  if(res.error)return fail(de(res.error.message));
+  if(!res.data.session){$('hello').textContent='Fast geschafft, '+name+'!';$('doneTxt').textContent='Wir haben dir eine E-Mail geschickt. Tippe auf den Link darin, dann ist dein Konto fertig.';$('logout').hidden=true;$('openSet').hidden=true;show('done');return}
+  $('logout').hidden=false;$('openSet').hidden=false;welcome(res.data.user);
+}
+$('logout').addEventListener('click',async()=>{if(sb)await sb.auth.signOut();splash()});
 
 
 /* ---------- KI: Schlüssel, Modell, Kosten ---------- */
@@ -456,6 +486,8 @@ $('rate').addEventListener('change',()=>{const c=cfg();const v=parseFloat(String
 $('openSet').addEventListener('click',()=>{renderSet();show('settings')});
 $('closeSet').addEventListener('click',()=>show('done'));
 
+let session=null;
+if(sb){sb.auth.getSession().then(r=>{session=r.data.session});sb.auth.onAuthStateChange((ev,se)=>{session=se})}
 $('restart').addEventListener('click',splash);
 layout();
 splash();
