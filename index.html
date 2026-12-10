@@ -36,8 +36,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 body.solo .bar{display:none}
 body.solo .stage{padding:0}
 body.solo .holder,body.solo .dev,body.solo .screen{position:static;transform:none;width:100%!important;height:100%!important;border-radius:0!important;box-shadow:none}
-body.solo .app{position:fixed;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.solo .app{position:fixed;padding:0}
+/* Handy: Ansichten gehen bis an den Rand (keine Balken), der Inhalt hält Abstand zur Dynamic Island und zum Home-Balken */
+body.solo .view{inset:0;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.solo #exam{padding-bottom:0}
+body.solo #focus{padding:calc(20px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
+body.solo .drawer{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+body.solo .va{padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+body.solo .vaX{top:calc(16px + env(safe-area-inset-top))}body.solo .vatop{top:calc(22px + env(safe-area-inset-top))}
+body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 
 /* App – helles Theme durchgehend */
 .app{--navy:#0E1E4A;--sky:#EAF3FF;--sky2:#BFD9FF;--blue:#3D7BF7;--sun:#FFC23D;position:absolute;inset:0;overflow:hidden;font-family:'Nunito',sans-serif;color:var(--navy);background:#fff}
@@ -753,6 +760,10 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .vabtns{display:flex;gap:10px;width:min(360px,100%);margin-top:8px}
 .vab img{filter:brightness(0) saturate(100%) invert(10%) sepia(37%) saturate(2800%) hue-rotate(212deg)}
 
+
+.b.a.ontafel .draw{display:none}
+.tafelb{display:flex;align-items:center;gap:8px;margin-top:10px;border:0;border-radius:999px;background:#EEF3FB;padding:8px 14px 8px 10px;font:800 14px 'Nunito',sans-serif;color:var(--navy);cursor:pointer}
+.tafelb:hover{background:#E3ECFA}
 </style>
 </head>
 <body>
@@ -1463,7 +1474,7 @@ async function loadProfile(){if(!sb)return null;const{data}=await sb.from('profi
 
 /* ---------- Hauptbildschirm: Menü, Chats, Whiteboard ---------- */
 const extractSvg=a=>{const m=a.match(/<svg[\s\S]*?<\/svg>/i);return m?m[0]:null};
-const stripCode=a=>a.replace(/\[\[(PAPIER|RADIEREN):[^\]]*\]\]/gi,'').replace(/```svg[\s\S]*?(```|$)/gi,'').replace(/<svg[\s\S]*?(<\/svg>|$)/gi,'').replace(/```\w*/g,'').replace(/\*\*/g,'').trim();
+const stripCode=a=>a.replace(/\[\[TAFEL\]\]/gi,'').replace(/\[\[(PAPIER|RADIEREN):[^\]]*\]\]/gi,'').replace(/```svg[\s\S]*?(```|$)/gi,'').replace(/<svg[\s\S]*?(<\/svg>|$)/gi,'').replace(/```\w*/g,'').replace(/\*\*/g,'').trim();
 const OFF_TXT='Das ist kein Schulthema. Frag mich etwas zur Schule, dann helfe ich dir gern!';
 const SYS=['Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Schüler der 1. bis 10. Klasse in Deutschland. Antworte immer auf Deutsch.',
 'ROLLE: Du bist ein geduldiger Lehrer und ein Coach zugleich: ruhig, freundlich und klar. Du lässt das Kind möglichst selbst draufkommen: Stelle eine gute Leitfrage oder gib einen kleinen Tipp, statt sofort die Lösung zu verraten. Wenn das Kind feststeckt oder ausdrücklich nach der Lösung fragt, erkläre den Weg Schritt für Schritt. Lobe echte Fortschritte konkret (nicht übertrieben). Fehler sind okay: zeige freundlich, wo es hakt.',
@@ -1473,6 +1484,7 @@ const SYS=['Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Sch
 'LERNVIDEOS: Es gibt fertige Lernvideos von Lumo: '+Object.entries(window.LUMO_VIDEOS||{}).map(([k,v])=>'[[VIDEO:'+k+']] '+v.title+' ('+v.fach+', Klasse '+v.klasse+')').join('; ')+'. Passt eins genau zum Thema, hänge den Tag einmal ans Ende deiner Antwort (nur beim ersten Erklären, nicht jedes Mal).',
 'QUIZ: Wenn du das Kind etwas abfragst, kannst du ein Klick-Quiz einbauen, eine eigene Zeile: [[QUIZ:Frage|Antwort 1|Antwort 2|Antwort 3|Nummer der richtigen Antwort]] mit 2 bis 4 Antworten. Danach keine Lösung verraten.',
 'ANIMATION: Hilft eine Bewegung oder ein Ablauf (Teile erscheinen nacheinander, ein Punkt wandert, Wasserkreislauf, Herzschlag), mache die Zeichnung animiert mit SVG-<animate>, <animateTransform> oder <animateMotion> (kein Script). Für Schritt für Schritt: Teile starten mit opacity="0" und bekommen <animate attributeName="opacity" from="0" to="1" begin="1s" dur="0.6s" fill="freeze"/>, jeder Schritt etwas später. Bewegungen dürfen mit repeatCount="indefinite" laufen.',
+'TAFEL: Wenn sich etwas an der Tafel viel besser erklären lässt (Rechnung Schritt für Schritt, Skizze, Koordinatensystem, Geometrie, Aufbau von etwas), öffne selbst die Tafel: schreibe [[TAFEL]] in deine Antwort und zeichne dazu dein SVG. Die App öffnet dann automatisch das Whiteboard und deine Zeichnung erscheint dort. Nicht bei kurzen Fragen.',
 'KNÖPFE: Unter deinen Antworten hat das Kind Knöpfe für: ganzes Thema erklären, Erklärung wie für 5/10/20 Jahre, Karteikarten und Testklassenarbeit. Schlage sie kurz vor, wenn es passt (z. B. nach dem Üben: "Willst du eine Testklassenarbeit probieren?").',
 'ZEICHNEN: Wenn jemand dich bittet, etwas zu zeichnen, zu malen, zu skizzieren oder zu veranschaulichen (oder eine Zeichnung beim Erklären wirklich hilft), dann zeichne es als SVG. Schreibe erst einen kurzen Satz, dann genau einen Block: ```svg ... ```. Regeln für das SVG: viewBox="0 0 400 300", keine width/height, weißer Hintergrund, klare Formen, kräftige Farben (Dunkelblau #0E1E4A, Blau #3D7BF7, Gelb #FFC23D, Grün #2BB673, Rot #E5484D), Beschriftungen mit font-family="Nunito, Arial" und font-size mindestens 16. Kein Script, keine Bilder von außen, keine Links. Aufbau wie ein guter Lehrer an der Tafel: ganz oben eine kurze Überschrift (font-size 26), darunter die Zeichnung mit Abstand zum Rand; wichtige Teile mit einem Rahmen (rect mit rx=12, nur stroke, kein fill) eingrenzen; Beschriftungen mit kleinen Pfeilen (line) an die Teile führen; Formen lieber mit Linien (stroke) als mit großen Flächen. Nichts darf sich überlappen. Halte die Zeichnung einfach (höchstens 30 Elemente) und schließe sie immer mit </svg> und ``` ab.'].join('\n');
 
@@ -1551,6 +1563,7 @@ function bubble(role,text,cls,img){
     const vids=[...text.matchAll(/\[\[VIDEO:([\w-]+)\]\]/g)].map(m=>m[1]).filter(k=>(window.LUMO_VIDEOS||{})[k]);text=text.replace(/\[\[VIDEO:[\w-]+\]\]/g,'').trim();
     const quizzes=[...text.matchAll(/\[\[QUIZ:([^\]]+)\]\]/g)].map(m=>m[1].split('|').map(x=>x.trim()));text=text.replace(/\[\[QUIZ:[^\]]+\]\]/g,'').trim();
     setTimeout(()=>{for(const q of quizzes)d.appendChild(quizCard(q));for(const k of vids)d.appendChild(videoCard(k));if(role==='assistant'&&!cls)d.appendChild(msgActs(d,text))},0);
+    if(/\[\[TAFEL\]\]/i.test(text)){text=text.replace(/\[\[TAFEL\]\]/gi,'').trim();d.classList.add('ontafel');setTimeout(()=>{const b=document.createElement('button');b.type='button';b.className='tafelb';b.innerHTML='<img class="i8" src="'+I8+'whiteboard.png" alt="" width="18" height="18">';b.append('Lumo hat die Tafel geöffnet · Zur Tafel');b.addEventListener('click',()=>{if(window.innerWidth>=860&&document.querySelector('.pane').clientWidth>=860)setSplit(true);else if(board)panel('pBoard',board.title);else{panel('pBoards','Whiteboards');listBoards()}});d.appendChild(b)},0)}
     if(/(^|\n)## /.test(text))d.classList.add('wide');
     const norm=text.replace(/```svg\s*/gi,'').replace(/```\w*/g,'').replace(/<svg(?![\s\S]*<\/svg>)[\s\S]*$/i,'');
     const segs=norm.split(/(<svg[\s\S]*?<\/svg>)/i);
@@ -1652,8 +1665,8 @@ async function sendChat(t,o={}){
     if(split&&!o.sys){const img=boardImage();sys=BOARD_SYS+(want?DRAW_GUIDE:'')+'\nIM CHAT NEBEN DER TAFEL: Du darfst hier normal im Chat erklären (bis 80 Wörter). Zeichnungen landen automatisch auf der Tafel daneben.';
       const lm=msgs[msgs.length-1];if(img&&lm&&lm.role==='user')lm.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img.data}},{type:'text',text:lastInfo()+'[Aktuelles Papier: '+PAPERS[paper]+'] [Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+lm.content+(want?'\n\n(Zeichne das in einem ```svg``` Block auf die Tafel.)':'')}]}
     if(o.voice)sys=SYS+VOICE_SYS;
-    const a=(await askClaude(msgs,sys,o.max||(want?4000:1400),want&&!o.voice))||'Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!';
-    dots.remove();c.msgs.push({role:'assistant',content:a,meta:{...lastMeta,t:Date.now()}});if(chat===c){bubble('assistant',a);chips()}await saveChat(c);if(!/^(WARNUNG|Das ist kein)/.test(a.trim())){gainXP(3);if(split&&!o.sys)applyBoardAnswer(a,t)}
+    const a=(await askClaude(msgs,sys,o.max||(want?4000:2500),want&&!o.voice))||'Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!';
+    dots.remove();c.msgs.push({role:'assistant',content:a,meta:{...lastMeta,t:Date.now()}});if(chat===c){bubble('assistant',a);chips()}await saveChat(c);if(!/^(WARNUNG|Das ist kein)/.test(a.trim())){gainXP(3);if(split&&!o.sys)applyBoardAnswer(a,t);else if(/\[\[TAFEL\]\]/i.test(a)&&!o.voice)tafelOpen(a,t,c)}
     const pm=a.match(/\[\[PLAN:([^\]]+)\]\]/);if(pm)makePlan(pm[1].split('|').map(x=>x.trim()).filter(Boolean),c);
     busy=false;$('sendBtn').disabled=false;return a;
   }catch(err){dots.remove();if(chat===c)bubble('assistant',err.message,'err');busy=false;$('sendBtn').disabled=false;if(o.voice)throw err;return''}
@@ -2420,6 +2433,18 @@ function vaClose(){va.on=false;try{va.rec&&va.rec.abort()}catch(e){}stopSpeak();
 $('vaBtn').addEventListener('click',vaOpen);$('vaClose').addEventListener('click',vaClose);$('vaEnd').addEventListener('click',vaClose);
 $('vaMute').addEventListener('click',()=>{va.paused=!va.paused;$('vaMute').textContent=va.paused?'Weiter':'Pause';if(va.paused){try{va.rec&&va.rec.abort()}catch(e){}stopSpeak();vaState('pause','Pausiert')}else vaListen()});
 $('vaOrb').addEventListener('click',()=>{if($('va').dataset.st==='speak'){stopSpeak()}});
+
+/* Lumo öffnet die Tafel selbst */
+async function tafelOpen(a,t,c){
+  if(!sb)return;
+  if(document.querySelector('.pane').clientWidth>=860){await setSplit(true);applyBoardAnswer(a,t);return}
+  const title=((c&&c.title)||'Tafel').slice(0,40);
+  const{data,error}=await sb.from('boards').insert({title,data:{items:[],view:{x:0,y:0,z:1},chat:[]}}).select('id').single();if(error)return;
+  await openBoard(data.id);
+  const txt=stripCode(a).replace(/\[\[[^\]]+\]\]/g,'').trim();boardMsgs.push({role:'user',content:t},{role:'assistant',content:txt+'\n[Ich habe dazu eine Zeichnung aufs Whiteboard gemalt.]'});
+  const say=$('bsay');say.hidden=false;say.textContent=txt.length>220?txt.slice(0,220)+' …':txt;
+  setTimeout(()=>applyBoardAnswer(a,t),350);
+}
 
 /* Transkript (nur Admin): genau, was Lumo bekommen, geantwortet und gezeichnet hat */
 const tfmt=t=>new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
