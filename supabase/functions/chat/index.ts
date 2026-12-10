@@ -54,6 +54,7 @@ Deno.serve(async (req) => {
       headers: { "content-type": "application/json", "x-api-key": cfg.claude_key, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
         model: m.id,
+        thinking: { type: cfg.model === "sonnet" ? "between_tools" : "disabled" },
         max_tokens: Math.min(Number(body.max_tokens) || 600, 2500),
         system: (typeof body.system === "string" ? body.system.slice(0, 4000) : "") + who + RULE,
         messages,
@@ -67,6 +68,8 @@ Deno.serve(async (req) => {
       input_tokens: j.usage?.input_tokens || 0, output_tokens: j.usage?.output_tokens || 0, usd,
     });
     let text = (j.content || []).filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("");
+    if (!text.trim()) text = "Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!";
+    else if (j.stop_reason === "max_tokens" && !/```svg|<svg/i.test(text)) text = text.trimEnd() + " …";
     if (text.includes("[[SICHERHEIT]]")) {
       const lastUser = [...messages].reverse().find((x: { role: string }) => x.role === "user");
       const q = typeof lastUser?.content === "string" ? lastUser.content : (lastUser?.content || []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join(" ");
