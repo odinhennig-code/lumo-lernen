@@ -1416,7 +1416,7 @@ async function sendChat(t,o={}){
     const want=!o.sys&&/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig|tafel/i.test(t);
     let sys=o.sys?SYS+o.sys:want?SYS+DRAW_GUIDE:SYS,msgs=context(c.msgs);
     if(split&&!o.sys){const img=boardImage();sys=BOARD_SYS+(want?DRAW_GUIDE:'')+'\nIM CHAT NEBEN DER TAFEL: Du darfst hier normal im Chat erklären (bis 80 Wörter). Zeichnungen landen automatisch auf der Tafel daneben.';
-      const lm=msgs[msgs.length-1];if(img&&lm&&lm.role==='user')lm.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img.data}},{type:'text',text:'[Aktuelles Papier: '+PAPERS[paper]+'] [Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+lm.content+(want?'\n\n(Zeichne das in einem ```svg``` Block auf die Tafel.)':'')}]}
+      const lm=msgs[msgs.length-1];if(img&&lm&&lm.role==='user')lm.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img.data}},{type:'text',text:lastInfo()+'[Aktuelles Papier: '+PAPERS[paper]+'] [Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+lm.content+(want?'\n\n(Zeichne das in einem ```svg``` Block auf die Tafel.)':'')}]}
     const a=(await askClaude(msgs,sys,o.max||(want?4000:1400),want))||'Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!';
     dots.remove();c.msgs.push({role:'assistant',content:a,meta:{...lastMeta,t:Date.now()}});if(chat===c){bubble('assistant',a);chips()}await saveChat(c);if(!/^(WARNUNG|Das ist kein)/.test(a.trim())){gainXP(3);if(split&&!o.sys)applyBoardAnswer(a,t)}
     const pm=a.match(/\[\[PLAN:([^\]]+)\]\]/);if(pm)makePlan(pm[1].split('|').map(x=>x.trim()).filter(Boolean),c);
@@ -1613,8 +1613,13 @@ async function drawSvg(svgText,allowB){
   fitBoard();const g=geom(svgText);if(!g.items.length)return;snap();
   try{await document.fonts.load(hand(24))}catch(e){}
   const vb=g.vb;let sc,T;
-  const isB=/data-place=["']view["']/i.test(svgText)&&shot&&(allowB||!items.some(i=>!i.er));
-  if(isB){
+  const isC=/data-place=["']last["']/i.test(svgText)&&!!lastPlace;
+  const isB=!isC&&/data-place=["']view["']/i.test(svgText)&&shot&&(allowB||!items.some(i=>!i.er));
+  if(isC){
+    /* genau in die eigene letzte Zeichnung: gleiche Koordinaten wie damals */
+    const L=lastPlace;sc=L.sc;T=p=>[L.X+(p[0]-L.vb[0])*L.sc,L.Y+(p[1]-L.vb[1])*L.sc];
+    await animateView([L.X-30,L.Y-30,L.vb[2]*L.sc+60,L.vb[3]*L.sc+60],0.95);
+  }else if(isB){
     /* genau an die Stelle im Bild zeichnen: verbessern, Merksätze am Rand, Pfeile auf Vorhandenes */
     const sv=shot.view,k=shot.cw/shot.w;sc=k/sv.z;
     T=p=>[sv.x+(p[0]*k)/sv.z,sv.y+(p[1]*k)/sv.z];
@@ -1629,7 +1634,7 @@ async function drawSvg(svgText,allowB){
       const m=36,s0=toScreen(xx-m,yy-m);if(inkIn(s0[0]*R,s0[1]*R,(W+2*m)*view.z*R,(H+2*m)*view.z*R)===0)spot=[xx,yy]}
     if(!spot){const b=bounds();spot=b?[b[0]+b[2]+80,b[1]+30]:[view.x+(vw-W)/2,view.y+40];if(b&&b[2]>2200)spot=[b[0],b[1]+b[3]+70]}
     const[X,Y]=spot;await animateView([X-30,Y-30,W+60,H+60],0.95);
-    sc=W/vb[2];T=p=>[X+(p[0]-vb[0])*sc,Y+(p[1]-vb[1])*sc];
+    sc=W/vb[2];T=p=>[X+(p[0]-vb[0])*sc,Y+(p[1]-vb[1])*sc];lastPlace={X,Y,sc,vb,svg:svgText.slice(0,6000)};
   }
   lpen.classList.add('on');if(!penAt)penTo(...toWorld(cssW()*0.92,cssH()*0.92));
   await sleep(300+Math.random()*300);
@@ -1662,12 +1667,12 @@ async function newBoard(){
 function alert2(t){const s=$('bsay');s.hidden=false;s.textContent=t}
 async function openBoard(id){
   const{data,error}=await sb.from('boards').select('*').eq('id',id).single();if(error){alert2(error.message);return}
-  board=data;items=(data.data&&data.data.items)||[];setPaper((data.data&&data.data.paper)||'kariert');view=(data.data&&data.data.view)||{x:0,y:0,z:1};boardMsgs=(data.data&&data.data.chat)||[];tlog=(data.data&&data.data.tlog)||[];penAt=null;hist=[];fut=[];updUndo();
+  board=data;items=(data.data&&data.data.items)||[];setPaper((data.data&&data.data.paper)||'kariert');view=(data.data&&data.data.view)||{x:0,y:0,z:1};boardMsgs=(data.data&&data.data.chat)||[];tlog=(data.data&&data.data.tlog)||[];lastPlace=(data.data&&data.data.last)||null;penAt=null;hist=[];fut=[];updUndo();
   $('bsay').hidden=true;panel('pBoard',board.title);fitBoard();
 }
 async function saveBoard(){
   if(!board||!sb)return;
-  await sb.from('boards').update({title:board.title,data:{items,view,paper,tlog,chat:boardMsgs.slice(-8).map(m=>({role:m.role,content:typeof m.content==='string'?m.content:''}))},updated_at:new Date().toISOString()}).eq('id',board.id);
+  await sb.from('boards').update({title:board.title,data:{items,view,paper,tlog,last:lastPlace,chat:boardMsgs.slice(-8).map(m=>({role:m.role,content:typeof m.content==='string'?m.content:''}))},updated_at:new Date().toISOString()}).eq('id',board.id);
 }
 $('renameBoard').addEventListener('click',()=>{tmenu(false);if(!board)return;const f=$('rnField');f.value=board.title;$('rnBox').hidden=false;f.focus();f.select()});
 $('rnBox').addEventListener('submit',e=>{e.preventDefault();const v=$('rnField').value.trim();if(v&&board){board.title=v.slice(0,60);$('paneTitle').textContent=board.title;saveBoard()}$('rnBox').hidden=true});
@@ -1740,13 +1745,14 @@ const BOARD_SYS=SYS+'\n'+[
 'RADIEREN: Ist eine deiner eigenen Zeichnungen falsch, misslungen oder im Weg, radiere sie: schreibe [[RADIEREN:x,y,breite,höhe]] mit dem Bereich in Bild-Pixeln, und zeichne es danach richtig neu. Was das Kind gezeichnet hat, radierst du nur, wenn es dich ausdrücklich darum bittet, dann so: [[RADIEREN:x,y,breite,höhe,alles]].',
 'WELCHE ART? Bezieht sich das Kind auf etwas, das schon an der Tafel steht (eintragen, einzeichnen, verbessern, korrigieren, ergänzen), nimm Art B. Ist es ein NEUES Thema oder eine neue Figur (z. B. ein Dreieck, während ein Koordinatensystem an der Tafel steht), nimm IMMER Art A. Lumo sucht dann selbst freien Platz. Zeichne nie etwas Neues in eine vorhandene Zeichnung hinein. Bei Art B nimm genau die angegebene Bildgröße als viewBox.',
 'SAUBER: Jede Beschriftung nur EINMAL. Überschrift mit genug Abstand, sie darf nichts anderes berühren. Keine leeren oder unsichtbaren Elemente (keine stroke-width 0, keine 1-Pixel-Rechtecke, keine leeren Texte). Lieber weniger, dafür richtig.',
+'C) IN DEINE EIGENE LETZTE ZEICHNUNG (am genauesten): Willst du etwas in deine eigene letzte Zeichnung eintragen (z. B. einen Punkt oder eine Gerade in DEIN Koordinatensystem), nimm <svg data-place="last" viewBox="wie deine letzte Zeichnung"> und rechne mit genau ihren Koordinaten (Ursprung und Einheit aus deinem eigenen SVG ablesen). Nimm Art B nur für Dinge, die das Kind selbst gezeichnet hat.',
 'KORRIGIEREN wie ein Lehrer: Fehler rot (#E5484D) durchstreichen oder einkreisen, daneben die richtige Version in Grün (#2BB673) zeichnen, Richtiges mit grünem Haken markieren. Ein kurzer Satz sagt, was falsch war.',
 'MERKSÄTZE: klein am Rand (font-size 16-18) in einem Kasten (rect rx=10, stroke #FFC23D, kein fill), z. B. rechts neben der Zeichnung.',
 'GUTE ZEICHNUNGEN: Nur zeichnen, was fachlich richtig ist. Wenige, klare Elemente. Beschriftungen direkt an das Teil, nichts überlappt. Überschrift oben (font-size 24-26). Linien (stroke) wie mit einem Stift.',
 'KOORDINATENSYSTEM (immer so): Plane zuerst den Bereich: Die Achsen müssen ALLE Punkte und den gezeichneten Teil der Geraden mit mindestens einer Einheit Rand enthalten (auch negative Werte). Jede Einheit gleich groß, Teilstriche bis zum Ende der Achse. Ursprung (0|0) unten links, x-Achse waagerecht nach rechts, y-Achse senkrecht nach oben, beide mit Pfeilspitze (kleines Dreieck) am Ende und Beschriftung x bzw. y an der Pfeilspitze. Gleichmäßige Teilstriche (z. B. alle 30 Pixel) mit Zahlen 1, 2, 3 … darunter bzw. links daneben. Die 0 steht am Ursprung. Punkte als kleine gefüllte Kreise mit Beschriftung wie A(2|3). Geraden mit y = mx + b richtig berechnen. Keine Kästen ohne Bedeutung.',
 'BRÜCHE: Kreis oder Rechteck in gleich große Teile teilen, Anteil ausmalen. ZAHLENSTRAHL: Linie mit gleichmäßigen Strichen und Zahlen. GEOMETRIE: Ecken mit A, B, C beschriften, Winkel als kleinen Bogen.'
 ].join('\n');
-let boardMsgs=[],bbusy=false,tlog=[];
+let boardMsgs=[],bbusy=false,tlog=[],lastPlace=null;
 $('bform').addEventListener('submit',async e=>{
   e.preventDefault();const t=$('bask').value.trim();if(!t||bbusy)return;
   bbusy=true;$('bsend').disabled=true;$('bask').value='';
@@ -1757,7 +1763,7 @@ $('bform').addEventListener('submit',async e=>{
     const wantDraw=/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig mir|aufmal|auf\s*mal/i.test(t);
     const lastM=msgs[msgs.length-1];let utext=lastM.content;
     if(wantDraw)utext+='\n\n(Wichtig: Zeichne das jetzt in einem ```svg``` Block. Gehört es zu etwas, das schon an der Tafel steht (z. B. ein gezeichnetes Koordinatensystem oder eine Figur), dann zeichne mit Art B GENAU IN diese Zeichnung hinein, nicht daneben. Nur wenn es etwas ganz Neues ist, nimm Art A.)';
-    if(img)utext='[Aktuelles Papier: '+PAPERS[paper]+'] [Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+utext;
+    if(img)utext=lastInfo()+'[Aktuelles Papier: '+PAPERS[paper]+'] [Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+utext;
     lastM.content=img?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img.data}},{type:'text',text:utext}]:utext;
     const a=await askClaude(msgs,wantDraw?BOARD_SYS+DRAW_GUIDE:BOARD_SYS,wantDraw?4000:2500,wantDraw);
     const drew=!!extractSvg(a);
@@ -1771,7 +1777,7 @@ $('bform').addEventListener('submit',async e=>{
     gainXP(3);const txt=stripCode(a);say.textContent=txt||'Schau mal aufs Whiteboard!';
     speak(txt);
     {const s0=extractSvg(a),er=[...a.matchAll(/\[\[RADIEREN:([^\]]*)\]\]/gi)].map(m=>m[1]);
-      tlog.push({t:Date.now(),q:t,a,m:lastMeta,draw:s0?(svgSafe(s0)?'ja':'KAPUTT (SVG nicht lesbar)'):(/<svg|```svg/i.test(a)?'ABGESCHNITTEN':'nein'),art:s0?(/data-place=["']view/i.test(s0)?'B (ins Vorhandene)':'A (neu, freier Platz)'):'',n:s0?(s0.match(/<(path|line|polyline|polygon|rect|circle|ellipse|text)\b/gi)||[]).length:0,er,paper:pm?pm[1]:'',want:wantDraw});tlog=tlog.slice(-20);changed()}
+      tlog.push({t:Date.now(),q:t,a,m:lastMeta,draw:s0?(svgSafe(s0)?'ja':'KAPUTT (SVG nicht lesbar)'):(/<svg|```svg/i.test(a)?'ABGESCHNITTEN':'nein'),art:s0?(/data-place=["']last/i.test(s0)?'C (in eigene letzte Zeichnung)':/data-place=["']view/i.test(s0)?'B (ins Vorhandene)':'A (neu, freier Platz)'):'',n:s0?(s0.match(/<(path|line|polyline|polygon|rect|circle|ellipse|text)\b/gi)||[]).length:0,er,paper:pm?pm[1]:'',want:wantDraw});tlog=tlog.slice(-20);changed()}
     const refOld=/(einzeichn|eintrag|\btrag\w*\b[^.!?]*\bein\b\s*[.!?]?\s*$|\bzeichne\b[^.!?]*\bein\b\s*[.!?]?\s*$|in (mein|das|den|die) |ins |dazu|hinein|darein|korrigier|verbesser|ergänz|markier|einkreis|streich|stimmt das|ist das richtig|richtig\?|falsch|daneben|darunter|am rand|merksatz|schau|guck|meine[mnrs]? )/i.test(t);
     const sv=extractSvg(a);if(sv){const ok=svgSafe(sv);if(ok)lumoDraw(ok,refOld);else say.textContent=(txt?txt+' ':'')+'(Die Zeichnung war kaputt. Frag nochmal!)'}
     else if(/<svg|```svg/i.test(a))say.textContent=(txt?txt+' ':'')+'(Die Zeichnung war zu groß und wurde abgeschnitten. Frag nochmal!)';
@@ -1972,6 +1978,7 @@ async function setSplit(on){
 $('splitBtn').addEventListener('click',()=>setSplit(!split));
 new ResizeObserver(()=>{const w=document.querySelector('.pane').clientWidth;$('splitBtn').classList.toggle('can',w>=860);if(split&&w<860)setSplit(false);if(split)fitBoard()}).observe(document.querySelector('.pane'));
 /* im Split sieht Lumo die Tafel und zeichnet direkt darauf */
+function lastInfo(){if(!lastPlace||!lastPlace.svg)return'';return'[Deine letzte eigene Zeichnung an dieser Tafel. Willst du etwas genau in DIESE Zeichnung eintragen, nimm <svg data-place="last" viewBox="'+lastPlace.vb.join(' ')+'"> und benutze genau dieselben Koordinaten wie hier:\n'+lastPlace.svg.replace(/\s+/g,' ').slice(0,3500)+']\n'}
 function applyBoardAnswer(a,t){
   const pm=a.match(/\[\[PAPIER:(kariert|liniert|punkte|blanko)\]\]/i);if(pm&&pm[1].toLowerCase()!==paper){setPaper(pm[1].toLowerCase(),true)}
   for(const m of a.matchAll(/\[\[RADIEREN:\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*([,;]\s*alles)?\s*\]\]/gi))lumoErase(+m[1],+m[2],+m[3],+m[4],!!m[5]);
