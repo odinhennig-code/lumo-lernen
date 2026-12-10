@@ -841,6 +841,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
               <div class="group">
                 <div class="gt">App</div>
                 <label class="srow"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span><span class="st">Antworten vorlesen<small>Lumo liest am Whiteboard laut vor</small></span><input type="checkbox" class="sw" id="optSpeak"></label>
+                <button class="srow" id="installRow" type="button" hidden><span class="si"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/download.png" alt="" width="20" height="20"></span><span class="st">App installieren<small id="installSub">Lumo als App auf diesem Gerät</small></span></button>
                 <label class="srow"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><span class="st">Startanimation<small>Splash beim Öffnen der App</small></span><input type="checkbox" class="sw" id="optSplash"></label>
               </div>
               <div class="group">
@@ -917,7 +918,8 @@ const D={phone:{w:390,h:844,r:40},tablet:{w:820,h:1180,r:28},desktop:{w:1440,h:9
 let cur='phone',land=false;
 try{const s=JSON.parse(localStorage.getItem('lumo-dev')||'{}');if(D[s.d])cur=s.d;land=!!s.l}catch(e){}
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const solo=()=>standalone||window.innerWidth<700;
+const preview=new URLSearchParams(location.search).has('vorschau');
+const solo=()=>!preview||standalone||window.innerWidth<700;
 function size(){
   const W=app.clientWidth,H=app.clientHeight;
   app.classList.toggle('wide',W>=900);
@@ -2001,6 +2003,12 @@ $('trBtn').addEventListener('click',()=>{$('trText').value=transcript();$('trBox
 $('trClose').addEventListener('click',()=>$('trBox').hidden=true);
 $('trBox').addEventListener('click',e=>{if(e.target===$('trBox'))$('trBox').hidden=true});
 $('trCopy').addEventListener('click',async()=>{const t=$('trText');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}$('trCopy').textContent='Kopiert ✓'});
+/* App installieren (Android, Chrome, Edge) */
+let instEv=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('installRow').hidden=false});
+window.addEventListener('appinstalled',()=>{instEv=null;$('installRow').hidden=true});
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone){$('installRow').hidden=false;$('installSub').textContent='Im Safari: Teilen-Knopf, dann „Zum Home-Bildschirm“'}
+$('installRow').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$('installRow').hidden=true});
 $('restart').addEventListener('click',splash);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 layout();
