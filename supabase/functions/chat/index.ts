@@ -28,6 +28,21 @@ Deno.serve(async (req) => {
 
     const { data: cfg, error: cfgErr } = await admin.from("app_config").select("*").eq("id", 1).single();
     if (cfgErr) return json({ error: "Server-Fehler: " + cfgErr.message }, 500);
+    const body = await req.json();
+    // Credits pro Kind und Tag (deutsche Zeit), Plus bekommt mehr
+    const fmt = (d: string | Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date(d));
+    const today = fmt(new Date());
+    const since = new Date(new Date(today + "T00:00:00Z").getTime() - 3 * 3600e3).toISOString();
+    const { data: adm } = await admin.from("app_admins").select("user_id").eq("user_id", u.user.id).maybeSingle();
+    const { data: pl } = await admin.from("plus").select("until,plan").eq("user_id", u.user.id).maybeSingle();
+    const isPlus = !!(pl && new Date(pl.until) > new Date());
+    const maxC = adm ? 9999 : (isPlus ? (cfg.plus_credits || 150) : (cfg.free_credits || 30));
+    const { data: mine } = await admin.from("ai_usage").select("credits,created_at").eq("user_id", u.user.id).gte("created_at", since);
+    const usedC = (mine || []).filter((r) => fmt(r.created_at) === today).reduce((a, r) => a + Number(r.credits || 1), 0);
+    const cost = body.draw ? 3 : 1;
+    const credit = { credits_left: Math.max(0, maxC - usedC), credits_max: maxC, plus: isPlus, plan: pl?.plan || null, until: pl?.until || null, admin: !!adm };
+    if (body.status) return json(credit);
+    if (usedC + cost > maxC) return json({ error: "Deine Credits für heute sind aufgebraucht. Um 0 Uhr gibt es neue!", ...credit }, 429);
     if (!cfg?.claude_key) return json({ error: "Die KI ist gerade nicht eingerichtet." }, 503);
     if (cfg.key_expires && new Date(cfg.key_expires) < new Date())
       return json({ error: "Der KI-Schlüssel ist abgelaufen." }, 503);
@@ -42,13 +57,12 @@ Deno.serve(async (req) => {
     if (cfg.daily_limit_eur > 0 && todayUsd * cfg.usd_eur >= cfg.daily_limit_eur)
       return json({ error: "Lumo macht für heute Pause. Morgen geht es weiter!" }, 429);
 
-    const body = await req.json();
     const { data: prof } = await admin.from("profiles").select("*").eq("user_id", u.user.id).maybeSingle();
     const who = prof
       ? `\n\nDAS KIND: ${prof.alter_jahre} Jahre, ${prof.klasse}. Klasse, ${prof.schulform}, Bundesland ${prof.bundesland}. Fächer: ${(prof.faecher || []).join(", ")}. Passe Sprache, Schwierigkeit und Stoff genau daran an (Lehrplan dieses Bundeslands).`
       : "";
     const messages = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
-    const mk = body.draw && cfg.draw_sonnet ? "sonnet" : (MODELS[cfg.model] ? cfg.model : "haiku");
+    const mk = body.draw && cfg.draw_sonnet && (isPlus || adm) ? "sonnet" : (MODELS[cfg.model] ? cfg.model : "haiku");
     const m = MODELS[mk];
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
@@ -66,7 +80,7 @@ Deno.serve(async (req) => {
     const usd = ((j.usage?.input_tokens || 0) * m.inp + (j.usage?.output_tokens || 0) * m.out) / 1e6;
     await admin.from("ai_usage").insert({
       user_id: u.user.id, model: mk,
-      input_tokens: j.usage?.input_tokens || 0, output_tokens: j.usage?.output_tokens || 0, usd,
+      input_tokens: j.usage?.input_tokens || 0, output_tokens: j.usage?.output_tokens || 0, usd, credits: cost,
     });
     let text = (j.content || []).filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("");
     if (!text.trim()) text = "Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!";
@@ -78,7 +92,7 @@ Deno.serve(async (req) => {
       text = "WARNUNG: Lumo gibt keine geheimen oder sensiblen Daten heraus. Dein Konto steht ab jetzt unter Beobachtung. Bei weiteren Versuchen kannst du dauerhaft von Lumo gesperrt werden.";
     }
     else if (text.includes("[[KEIN_SCHULTHEMA]]")) text = "Das ist kein Schulthema. Frag mich etwas zur Schule, dann helfe ich dir gern!";
-    return json({ text, model: mk, stop: j.stop_reason, usd });
+    return json({ text, model: mk, stop: j.stop_reason, usd, ...credit, credits_left: Math.max(0, credit.credits_left - cost) });
   } catch (e) {
     return json({ error: String(e?.message || e) }, 500);
   }
