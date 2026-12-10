@@ -479,6 +479,137 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .wipe .wt b{font:900 30px 'Nunito',sans-serif;border-bottom:4px solid #E5484D;padding-bottom:4px}.wipe .wt span{font:700 16px 'Nunito',sans-serif;color:#C9D6F0}
 @keyframes wgrow{0%{transform:scale(0)}35%,70%{transform:scale(60)}100%{transform:scale(60);opacity:0}}
 @keyframes wtext{0%,25%{opacity:0;transform:translateY(14px)}38%,68%{opacity:1;transform:none}85%,100%{opacity:0}}
+
+/* ================= Design 1.0: ruhiger, klarer, einheitlich ================= */
+.i8{filter:brightness(0) saturate(100%) invert(10%) sepia(37%) saturate(2800%) hue-rotate(212deg);pointer-events:none}
+.i8.w{filter:brightness(0) invert(1)}
+.i8.fl{filter:brightness(0) saturate(100%) invert(58%) sepia(93%) saturate(1700%) hue-rotate(358deg) brightness(101%)}
+.ditem img{width:22px;height:22px;flex:none;opacity:.85}
+.ditem{height:42px;border-radius:12px;font-weight:700;font-size:15px;gap:12px}
+.ditem[aria-current=true]{background:#fff;box-shadow:0 1px 2px rgba(11,26,58,.06),0 0 0 1px #E6EDF7}
+.dhead{padding:6px 6px 14px}
+.chead{padding:4px 4px 4px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.newc{display:flex;align-items:center;gap:4px;border:0;background:#fff;border-radius:999px;padding:5px 11px 5px 8px;font:800 13px 'Nunito',sans-serif;color:var(--navy);box-shadow:0 0 0 1px #E1E8F3;cursor:pointer}
+.newc img{width:16px;height:16px}
+.cgrp{font:800 11px 'Nunito',sans-serif;color:#8FA0C2;text-transform:uppercase;letter-spacing:.08em;padding:12px 12px 4px}
+.crow{display:flex;align-items:center;border-radius:10px;position:relative}
+.crow:hover{background:rgba(255,255,255,.75)}
+.crow .citem{flex:1;min-width:0;background:transparent!important;padding:9px 6px 9px 12px;font-weight:600;font-size:14.5px}
+.crow:has(.citem[aria-current=true]){background:#fff;box-shadow:0 0 0 1px #E6EDF7}
+.cdel{width:32px;height:32px;flex:none;border:0;background:transparent;border-radius:8px;display:flex;align-items:center;justify-content:center;opacity:0;cursor:pointer;transition:opacity .15s,background .15s;margin-right:3px}
+.crow:hover .cdel,.cdel:focus-visible{opacity:.7}
+@media (hover:none){.cdel{opacity:.45}}
+.crow.arm{background:#FFECEC!important}.crow.arm .cdel{opacity:1;background:#E5484D}.crow.arm .cdel img{filter:brightness(0) invert(1)}
+.crow.arm .citem::after{content:'Nochmal tippen zum Löschen';display:block;font-size:11px;color:#C42B30;font-weight:800}
+.ucard{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#fff;border-radius:14px;padding:10px;margin-top:8px;box-shadow:0 0 0 1px #E6EDF7;cursor:pointer;text-align:left;font-family:'Nunito',sans-serif;color:var(--navy)}
+.uav{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3D7BF7,#0E1E4A);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex:none}
+.ut{flex:1;min-width:0}.ut b{display:block;font-size:15px;font-weight:800}.ut small{font-size:12px;color:#6A7BA6;font-weight:700}
+.ucard>img{width:16px;height:16px;opacity:.5}
+.top{height:58px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px)}
+.top .ib img{width:22px;height:22px}
+.ttl{font-weight:800;font-size:16px}
+.streak{display:flex;align-items:center;gap:4px;border:0;background:#F4F6FA;border-radius:999px;height:34px;padding:0 11px 0 8px;font:900 14px 'Nunito',sans-serif;color:#8FA0C2;cursor:pointer;flex:none}
+.streak .fl{filter:grayscale(1) opacity(.5)}
+.streak.lit{background:#FFF2E2;color:#E8590C}.streak.lit .fl{filter:brightness(0) saturate(100%) invert(48%) sepia(93%) saturate(2400%) hue-rotate(5deg)}
+/* Chat: Lumo ohne Blase, wie in modernen Apps */
+.msgs{padding:24px 18px 12px;gap:18px}
+.b{font-size:15.5px;line-height:1.6}
+.b.u{background:#EEF3FB;color:var(--navy);border-radius:20px 20px 6px 20px;padding:10px 16px;font-weight:600}
+.b.a:not(.err):not(.off):not(.warn):not(.dots){background:transparent;padding:2px 4px 2px 42px;position:relative;max-width:min(100%,700px)}
+.b.a:not(.err):not(.off):not(.warn)::before{content:'';position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#0E1E4A;box-shadow:inset 0 0 0 7px #0E1E4A,inset 0 0 0 11px #FFC23D}
+.b.a.dots{background:transparent;padding-left:42px;position:relative}
+.b.a .draw{border-radius:16px;box-shadow:0 0 0 1px #E6EDF7}
+.chips{margin-left:42px}
+.plancard{box-shadow:0 0 0 1px #E1E8F3;background:#FAFCFF}
+.msgs .hi{gap:10px;max-width:560px;width:100%}
+.msgs .hi .logo{--s:44px;margin-bottom:6px}
+.hig{margin:0;font:900 26px 'Nunito',sans-serif;color:var(--navy)}
+.his{margin:0 0 14px;color:#6A7BA6;font-weight:700}
+.sugg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;width:100%}
+.sg{display:flex;align-items:center;gap:12px;border:0;background:#fff;border-radius:16px;padding:13px 14px;box-shadow:0 0 0 1px #E6EDF7;text-align:left;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--navy);transition:box-shadow .15s,transform .15s}
+.sg:hover{box-shadow:0 0 0 1px #CFDDF2,0 6px 16px rgba(11,26,58,.06);transform:translateY(-1px)}
+.sg img{width:20px;height:20px;padding:8px;box-sizing:content-box;background:#F2F6FC;border-radius:10px;flex:none}
+.sg b{display:block;font-size:14.5px;font-weight:800;line-height:1.3}.sg small{font-size:12px;color:#8FA0C2;font-weight:700}
+.composer{margin:6px 14px 14px;border-radius:24px;padding:6px 6px 6px 8px;box-shadow:0 0 0 1px #DCE6F5,0 8px 24px rgba(11,26,58,.07)}
+.composer .mic{margin-left:0;background:transparent}
+.mic,.spk{background:#F2F6FC}.mic img,.spk img,.send img{width:21px;height:21px}
+.send{background:var(--navy)}.send:disabled{opacity:.4}
+.spk .soff{display:none}.spk:not(.on) .son{display:none}.spk:not(.on) .soff{display:block}.spk:not(.on){opacity:1}
+/* XP-Meldungen */
+.xpt{position:absolute;left:0;right:0;top:66px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:15}
+.xpp{display:flex;align-items:center;gap:6px;background:#0E1E4A;color:#fff;font:900 13px 'Nunito',sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 8px 22px rgba(11,26,58,.22);animation:xpin .45s cubic-bezier(.2,1.3,.4,1) both}
+.xpp.big{flex-direction:column;gap:4px;padding:16px 26px;border-radius:22px;background:linear-gradient(135deg,#7C5CF0,#3D7BF7);font-size:12px}
+.xpp.big b{font-size:24px}.xpp.big span{font-weight:700;opacity:.9}
+.xpp.out{animation:xpout .4s both}
+@keyframes xpin{from{opacity:0;transform:translateY(-10px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes xpout{to{opacity:0;transform:translateY(-8px)}}
+/* Fortschritt */
+.prog{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+.pflame{display:flex;flex-direction:column;align-items:center;gap:2px;padding:22px;border-radius:24px;background:linear-gradient(160deg,#FFF6EA,#FFE6CC);color:#B4470A}
+.pflame img{width:54px;height:54px}.pflame b{font:900 46px/1 'Nunito',sans-serif}.pflame span{font-weight:800}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pgrid div{background:#fff;border-radius:18px;box-shadow:0 0 0 1px #E6EDF7;padding:14px;text-align:center}
+.pgrid b{display:block;font:900 24px 'Nunito',sans-serif}.pgrid small{color:#6A7BA6;font-weight:700}
+.plvl{background:#fff;border-radius:18px;box-shadow:0 0 0 1px #E6EDF7;padding:14px 16px}.plh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.plh b{font:900 18px 'Nunito',sans-serif}.plh small{color:#6A7BA6;font-weight:700}
+.pbar{height:12px;border-radius:99px;background:#EEF2FA;overflow:hidden}.pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7C5CF0,#3D7BF7);transition:width .6s}
+.pweek{display:flex;justify-content:space-between;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #E6EDF7;padding:14px 16px}
+.pweek div{display:flex;flex-direction:column;align-items:center;gap:5px}.pweek i{width:26px;height:26px;border-radius:50%;background:#EEF2FA}.pweek .on i{background:linear-gradient(135deg,#FFB347,#E8590C)}
+.pweek small{font-weight:800;color:#8FA0C2;font-size:12px}
+/* Action-Button-Auswahl */
+.ab{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 10px}
+.abstage{position:relative;width:100%;container-type:inline-size}
+.abtrack{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:18px max(27cqw,calc(50cqw - 115px));scroll-padding:0 25cqw}
+.abtrack::-webkit-scrollbar{display:none}
+.abcard{flex:0 0 min(46cqw,230px);margin:0 -1cqw;aspect-ratio:1;scroll-snap-align:center;border:0;border-radius:34%;background:linear-gradient(150deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 18px 40px -12px var(--c2);transition:box-shadow .3s;will-change:transform}
+.abglow{position:absolute;inset:-30% -30% auto auto;width:80%;height:80%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.45),transparent 65%)}
+.abic{width:46%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.abic img{width:52%;height:auto;filter:brightness(0) invert(1)}
+.abnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(11,26,58,.12);display:flex;align-items:center;justify-content:center;z-index:2;cursor:pointer}
+#abL{left:2px}#abR{right:2px}
+.abname{font:900 22px 'Nunito',sans-serif;color:#fff;background:var(--c2,#0E1E4A);padding:6px 18px;border-radius:999px;transition:background .3s}
+.abname.swap{animation:rise .35s both}
+.abdesc{margin:0;text-align:center;color:#4E5F8A;font-weight:700;max-width:320px;min-height:42px}
+.abdots{display:flex;gap:6px}.abdots i{width:7px;height:7px;border-radius:50%;background:#D5DEEC;transition:all .25s}.abdots i.on{width:20px;border-radius:99px;background:var(--navy)}
+.abgo{max-width:300px;margin-top:4px}
+.hh{margin-top:16px}
+
+/* ================= Tablet-Layout ================= */
+.splitb{display:none;align-items:center;gap:6px;border:0;background:#F2F6FC;border-radius:999px;height:34px;padding:0 12px 0 9px;font:800 13px 'Nunito',sans-serif;color:var(--navy);cursor:pointer;flex:none}
+.splitb.can{display:flex}.splitb[aria-pressed=true]{background:var(--navy);color:#fff}.splitb[aria-pressed=true] img{filter:brightness(0) invert(1)}
+#pBoard[hidden]{display:none}
+.pane.split{display:grid;grid-template-columns:minmax(340px,40%) 1fr;grid-template-rows:auto minmax(0,1fr)}
+.pane.split>.top{grid-column:1/-1}
+.pane.split>.panel{display:none}
+.pane.split>#pChat{display:flex;grid-column:1;grid-row:2;border-right:1px solid #E6EDF7;min-width:0}
+.pane.split>#pBoard{display:flex;grid-column:2;grid-row:2;min-width:0}
+.pane.split .bbar{display:none}
+.pane.split .b .draw{display:none}
+.onb{display:none}.pane.split .onb{display:block;margin-top:6px;font-size:13px;font-weight:800;color:#3D7BF7}
+.pane.split .msgs{padding:18px 16px}
+.pane.split .sugg{grid-template-columns:1fr}
+/* größere Bühne auf Tablets: Inhalt als ruhige Spalte */
+@container (min-width:700px){
+  .msgs{padding-left:max(24px,calc((100% - 760px)/2));padding-right:max(24px,calc((100% - 760px)/2))}
+  .composer{width:min(760px,calc(100% - 48px));margin:6px auto 18px}
+  .b{font-size:16.5px}
+  .chip{font-size:14px;padding:8px 14px 8px 11px}
+  .hig{font-size:30px}
+  .tb{width:42px;height:42px}.tseg .tb{width:44px;height:38px}.cdot{width:34px;height:34px}.cdot i{width:20px;height:20px}
+  .fside{font-size:28px}.fwrap{min-height:320px}
+}
+.exwrap{flex:1;width:100%;display:flex;min-height:0;container-type:inline-size}
+.exwrap .exbody{flex:1}
+.exnav{display:none}
+@container (min-width:860px){
+  .exnav{display:flex;flex-direction:column;gap:8px;width:120px;flex:none;padding:18px 0 18px 18px;overflow-y:auto}
+  .exnav b{font:900 12px 'Nunito',sans-serif;color:#8A93A8;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+  .exnav button{display:flex;align-items:center;gap:8px;border:0;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 0 0 1px #E8E2D2;cursor:pointer;font-family:'Nunito',sans-serif;color:#0B1A3A}
+  .exnav button span{width:28px;height:28px;border-radius:9px;background:#F1ECE0;display:flex;align-items:center;justify-content:center;font-weight:900}
+  .exnav button small{font-weight:800;color:#8A93A8}
+  .exnav button.ok span{background:#2BB673;color:#fff}
+  .exbody{padding:18px 24px 40px}
+  .sheet{padding:30px 34px 34px 60px;background-image:linear-gradient(90deg,transparent 40px,#F3B5B7 40px,#F3B5B7 42px,transparent 42px)}
+  .tq{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -563,7 +694,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
           </section>
           <section class="view" id="exam">
             <header class="exhead"><span class="exbadge"><img src="https://img.icons8.com/fluency-systems-regular/96/exam.png" alt="" width="18" height="18"><span class="exbl">Testklassenarbeit</span></span><div class="exttl" id="exTitle"></div><span class="extime" id="exTime"><img src="https://img.icons8.com/fluency-systems-regular/96/stopwatch.png" alt="" width="18" height="18"><span id="exClock">30:00</span></span><button class="exquit" id="exQuit" type="button">Abbrechen</button></header>
-            <div class="exbody" id="exBody"></div>
+            <div class="exwrap"><nav class="exnav" id="exNav" aria-label="Aufgaben"></nav><div class="exbody" id="exBody"></div></div>
             <footer class="exfoot" id="exFoot"><span id="exProg"></span><button class="btn main" id="exSubmit" type="button">Abgeben</button></footer>
           </section>
           <div class="wipe" id="wipe" hidden><div class="wc"></div><div class="wt"><b id="wipeT">Testklassenarbeit</b><span id="wipeS">Du bist jetzt in der Testklassenarbeit. Viel Erfolg!</span></div></div>
@@ -571,27 +702,29 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
             <aside class="drawer" id="drawer" aria-label="Menü">
               <div class="dhead"><div class="logo mini" aria-label="Lumo"><div class="word">lum<span class="o"></span></div></div><button class="ib" id="closeDrawer" aria-label="Menü schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
               <nav class="dnav">
-                <button class="ditem" id="goBoard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 12l3-3 2 2 4-4"/></svg>Whiteboard</button>
-                <button class="ditem" id="goMore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Weitere Optionen</button>
+                <button class="ditem" id="goBoard"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/whiteboard.png" alt="" width="22" height="22">Whiteboard</button>
+                <button class="ditem" id="goMore"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/sparkling.png" alt="" width="22" height="22">Weitere Optionen</button>
               </nav>
               <div class="dsep"></div>
-              <div class="chead"><span>Chats</span><button class="newc" id="newChat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Neu</button></div>
+              <div class="chead"><span>Chats</span><button class="newc" id="newChat"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/plus-math.png" alt="" width="20" height="20">Neu</button></div>
               <div class="clist" id="chatList"></div>
+              <button class="ucard" id="ucard" type="button"><span class="uav" id="uAv">?</span><span class="ut"><b id="uName">Du</b><small id="uLvl">Level 1</small></span><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/chevron-right.png" alt="" width="16" height="16"></button>
               <div class="dfoot">
-                <button class="ditem" id="openSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einstellungen</button>
-                <button class="ditem" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Abmelden</button>
+                <button class="ditem" id="openSet"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/settings.png" alt="" width="22" height="22">Einstellungen</button>
+                <button class="ditem" id="logout"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/logout-rounded-left.png" alt="" width="22" height="22">Abmelden</button>
               </div>
             </aside>
             <div class="scrim" id="scrim"></div>
             <div class="pane">
-              <header class="top"><button class="ib" id="openDrawer" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="ttl" id="paneTitle">Chat</div><span class="ib-sp" id="ibSp"></span><button class="ib trb" id="trBtn" hidden aria-label="Transkript zeigen" title="Transkript zeigen"><img src="https://img.icons8.com/fluency-systems-regular/96/document.png" alt="" width="22" height="22"></button></header>
+              <header class="top"><button class="ib" id="openDrawer" aria-label="Menü öffnen"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/menu.png" alt="" width="22" height="22"></button><div class="ttl" id="paneTitle">Chat</div><button class="streak" id="streakBtn" type="button" aria-label="Streak und Level"><img class="i8 fl" src="https://img.icons8.com/fluency-systems-regular/96/fire-element.png" alt="" width="18" height="18"><b id="stNum">0</b></button><button class="splitb" id="splitBtn" type="button" aria-pressed="false" title="Tafel daneben"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/whiteboard.png" alt="" width="18" height="18"><span>Tafel daneben</span></button><span class="ib-sp" id="ibSp"></span><button class="ib trb" id="trBtn" hidden aria-label="Transkript zeigen" title="Transkript zeigen"><img src="https://img.icons8.com/fluency-systems-regular/96/document.png" alt="" width="22" height="22"></button></header>
+              <div class="xpt" id="xpt" aria-live="polite"></div>
               <div class="trbox" id="trBox" hidden><div class="trcard"><div class="trhead"><b>Transkript</b><span class="trsp"></span><button class="btn main" id="trCopy" type="button">Kopieren</button><button class="tb" id="trClose" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><p class="trhint">Nur für dich als Admin. Kopieren und Claude schicken, dann kann Claude Lumo verbessern.</p><textarea id="trText" readonly></textarea></div></div>
               <div class="panel on" id="pChat">
                 <div class="msgs" id="msgs"></div>
                 <form class="composer" id="composer">
-                  <button type="button" class="mic" id="micChat" aria-label="Sprechen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+                  <button type="button" class="mic" id="micChat" aria-label="Sprechen"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/microphone.png" alt="" width="22" height="22"></button>
                   <textarea id="ask" rows="1" placeholder="Frag Lumo etwas …" aria-label="Nachricht an Lumo"></textarea>
-                  <button class="send" id="sendBtn" aria-label="Senden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                  <button class="send" id="sendBtn" aria-label="Senden"><img class="i8 w" src="https://img.icons8.com/fluency-systems-regular/96/up.png" alt="" width="22" height="22"></button>
                 </form>
               </div>
               <div class="panel" id="pBoard">
@@ -635,17 +768,19 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
                 <div class="bbar">
                   <div class="bsay" id="bsay" hidden></div>
                   <form class="bform" id="bform">
-                    <button type="button" class="mic" id="lookBtn" aria-label="Lumo, schau mal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                    <button type="button" class="mic" id="micBoard" aria-label="Mit Lumo sprechen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+                    <button type="button" class="mic" id="lookBtn" aria-label="Lumo, schau mal"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/visible.png" alt="" width="22" height="22"></button>
+                    <button type="button" class="mic" id="micBoard" aria-label="Mit Lumo sprechen"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/microphone.png" alt="" width="22" height="22"></button>
                     <input id="bask" autocomplete="off" placeholder="Sag Lumo, was er zeichnen soll …" aria-label="Nachricht an Lumo">
-                    <button type="button" class="spk" id="spk" aria-label="Vorlesen an oder aus" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
-                    <button class="send small" id="bsend" aria-label="Senden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                    <button type="button" class="spk" id="spk" aria-label="Vorlesen an oder aus" aria-pressed="false"><img class="i8 son" src="https://img.icons8.com/fluency-systems-regular/96/speaker.png" alt="" width="22" height="22"><img class="i8 soff" src="https://img.icons8.com/fluency-systems-regular/96/mute.png" alt="" width="22" height="22"></button>
+                    <button class="send small" id="bsend" aria-label="Senden"><img class="i8 w" src="https://img.icons8.com/fluency-systems-regular/96/up.png" alt="" width="22" height="22"></button>
                   </form>
                 </div>
               </div>
               <div class="panel" id="pBoards"><div class="blist" id="boardList"></div></div>
               <div class="panel" id="pMore"><div class="form1">
-                <div class="htiles">
+                <div class="ab"><div class="abstage"><button class="abnav" id="abL" type="button" aria-label="Zurück"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/chevron-left.png" alt="" width="20" height="20"></button><div class="abtrack" id="abTrack"></div><button class="abnav" id="abR" type="button" aria-label="Weiter"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/chevron-right.png" alt="" width="20" height="20"></button></div>
+                  <div class="abname" id="abName"></div><p class="abdesc" id="abDesc"></p><div class="abdots" id="abDots"></div><button class="btn main abgo" id="abGo" type="button">Öffnen</button></div>
+                <div class="htiles" hidden>
                   <button class="htile" id="hTest"><img src="https://img.icons8.com/fluency-systems-regular/96/exam.png" alt="" width="30" height="30"><b>Testklassenarbeit</b><small>Probe-Arbeit mit Note</small></button>
                   <button class="htile" id="hCards"><img src="https://img.icons8.com/fluency-systems-regular/96/note.png" alt="" width="30" height="30"><b>Karteikarten</b><small>Lumo fragt dich ab</small></button>
                   <button class="htile" id="hPlans"><img src="https://img.icons8.com/fluency-systems-regular/96/todo-list.png" alt="" width="30" height="30"><b>Lernpläne</b><small>Schritt für Schritt</small></button>
@@ -678,6 +813,13 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
                 <div class="fwrap"><button class="fcard" id="fcard" type="button"><span class="fside ff"><small>Frage</small><span id="fFront"></span></span><span class="fside fb"><small>Antwort</small><span id="fBack"></span></span></button></div>
                 <div class="sbtns" id="sBtns"><button class="btn soft" id="sAgain" type="button"><img src="https://img.icons8.com/fluency-systems-regular/96/repeat.png" alt="" width="20" height="20">Nochmal</button><button class="btn main" id="sKnow" type="button"><img src="https://img.icons8.com/fluency-systems-regular/96/checked.png" alt="" width="20" height="20">Gewusst</button></div>
                 <p class="hint center" id="sHint">Überleg dir die Antwort, dann tipp auf die Karte.</p>
+              </div></div>
+              <div class="panel" id="pProg"><div class="form1">
+                <div class="prog"><div class="pflame"><img class="i8 fl" src="https://img.icons8.com/fluency-systems-regular/96/fire-element.png" alt="" width="54" height="54"><b id="pStreak">0</b><span>Tage Streak</span></div>
+                <div class="pgrid"><div><b id="pBest">0</b><small>Längste Streak</small></div><div><b id="pXp">0</b><small>XP gesamt</small></div></div>
+                <div class="plvl"><div class="plh"><b id="pLvl">Level 1</b><small id="pNext"></small></div><div class="pbar"><i id="pBar"></i></div></div>
+                <div class="pweek" id="pWeek"></div>
+                <p class="hint center">Lerne jeden Tag ein bisschen mit Lumo, dann wächst deine Streak. XP gibt es für Fragen, Karteikarten, Lernpläne und Testklassenarbeiten.</p></div>
               </div></div>
               <div class="panel" id="pPlans"><div class="form1">
                 <div class="lhead"><img src="https://img.icons8.com/fluency-systems-regular/96/todo-list.png" alt="" width="34" height="34"><div><h2>Lernpläne</h2><p>Lumo legt dir kleine Lernpläne an, wenn du ein neues Thema anfängst. Hake ab, was du geschafft hast.</p></div></div>
@@ -1113,12 +1255,12 @@ const DRAW_GUIDE='\n'+['PROFI-ZEICHNUNG wie in einem guten Schulbuch (diese Rege
 '- Querschnitte (Auge, Ohr, Herz, Blüte, Zelle, Zahn) als Schnittbild von der Seite. Stockwerke und Schichten (Stockwerke des Waldes, Bodenschichten, Atmosphäre, Erdaufbau) als waagerechte Bänder übereinander, mit gestrichelten Linien getrennt, jede Schicht links mit Name und Höhe beschriftet, und in jeder Schicht die typischen Pflanzen oder Tiere richtig gezeichnet (Baum = Stamm mit Ästen und Krone aus mehreren Blätterbögen, Strauch, Farn, Gras, Moos, Pilz).',
 '- Beispiele: AUGE (Seitenschnitt): runder Augapfel, vorne gewölbte Hornhaut, Iris mit Pupille, dahinter die linsenförmige Linse mit Ziliarmuskel, innen Glaskörper, hinten Netzhaut als innere Linie, Aderhaut und Lederhaut außen, Sehnerv nach hinten, gelber Fleck und blinder Fleck. WALD: Bodenschicht (Moose, Pilze), Krautschicht bis 1 m (Gräser, Farne, Blumen), Strauchschicht bis 5 m (Hasel, Holunder), Baumschicht bis 40 m (Buche, Eiche, Fichte). GESCHLECHTSORGANE: sachlich wie im Biobuch der 5./6. Klasse als schematischer Schnitt (weiblich von vorne: Gebärmutter, Eileiter, Eierstöcke, Scheide; männlich von der Seite: Hoden, Nebenhoden, Spermienleiter, Bläschendrüse, Vorsteherdrüse, Harnblase, Harnröhre, Penis).',
 '- Schließe die Zeichnung immer mit </svg> und ``` ab.'].join('\n');
-let uid='gast',chats=[],chat=null,busy=false;
+let uid='gast',chats=[],chat=null,busy=false,split=false;
 /* Chats liegen in Supabase: auf jedem Gerät gleich */
 async function loadChats(){
   chats=[];if(!sb)return;
   const{data,error}=await sb.from('chats').select('id,title,messages,updated_at').order('updated_at',{ascending:false}).limit(50);
-  if(!error)chats=(data||[]).map(c=>({id:c.id,title:c.title,msgs:Array.isArray(c.messages)?c.messages:[]}));
+  if(!error)chats=(data||[]).map(c=>({id:c.id,title:c.title,at:c.updated_at,msgs:Array.isArray(c.messages)?c.messages:[]}));
   renderList();
 }
 async function saveChat(c){
@@ -1134,8 +1276,8 @@ function drawer(o){$('drawer').classList.toggle('open',o);$('scrim').classList.t
 $('openDrawer').addEventListener('click',()=>drawer(true));
 $('closeDrawer').addEventListener('click',()=>drawer(false));
 $('scrim').addEventListener('click',()=>drawer(false));
-function panel(id,title){for(const p of['pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
-  $('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goMore').setAttribute('aria-current',['pMore','pTest','pCards','pPlans'].includes(id));
+function panel(id,title){if(split&&id!=='pChat'&&id!=='pBoard')setSplit(false);for(const p of['pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans','pProg'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
+  $('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goMore').setAttribute('aria-current',['pMore','pTest','pCards','pPlans','pProg'].includes(id));
   if(id==='pBoard')setTimeout(fitBoard,30);renderList();drawer(false)}
 $('goBoard').addEventListener('click',()=>{panel('pBoards','Whiteboards');listBoards()});
 $('goMore').addEventListener('click',openHub);
@@ -1143,9 +1285,20 @@ $('newChat').addEventListener('click',()=>{chat=null;renderMsgs();panel('pChat',
 function renderList(){
   const L=$('chatList');L.textContent='';
   if(!chats.length){const e=document.createElement('div');e.className='cempty';e.textContent='Noch keine Chats';L.appendChild(e);return}
-  for(const c of chats){const b=document.createElement('button');b.className='citem';b.textContent=c.title;
+  const td=berlin(new Date()),yd=berlin(new Date(Date.now()-864e5));let grp='';
+  for(const c of chats){
+    const d=c.at?berlin(new Date(c.at)):td,g=d===td?'Heute':d===yd?'Gestern':'Früher';
+    if(g!==grp){grp=g;const h=document.createElement('div');h.className='cgrp';h.textContent=g;L.appendChild(h)}
+    const row=document.createElement('div');row.className='crow';
+    const b=document.createElement('button');b.className='citem';b.textContent=c.title;
     b.setAttribute('aria-current',!!(chat===c&&$('pChat').classList.contains('on')));
-    b.addEventListener('click',()=>{chat=c;renderMsgs();panel('pChat',c.title)});L.appendChild(b)}
+    b.addEventListener('click',()=>{chat=c;renderMsgs();panel('pChat',c.title)});
+    const x=document.createElement('button');x.className='cdel';x.type='button';x.setAttribute('aria-label','Chat löschen');x.innerHTML='<img class="i8" src="'+I8+'trash.png" alt="" width="16" height="16">';
+    let arm=0;x.addEventListener('click',async e=>{e.stopPropagation();
+      if(Date.now()-arm>3000){arm=Date.now();row.classList.add('arm');x.lastChild&&x.setAttribute('aria-label','Wirklich löschen?');setTimeout(()=>row.classList.remove('arm'),3000);return}
+      chats=chats.filter(y=>y!==c);if(chat===c){chat=null;renderMsgs();panel('pChat','Chat')}else renderList();
+      if(sb&&c.id)await sb.from('chats').delete().eq('id',c.id)});
+    row.append(b,x);L.appendChild(row)}
 }
 function inlineFmt(el,line){const parts=line.split(/\*\*(.+?)\*\*/g);parts.forEach((p,i)=>{if(i%2){const b=document.createElement('b');b.textContent=p;el.appendChild(b)}else if(p)el.appendChild(document.createTextNode(p))})}
 function svgSafe(src){
@@ -1175,7 +1328,7 @@ function bubble(role,text,cls){
         const img=document.createElement('img');img.alt='Zeichnung von Lumo';img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ok);
         const bt=document.createElement('button');bt.type='button';bt.className='toboard';bt.textContent='Aufs Whiteboard';
         bt.addEventListener('click',async()=>{if(!board)await newBoard();else panel('pBoard',board.title);setTimeout(()=>lumoDraw(ok),400)});
-        fig.append(img,bt);d.appendChild(fig);return}
+        fig.append(img,bt);d.appendChild(fig);const nt=document.createElement('div');nt.className='onb';nt.textContent='Lumo zeichnet das an der Tafel daneben.';d.appendChild(nt);return}
       const lines=seg.replace(/^\n+|\n+$/g,'').split('\n');let ul=null;
       for(const ln of lines){
         if(/^\s*[-•]\s+/.test(ln)){if(!ul){ul=document.createElement('ul');d.appendChild(ul)}const li=document.createElement('li');inlineFmt(li,ln.replace(/^\s*[-•]\s+/,''));ul.appendChild(li);continue}
@@ -1188,11 +1341,62 @@ function bubble(role,text,cls){
   $('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
 function renderMsgs(){
   const M=$('msgs');M.textContent='';
-  if(!chat||!chat.msgs.length){M.innerHTML='<div class="hi"><div class="logo"><div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div></div>Was möchtest du heute lernen?</div>';return}
+  if(!chat||!chat.msgs.length){M.innerHTML='<div class="hi"><div class="logo"><div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div></div><h2 class="hig"></h2><p class="his">Was möchtest du heute lernen?</p><div class="sugg"></div></div>';
+    M.querySelector('.hig').textContent=(userName?'Hallo, '+userName+'!':'Hallo!');
+    const SG=[['calculator','Erklär mir Brüche','Mathe'],['language','Hilf mir mit englischen Vokabeln','Englisch'],['leaf','Wie ist eine Pflanzenzelle aufgebaut?','Biologie'],['literature','Wie schreibe ich eine gute Erörterung?','Deutsch']];
+    for(const[i,t,f]of SG){const b=document.createElement('button');b.type='button';b.className='sg';b.innerHTML='<img class="i8" src="'+I8+i+'.png" alt="" width="20" height="20">';const sp=document.createElement('span');const bb=document.createElement('b');bb.textContent=t;const sm=document.createElement('small');sm.textContent=f;sp.append(bb,sm);b.appendChild(sp);b.addEventListener('click',()=>sendChat(t));M.querySelector('.sugg').appendChild(b)}
+    return}
   for(const m of chat.msgs)bubble(m.role,m.content);chips();
 }
+const I8='https://img.icons8.com/fluency-systems-regular/96/';
+let userName='',me={xp:0,streak:0,best:0,last:null};
+const LV_NEED=L=>100+(L-1)*50;
+function lvlInfo(xp){let L=1,rest=xp;while(rest>=LV_NEED(L)){rest-=LV_NEED(L);L++}return{L,rest,need:LV_NEED(L)}}
+const dayOf=ms=>berlin(new Date(ms));
+function liveStreak(){const t=dayOf(Date.now()),y=dayOf(Date.now()-864e5);return me.last===t||me.last===y?me.streak:0}
+function renderMe(){const st=liveStreak(),li=lvlInfo(me.xp),today=me.last===dayOf(Date.now());
+  $('stNum').textContent=st;$('streakBtn').classList.toggle('lit',today);$('streakBtn').title=today?'Heute schon gelernt!':'Lerne heute, damit deine Streak weiterläuft';
+  $('uName').textContent=userName||'Du';$('uAv').textContent=(userName||'L').slice(0,1).toUpperCase();$('uLvl').textContent='Level '+li.L+' · '+st+' Tage Streak';
+  $('pStreak').textContent=st;$('pBest').textContent=Math.max(me.best,st);$('pXp').textContent=me.xp;$('pLvl').textContent='Level '+li.L;$('pNext').textContent=li.rest+' / '+li.need+' XP bis Level '+(li.L+1);$('pBar').style.width=(li.rest/li.need*100)+'%';
+  const W=$('pWeek');W.textContent='';for(let i=6;i>=0;i--){const ms=Date.now()-i*864e5,d=document.createElement('div');const on=st>0&&i<st+(today?0:1)&&!(i===0&&!today);d.className=on?'on':'';
+    const k=document.createElement('i');d.appendChild(k);const e=document.createElement('small');e.textContent=new Date(ms).toLocaleDateString('de-DE',{weekday:'short',timeZone:'Europe/Berlin'}).slice(0,2);d.appendChild(e);W.appendChild(d)}}
+async function loadMe(){const p=await loadProfile();if(p)me={xp:p.xp||0,streak:p.streak||0,best:p.best_streak||0,last:p.last_day||null};renderMe()}
+function xpToast(html,big){const t=document.createElement('div');t.className='xpp'+(big?' big':'');t.innerHTML=html;$('xpt').appendChild(t);setTimeout(()=>t.classList.add('out'),big?2600:1400);setTimeout(()=>t.remove(),big?3100:1900)}
+async function gainXP(n){
+  if(!sb||uid==='gast')return;const t=dayOf(Date.now()),y=dayOf(Date.now()-864e5),oldL=lvlInfo(me.xp).L;let newDay=false;
+  if(me.last!==t){me.streak=me.last===y?me.streak+1:1;me.last=t;newDay=true}
+  me.best=Math.max(me.best,me.streak);me.xp+=n;renderMe();
+  xpToast('<img class="i8 w" src="'+I8+'lightning-bolt.png" alt="" width="14" height="14">+'+n+' XP');
+  if(newDay)setTimeout(()=>xpToast('<img class="i8 fl" src="'+I8+'fire-element.png" alt="" width="18" height="18">'+(me.streak>1?me.streak+' Tage Streak!':'Streak gestartet!')),500);
+  const nl=lvlInfo(me.xp).L;if(nl>oldL)setTimeout(()=>xpToast('<img src="'+I8+'trophy.png" alt="" width="30" height="30" class="i8 w"><b>Level '+nl+'!</b><span>Stark, weiter so!</span>',true),900);
+  await sb.from('profiles').update({xp:me.xp,streak:me.streak,best_streak:me.best,last_day:me.last}).eq('user_id',uid);
+}
+$('streakBtn').addEventListener('click',openProg);$('ucard').addEventListener('click',openProg);
+function openProg(){renderMe();panel('pProg','Mein Fortschritt')}
+/* Weitere Optionen: wie die Auswahl beim Action-Button vom iPhone */
+const AB=[{k:'test',name:'Testklassenarbeit',desc:'Eine Probe-Arbeit mit Timer und Note. Wie in echt.',icon:'exam',c1:'#FF7A7E',c2:'#E5484D'},
+ {k:'cards',name:'Karteikarten',desc:'Lumo macht dir Karten und fragt dich ab, bis du alles weißt.',icon:'note',c1:'#6FA3FF',c2:'#3D7BF7'},
+ {k:'plans',name:'Lernpläne',desc:'Kleine Pläne Schritt für Schritt. Zum Abhaken.',icon:'todo-list',c1:'#5FD39A',c2:'#2BB673'},
+ {k:'board',name:'Whiteboard',desc:'Zeichnen, rechnen und erklären mit Lumos Stift.',icon:'whiteboard',c1:'#FFD36B',c2:'#E8A400'},
+ {k:'prog',name:'Mein Fortschritt',desc:'Deine Streak, dein Level und deine XP.',icon:'trophy',c1:'#A98BFF',c2:'#7C5CF0'}];
+let abI=0,abBuilt=false;
+function buildAB(){if(abBuilt)return;abBuilt=true;const T=$('abTrack'),D=$('abDots');
+  AB.forEach((o,i)=>{const c=document.createElement('button');c.type='button';c.className='abcard';c.style.setProperty('--c1',o.c1);c.style.setProperty('--c2',o.c2);
+    c.innerHTML='<span class="abglow"></span><span class="abic"><img src="'+I8+o.icon+'.png" alt="" width="64" height="64"></span>';c.setAttribute('aria-label',o.name);
+    c.addEventListener('click',()=>{if(i===abI)abOpen();else abGo(i)});T.appendChild(c);const d=document.createElement('i');D.appendChild(d)});
+  let st=0;T.addEventListener('scroll',()=>{cancelAnimationFrame(st);st=requestAnimationFrame(abSync)},{passive:true});
+}
+function abStep(){const c=$('abTrack').children;return c.length>1?c[1].offsetLeft-c[0].offsetLeft:1}
+function abSync(){const T=$('abTrack'),i=Math.max(0,Math.min(AB.length-1,Math.round(T.scrollLeft/abStep())));
+  [...T.children].forEach((c,j)=>{const off=(c.offsetLeft-T.offsetLeft+c.offsetWidth/2)-(T.scrollLeft+T.clientWidth/2),f=Math.min(1,Math.abs(off)/abStep());c.style.transform='scale('+(1-f*.16)+')';c.style.opacity=1-f*.55});
+  if(i!==abI||!$('abName').textContent){abI=i;const o=AB[i];$('abName').textContent=o.name;$('abName').style.setProperty('--c2',o.c2);$('abDesc').textContent=o.desc;$('abName').classList.remove('swap');void $('abName').offsetWidth;$('abName').classList.add('swap');
+    [...$('abDots').children].forEach((d,j)=>d.classList.toggle('on',j===i))}}
+function abGo(i){const T=$('abTrack');T.scrollTo({left:i*abStep(),behavior:'smooth'})}
+function abOpen(){const k=AB[abI].k;if(k==='test')openTest(false);else if(k==='cards')openCards();else if(k==='plans')openPlans();else if(k==='board'){panel('pBoards','Whiteboards');listBoards()}else openProg()}
+$('abL').addEventListener('click',()=>abGo(Math.max(0,abI-1)));$('abR').addEventListener('click',()=>abGo(Math.min(AB.length-1,abI+1)));$('abGo').addEventListener('click',abOpen);
 function startMain(user){
-  uid=user&&user.id?user.id:'gast';$('devGroup').hidden=true;checkAdmin(uid);chat=null;renderMsgs();loadChats();panel('pChat','Chat');show('main');
+  uid=user&&user.id?user.id:'gast';
+  const md=(user&&user.user_metadata)||{};userName=String(md.first_name||md.given_name||md.name||md.full_name||'').split(' ')[0];loadMe();$('devGroup').hidden=true;checkAdmin(uid);chat=null;renderMsgs();loadChats();panel('pChat','Chat');show('main');
 }
 const ta=$('ask');
 ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px'});
@@ -1200,17 +1404,19 @@ ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefa
 $('composer').addEventListener('submit',e=>{e.preventDefault();const t=ta.value.trim();if(!t||busy)return;ta.value='';ta.style.height='auto';sendChat(t)});
 async function sendChat(t,o={}){
   if(busy)return;
-  if(!chat){chat={id:null,title:t.slice(0,40),msgs:[]};chats.unshift(chat);$('msgs').textContent='';}
+  if(!chat){chat={id:null,title:t.slice(0,40),at:new Date().toISOString(),msgs:[]};chats.unshift(chat);$('msgs').textContent='';}
   document.querySelectorAll('.chips').forEach(x=>x.remove());
   chat.msgs.push({role:'user',content:t});bubble('user',t);renderList();$('paneTitle').textContent=chat.title;
   busy=true;$('sendBtn').disabled=true;
   const c=chat;await saveChat(c);
   const dots=document.createElement('div');dots.className='b a dots';dots.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(dots);$('msgs').scrollTop=1e9;
   try{
-    const want=!o.sys&&/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich/i.test(t);
-    const sys=o.sys?SYS+o.sys:want?SYS+DRAW_GUIDE:SYS;
-    const a=(await askClaude(context(c.msgs),sys,o.max||(want?4000:1000),want))||'Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!';
-    dots.remove();c.msgs.push({role:'assistant',content:a,meta:{...lastMeta,t:Date.now()}});if(chat===c){bubble('assistant',a);chips()}await saveChat(c);
+    const want=!o.sys&&/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig|tafel/i.test(t);
+    let sys=o.sys?SYS+o.sys:want?SYS+DRAW_GUIDE:SYS,msgs=context(c.msgs);
+    if(split&&!o.sys){const img=boardImage();sys=BOARD_SYS+(want?DRAW_GUIDE:'')+'\nIM CHAT NEBEN DER TAFEL: Du darfst hier normal im Chat erklären (bis 80 Wörter). Zeichnungen landen automatisch auf der Tafel daneben.';
+      const lm=msgs[msgs.length-1];if(img&&lm&&lm.role==='user')lm.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img.data}},{type:'text',text:'[Aktuelles Papier: '+PAPERS[paper]+'] [Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+lm.content+(want?'\n\n(Zeichne das in einem ```svg``` Block auf die Tafel.)':'')}]}
+    const a=(await askClaude(msgs,sys,o.max||(want?4000:1400),want))||'Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!';
+    dots.remove();c.msgs.push({role:'assistant',content:a,meta:{...lastMeta,t:Date.now()}});if(chat===c){bubble('assistant',a);chips()}await saveChat(c);if(!/^(WARNUNG|Das ist kein)/.test(a.trim())){gainXP(3);if(split&&!o.sys)applyBoardAnswer(a,t)}
     const pm=a.match(/\[\[PLAN:([^\]]+)\]\]/);if(pm)makePlan(pm[1].split('|').map(x=>x.trim()).filter(Boolean),c);
   }catch(err){dots.remove();if(chat===c)bubble('assistant',err.message,'err')}
   busy=false;$('sendBtn').disabled=false;
@@ -1229,6 +1435,7 @@ function drawItem(it){
   if(it.k==='s'){const p=it.p;if(p.length<6)return;cx.save();cx.globalCompositeOperation=it.er?'destination-out':'source-over';cx.globalAlpha=it.a||1;cx.strokeStyle=it.c;cx.lineCap=cx.lineJoin='round';
     for(let i=3;i<p.length;i+=3){cx.lineWidth=p[i+2];cx.beginPath();cx.moveTo(p[i-3],p[i-2]);cx.lineTo(p[i],p[i+1]);cx.stroke()}cx.restore()}
   else if(it.k==='t'){cx.save();cx.fillStyle=it.c;cx.font=hand(it.f);for(const[ch,x,y,r]of it.ch){cx.save();cx.translate(x,y);cx.rotate(r);cx.fillText(ch,0,0);cx.restore()}cx.restore()}
+  else if(it.k==='f'&&it.sol){cx.save();cx.globalAlpha=it.a;cx.fillStyle=it.c;const pa=new Path2D();pa.moveTo(it.poly[0],it.poly[1]);for(let i=2;i<it.poly.length;i+=2)pa.lineTo(it.poly[i],it.poly[i+1]);pa.closePath();cx.fill(pa);cx.restore()}
   else if(it.k==='f'){cx.save();const pa=new Path2D();pa.moveTo(it.poly[0],it.poly[1]);for(let i=2;i<it.poly.length;i+=2)pa.lineTo(it.poly[i],it.poly[i+1]);pa.closePath();cx.clip(pa);
     cx.globalAlpha=it.a;cx.strokeStyle=it.c;cx.lineCap='round';cx.lineWidth=it.lw;for(let i=0;i<it.l.length;i+=4){cx.beginPath();cx.moveTo(it.l[i],it.l[i+1]);cx.lineTo(it.l[i+2],it.l[i+3]);cx.stroke()}cx.restore()}
 }
@@ -1328,13 +1535,14 @@ function geom(svgText){
   for(const el of svg.querySelectorAll('path,line,polyline,polygon,rect,circle,ellipse,text')){
     const cs=getComputedStyle(el),m=root.multiply(el.getScreenCTM());
     const P=(x,y)=>{const q=new DOMPoint(x,y).matrixTransform(m);return[q.x,q.y]};
-    if(el.tagName==='text'){const bb=el.getBBox(),p=P(bb.x,bb.y+bb.height*0.8);out.push({type:'text',text:el.textContent.trim(),x:p[0],y:p[1],size:parseFloat(cs.fontSize)||16,color:cs.fill&&cs.fill!=='none'?cs.fill:'#0E1E4A'});continue}
-    if(el.tagName==='rect'){const w=el.width.baseVal.value,h=el.height.baseVal.value;if(w>=(vb.width||400)*0.95&&h>=(vb.height||300)*0.95)continue}
+    if(el.tagName==='text'){if(!el.textContent.trim())continue;const bb=el.getBBox(),p=P(bb.x,bb.y+bb.height*0.8);out.push({type:'text',text:el.textContent.trim(),x:p[0],y:p[1],size:parseFloat(cs.fontSize)||16,color:cs.fill&&cs.fill!=='none'?cs.fill:'#0E1E4A'});continue}
+    if(el.tagName==='rect'){const w=el.width.baseVal.value,h=el.height.baseVal.value;if(w>=(vb.width||400)*0.95&&h>=(vb.height||300)*0.95)continue;if(w<3&&h<3)continue}
     let L=0;try{L=el.getTotalLength()}catch(e){}if(!L)continue;
     const n=Math.max(8,Math.min(200,Math.round(L/2.5))),pts=[];for(let i=0;i<=n;i++){const q=el.getPointAtLength(L*i/n);pts.push(P(q.x,q.y))}
-    const stroke=cs.stroke&&cs.stroke!=='none'?cs.stroke:null;
+    const swv=parseFloat(cs.strokeWidth),stroke=cs.stroke&&cs.stroke!=='none'&&swv!==0&&cs.strokeOpacity!=='0'?cs.stroke:null;
     const fill=cs.fill&&cs.fill!=='none'&&cs.fill!=='rgba(0, 0, 0, 0)'&&el.tagName!=='line'&&el.tagName!=='polyline'?cs.fill:null;
-    out.push({type:'shape',pts,stroke:stroke||fill||'#0E1E4A',fill,sw:stroke?(parseFloat(cs.strokeWidth)||3):3});
+    if(!stroke&&!fill)continue;
+    out.push({type:'shape',pts,stroke,fill,fo:Math.min(1,(parseFloat(cs.fillOpacity)||1)*(parseFloat(cs.opacity)||1)),sw:stroke?(swv||3):0});
   }
   host.remove();return{items:out,vb:[vb.x||0,vb.y||0,vb.width||400,vb.height||300]};
 }
@@ -1356,7 +1564,7 @@ async function eraseRect(px,py,pw,ph,all){
   if(left.size){items=items.filter(x=>!left.has(x));render()}
   lpen.classList.remove('rub');await sleep(200);changed();
 }
-function lumoDraw(svgText){drawQueue=drawQueue.then(()=>Promise.race([drawSvg(svgText),sleep(90000)])).catch(err=>{console.error(err)}).finally(()=>lpen.classList.remove('on'));return drawQueue}
+function lumoDraw(svgText,allowB){drawQueue=drawQueue.then(()=>Promise.race([drawSvg(svgText,allowB!==false),sleep(90000)])).catch(err=>{console.error(err)}).finally(()=>lpen.classList.remove('on'));return drawQueue}
 async function writeText(str,x,y,size,color){
   const it={k:'t',o:1,c:color,f:+size.toFixed(1),ch:[]};items.push(it);
   cx.save();cx.font=hand(size);const total=cx.measureText(str).width;cx.restore();
@@ -1384,6 +1592,11 @@ async function handStroke(pts,color,width,ms){
     await frame();
   }
 }
+async function washFill(pts,color,alpha){
+  const it={k:'f',o:1,sol:1,c:color,a:0,poly:pts.flatMap(q=>[+q[0].toFixed(1),+q[1].toFixed(1)]),l:[]};items.push(it);
+  const t0=performance.now(),A=+Math.max(.15,Math.min(.9,alpha*.85)).toFixed(2);
+  for(;;){const t=Math.min(1,(performance.now()-t0)/380);it.a=+(A*t).toFixed(3);render();if(t>=1)break;await frame()}
+}
 async function scribbleFill(pts,color){
   let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;for(const q of pts){mnx=Math.min(mnx,q[0]);mny=Math.min(mny,q[1]);mxx=Math.max(mxx,q[0]);mxy=Math.max(mxy,q[1])}
   const size=Math.max(mxx-mnx,mxy-mny),lw=Math.max(4,size/12),step=lw*0.75;
@@ -1394,14 +1607,15 @@ async function scribbleFill(pts,color){
     penTo(p2[0],p2[1]);dir=-dir;if(++k%2===0){render();await frame()}}
   render();
 }
-async function drawSvg(svgText){
+async function drawSvg(svgText,allowB){
   fitBoard();const g=geom(svgText);if(!g.items.length)return;snap();
   try{await document.fonts.load(hand(24))}catch(e){}
   const vb=g.vb;let sc,T;
-  if(/data-place=["']view["']/i.test(svgText)&&shot){
+  const isB=/data-place=["']view["']/i.test(svgText)&&shot&&(allowB||!items.some(i=>!i.er));
+  if(isB){
     /* genau an die Stelle im Bild zeichnen: verbessern, Merksätze am Rand, Pfeile auf Vorhandenes */
-    const sv=shot.view,k=(shot.cw/vb[2]);sc=k/sv.z;
-    T=p=>[sv.x+((p[0]-vb[0])*k)/sv.z,sv.y+((p[1]-vb[1])*(shot.ch/vb[3]))/sv.z];
+    const sv=shot.view,k=shot.cw/shot.w;sc=k/sv.z;
+    T=p=>[sv.x+(p[0]*k)/sv.z,sv.y+(p[1]*k)/sv.z];
     const tl=T([vb[0],vb[1]]),br=T([vb[0]+vb[2],vb[1]+vb[3]]);
     if(Math.abs(view.x-sv.x)>2||Math.abs(view.z-sv.z)>0.01)await animateView([tl[0],tl[1],br[0]-tl[0],br[1]-tl[1]],1);
   }else{
@@ -1424,8 +1638,8 @@ async function drawSvg(svgText){
       await sleep(120+Math.random()*180);continue}
     const pts=it.pts.map(T);await penMove(pts[0][0],pts[0][1],200+Math.random()*280);
     const len=pts.reduce((a,p,i)=>i?a+Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]):0,0)*view.z;
-    if(it.fill)await scribbleFill(pts,it.fill);
-    await handStroke(pts,it.stroke,Math.max(2,it.sw*sc*0.9),Math.min(1600,180+len*1.1));
+    if(it.fill)await washFill(pts,it.fill,it.fo);
+    if(it.stroke)await handStroke(pts,it.stroke,Math.max(1.6,it.sw*sc*0.9),Math.min(1600,180+len*1.1));
     await sleep(70+Math.random()*200);
   }
   await penMove(...toWorld(cssW()*0.9,cssH()*0.88),550);await sleep(400);lpen.classList.remove('on');changed();
@@ -1522,10 +1736,12 @@ const BOARD_SYS=SYS+'\n'+[
 'B) AUF DAS VORHANDENE (verbessern, korrigieren, Pfeile auf etwas, Merksatz am Rand, Haken setzen, etwas ergänzen): <svg data-place="view" viewBox="0 0 BREITE HÖHE"> mit genau der Bildgröße, die oben angegeben ist. Die Koordinaten sind dann Pixel im Bild (0,0 = oben links). Zeichne genau neben oder über die Stelle, um die es geht. Nutze diese Art IMMER, wenn du etwas Vorhandenes verbesserst oder ergänzt.',
 'IN VORHANDENES HINEINZEICHNEN: Hat das Kind etwas gezeichnet (Koordinatensystem, Figur, Zahlenstrahl, Tabelle, Text) und du sollst etwas dazu eintragen oder ergänzen, dann zeichne mit Art B genau IN diese Zeichnung, nie daneben neu. Lies im Bild ab, wo Achsen, Ursprung und Teilstriche des Kindes liegen (am oberen und linken Rand stehen kleine graue Pixel-Zahlen als Lineal) und rechne damit die richtigen Pixel aus.',
 'RADIEREN: Ist eine deiner eigenen Zeichnungen falsch, misslungen oder im Weg, radiere sie: schreibe [[RADIEREN:x,y,breite,höhe]] mit dem Bereich in Bild-Pixeln, und zeichne es danach richtig neu. Was das Kind gezeichnet hat, radierst du nur, wenn es dich ausdrücklich darum bittet, dann so: [[RADIEREN:x,y,breite,höhe,alles]].',
+'WELCHE ART? Bezieht sich das Kind auf etwas, das schon an der Tafel steht (eintragen, einzeichnen, verbessern, korrigieren, ergänzen), nimm Art B. Ist es ein NEUES Thema oder eine neue Figur (z. B. ein Dreieck, während ein Koordinatensystem an der Tafel steht), nimm IMMER Art A. Lumo sucht dann selbst freien Platz. Zeichne nie etwas Neues in eine vorhandene Zeichnung hinein. Bei Art B nimm genau die angegebene Bildgröße als viewBox.',
+'SAUBER: Jede Beschriftung nur EINMAL. Überschrift mit genug Abstand, sie darf nichts anderes berühren. Keine leeren oder unsichtbaren Elemente (keine stroke-width 0, keine 1-Pixel-Rechtecke, keine leeren Texte). Lieber weniger, dafür richtig.',
 'KORRIGIEREN wie ein Lehrer: Fehler rot (#E5484D) durchstreichen oder einkreisen, daneben die richtige Version in Grün (#2BB673) zeichnen, Richtiges mit grünem Haken markieren. Ein kurzer Satz sagt, was falsch war.',
 'MERKSÄTZE: klein am Rand (font-size 16-18) in einem Kasten (rect rx=10, stroke #FFC23D, kein fill), z. B. rechts neben der Zeichnung.',
 'GUTE ZEICHNUNGEN: Nur zeichnen, was fachlich richtig ist. Wenige, klare Elemente. Beschriftungen direkt an das Teil, nichts überlappt. Überschrift oben (font-size 24-26). Linien (stroke) wie mit einem Stift.',
-'KOORDINATENSYSTEM (immer so): Ursprung (0|0) unten links, x-Achse waagerecht nach rechts, y-Achse senkrecht nach oben, beide mit Pfeilspitze (kleines Dreieck) am Ende und Beschriftung x bzw. y an der Pfeilspitze. Gleichmäßige Teilstriche (z. B. alle 30 Pixel) mit Zahlen 1, 2, 3 … darunter bzw. links daneben. Die 0 steht am Ursprung. Punkte als kleine gefüllte Kreise mit Beschriftung wie A(2|3). Geraden mit y = mx + b richtig berechnen. Keine Kästen ohne Bedeutung.',
+'KOORDINATENSYSTEM (immer so): Plane zuerst den Bereich: Die Achsen müssen ALLE Punkte und den gezeichneten Teil der Geraden mit mindestens einer Einheit Rand enthalten (auch negative Werte). Jede Einheit gleich groß, Teilstriche bis zum Ende der Achse. Ursprung (0|0) unten links, x-Achse waagerecht nach rechts, y-Achse senkrecht nach oben, beide mit Pfeilspitze (kleines Dreieck) am Ende und Beschriftung x bzw. y an der Pfeilspitze. Gleichmäßige Teilstriche (z. B. alle 30 Pixel) mit Zahlen 1, 2, 3 … darunter bzw. links daneben. Die 0 steht am Ursprung. Punkte als kleine gefüllte Kreise mit Beschriftung wie A(2|3). Geraden mit y = mx + b richtig berechnen. Keine Kästen ohne Bedeutung.',
 'BRÜCHE: Kreis oder Rechteck in gleich große Teile teilen, Anteil ausmalen. ZAHLENSTRAHL: Linie mit gleichmäßigen Strichen und Zahlen. GEOMETRIE: Ecken mit A, B, C beschriften, Winkel als kleinen Bogen.'
 ].join('\n');
 let boardMsgs=[],bbusy=false,tlog=[];
@@ -1550,11 +1766,12 @@ $('bform').addEventListener('submit',async e=>{
     if(/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(a.trim())){say.textContent=OFF_TXT;speak(OFF_TXT);bbusy=false;$('bsend').disabled=false;return}
     const pm=a.match(/\[\[PAPIER:(kariert|liniert|punkte|blanko)\]\]/i);if(pm&&pm[1].toLowerCase()!==paper){setPaper(pm[1].toLowerCase(),true);changed()}
     for(const m of a.matchAll(/\[\[RADIEREN:\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*([,;]\s*alles)?\s*\]\]/gi))lumoErase(+m[1],+m[2],+m[3],+m[4],!!m[5]);
-    const txt=stripCode(a);say.textContent=txt||'Schau mal aufs Whiteboard!';
+    gainXP(3);const txt=stripCode(a);say.textContent=txt||'Schau mal aufs Whiteboard!';
     speak(txt);
     {const s0=extractSvg(a),er=[...a.matchAll(/\[\[RADIEREN:([^\]]*)\]\]/gi)].map(m=>m[1]);
       tlog.push({t:Date.now(),q:t,a,m:lastMeta,draw:s0?(svgSafe(s0)?'ja':'KAPUTT (SVG nicht lesbar)'):(/<svg|```svg/i.test(a)?'ABGESCHNITTEN':'nein'),art:s0?(/data-place=["']view/i.test(s0)?'B (ins Vorhandene)':'A (neu, freier Platz)'):'',n:s0?(s0.match(/<(path|line|polyline|polygon|rect|circle|ellipse|text)\b/gi)||[]).length:0,er,paper:pm?pm[1]:'',want:wantDraw});tlog=tlog.slice(-20);changed()}
-    const sv=extractSvg(a);if(sv){const ok=svgSafe(sv);if(ok)lumoDraw(ok);else say.textContent=(txt?txt+' ':'')+'(Die Zeichnung war kaputt. Frag nochmal!)'}
+    const refOld=/(einzeichn|eintrag|\btrag\w*\b[^.!?]*\bein\b\s*[.!?]?\s*$|\bzeichne\b[^.!?]*\bein\b\s*[.!?]?\s*$|in (mein|das|den|die) |ins |dazu|hinein|darein|korrigier|verbesser|ergänz|markier|einkreis|streich|stimmt das|ist das richtig|richtig\?|falsch|daneben|darunter|am rand|merksatz|schau|guck|meine[mnrs]? )/i.test(t);
+    const sv=extractSvg(a);if(sv){const ok=svgSafe(sv);if(ok)lumoDraw(ok,refOld);else say.textContent=(txt?txt+' ':'')+'(Die Zeichnung war kaputt. Frag nochmal!)'}
     else if(/<svg|```svg/i.test(a))say.textContent=(txt?txt+' ':'')+'(Die Zeichnung war zu groß und wurde abgeschnitten. Frag nochmal!)';
     else if(wantDraw)say.textContent=(txt?txt+' ':'')+'(Ich habe diesmal nichts gezeichnet. Sag nochmal „Zeichne …“.)';
   }catch(err){say.textContent=err.message;tlog.push({t:Date.now(),q:t,err:err.message});tlog=tlog.slice(-20)}
@@ -1593,7 +1810,7 @@ const ago=d=>new Date(d).toLocaleDateString('de-DE',{day:'numeric',month:'short'
 function lcard(icon,title,sub,fn,noteVal){const c=document.createElement('button');c.type='button';c.className='lcard';
   if(noteVal){const n=document.createElement('span');n.className='note n'+noteVal;n.textContent=noteVal;c.appendChild(n)}else c.insertAdjacentHTML('beforeend',IC8(icon).replace(/16/g,'22'));
   const t=document.createElement('span');t.className='lt';const b=document.createElement('b');b.textContent=title;const sm=document.createElement('small');sm.textContent=sub;t.append(b,sm);c.appendChild(t);c.addEventListener('click',fn);return c}
-async function openHub(){panel('pMore','Weitere Optionen');const L=$('hList');L.innerHTML='<p class="lempty">Lädt …</p>';
+async function openHub(){panel('pMore','Weitere Optionen');buildAB();setTimeout(abSync,30);const L=$('hList');L.innerHTML='<p class="lempty">Lädt …</p>';
   const all=await learnList();L.textContent='';
   if(!all.length){L.innerHTML='<p class="lempty">Noch nichts da. Starte eine Testklassenarbeit oder lass dir Karteikarten machen!</p>';return}
   for(const it of all.slice(0,12)){
@@ -1618,7 +1835,7 @@ async function openPlans(){panel('pPlans','Lernpläne');const L=$('planList');L.
     const upd=()=>{const d=planDone(it),n=it.data.steps.length;cnt.textContent=d+'/'+n;bi.style.width=(n?d/n*100:0)+'%'};
     box.append(h,bar);
     it.data.steps.forEach(st=>{const l=document.createElement('label');l.className=st.done?'dn':'';const cb=document.createElement('input');cb.type='checkbox';cb.checked=st.done;const sp=document.createElement('span');sp.textContent=st.t;
-      cb.addEventListener('change',()=>{st.done=cb.checked;l.className=st.done?'dn':'';upd();learnSave(it)});l.append(cb,sp);box.appendChild(l)});
+      cb.addEventListener('change',()=>{if(cb.checked)gainXP(10);st.done=cb.checked;l.className=st.done?'dn':'';upd();learnSave(it)});l.append(cb,sp);box.appendChild(l)});
     const pa=document.createElement('div');pa.className='pa';
     const b1=document.createElement('button');b1.className='btn main';b1.type='button';b1.textContent='Mit Lumo üben';
     b1.addEventListener('click',()=>{const nx=it.data.steps.find(x=>!x.done);chat=null;renderMsgs();panel('pChat',it.title);sendChat('Lass uns mit meinem Lernplan „'+it.title+'“ weitermachen. '+(nx?'Nächster Schritt: '+nx.t:'Ich habe alle Schritte geschafft, frag mich ab!'))});
@@ -1655,7 +1872,7 @@ function showCard(){const n=deck.data.cards.length;$('sCount').textContent=Math.
   const sd=$('study').querySelector('.sdone');if(sd)sd.hidden=true;$('fcard').parentNode.hidden=false;$('sBtns').hidden=false;
   const c=deck.data.cards[queue[0]];setTimeout(()=>{$('fFront').textContent=c.f;$('fBack').textContent=c.a},fc.classList.contains('flip')?250:0);$('fFront').textContent=c.f;$('fBack').textContent=c.a}
 $('fcard').addEventListener('click',()=>{const f=$('fcard').classList.toggle('flip');if(f){$('sBtns').classList.remove('off');$('sHint').hidden=true}});
-$('sKnow').addEventListener('click',()=>{const i=queue.shift();deck.data.cards[i].box=(deck.data.cards[i].box||0)+1;done0++;showCard()});
+$('sKnow').addEventListener('click',()=>{gainXP(1);const i=queue.shift();deck.data.cards[i].box=(deck.data.cards[i].box||0)+1;done0++;showCard()});
 $('sAgain').addEventListener('click',()=>{const i=queue.shift();deck.data.cards[i].box=0;queue.push(i);showCard()});
 $('sClose').addEventListener('click',()=>{learnSave(deck);openCards()});
 
@@ -1692,9 +1909,13 @@ function renderExam(){
     if(t.typ==='auswahl'){const o=document.createElement('div');o.className='opts';t.optionen.forEach(op=>{const b=document.createElement('button');b.type='button';b.innerHTML='<i></i>';b.append(op);b.addEventListener('click',()=>{exam.answers[t.nr]=op;o.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));progress()});o.appendChild(b)});d.appendChild(o)}
     else{const a=document.createElement('textarea');a.placeholder='Deine Antwort …';a.addEventListener('input',()=>{exam.answers[t.nr]=a.value;progress()});d.appendChild(a)}
     sh.appendChild(d)}
-  B.appendChild(sh);B.scrollTop=0;progress();$('exSubmit').textContent='Abgeben';$('exSubmit').classList.remove('warn');$('exQuit').textContent='Abbrechen';
+  B.appendChild(sh);B.scrollTop=0;
+  const N=$('exNav');N.textContent='';const nh=document.createElement('b');nh.textContent='Aufgaben';N.appendChild(nh);
+  exam.tasks.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.dataset.nr=t.nr;const n=document.createElement('span');n.textContent=t.nr;const l=document.createElement('small');l.textContent=t.punkte+' P.';b.append(n,l);
+    b.addEventListener('click',()=>sh.querySelectorAll('.task')[i].scrollIntoView({behavior:'smooth',block:'start'}));N.appendChild(b)});
+  progress();$('exSubmit').textContent='Abgeben';$('exSubmit').classList.remove('warn');$('exQuit').textContent='Abbrechen';
 }
-function progress(){const n=exam.tasks.filter(t=>String(exam.answers[t.nr]||'').trim()).length;$('exProg').textContent=n+' von '+exam.tasks.length+' Aufgaben beantwortet'}
+function progress(){const n=exam.tasks.filter(t=>String(exam.answers[t.nr]||'').trim()).length;$('exNav').querySelectorAll('button').forEach(b=>b.classList.toggle('ok',!!String(exam.answers[b.dataset.nr]||'').trim()));$('exProg').textContent=n+' von '+exam.tasks.length+' Aufgaben beantwortet'}
 let quitArm=0,subArm=0;
 $('exQuit').addEventListener('click',()=>{if(!exam)return;if(exam.state!=='run'){leaveExam();return}
   if(Date.now()-quitArm>4000){quitArm=Date.now();$('exQuit').textContent='Wirklich abbrechen?';setTimeout(()=>{if(exam&&exam.state==='run')$('exQuit').textContent='Abbrechen'},4000);return}
@@ -1712,14 +1933,14 @@ async function submitExam(timeUp){
     const res={tasks:{},lob:String(j.lob||''),tipp:String(j.tipp||'')};let pts=0,max=0;
     for(const t of exam.tasks){const g=(j.aufgaben||[]).find(x=>+x.nr===t.nr)||{};const p=Math.max(0,Math.min(t.punkte,Number(g.punkte)||0));pts+=p;max+=t.punkte;res.tasks[t.nr]={p,r:['ja','teilweise','nein'].includes(g.richtig)?g.richtig:(p>=t.punkte?'ja':p>0?'teilweise':'nein'),fb:String(g.feedback||''),sol:String(g.loesung||'')}}
     res.points=Math.round(pts*2)/2;res.max=max;res.note=noteOf(max?pts/max:0);res.min=Math.round((Date.now()-exam.start)/60000);
-    exam.result=res;exam.state='done';
+    exam.result=res;exam.state='done';gainXP(15+({1:15,2:10,3:5}[res.note]||0));
     try{exam.it=await learnSave({kind:'test',title:exam.meta.titel,data:{meta:exam.meta,tasks:exam.tasks,answers:exam.answers,result:res}})}catch(e){console.error(e)}
     renderResult();
   }catch(e){exam.state='run';B.textContent='';const sh=document.createElement('div');sh.className='sheet';const p=document.createElement('p');p.textContent='Das Korrigieren hat nicht geklappt: '+e.message;const b=document.createElement('button');b.className='btn main';b.textContent='Nochmal korrigieren lassen';b.addEventListener('click',()=>submitExam(timeUp));sh.append(p,b);B.appendChild(sh)}
 }
 const NOTE_TXT={1:'sehr gut',2:'gut',3:'befriedigend',4:'ausreichend',5:'mangelhaft',6:'ungenügend'};
 function renderResult(){
-  const r=exam.result,B=$('exBody');B.textContent='';const sh=examHeader();
+  $('exNav').textContent='';const r=exam.result,B=$('exBody');B.textContent='';const sh=examHeader();
   const g=document.createElement('div');g.className='grade';const n=document.createElement('div');n.className='gnote n'+r.note;n.textContent=r.note;const ns=document.createElement('small');ns.textContent=NOTE_TXT[r.note];n.appendChild(ns);
   const gt=document.createElement('div');const gb=document.createElement('b');gb.textContent=r.points+' von '+r.max+' Punkten';const gp=document.createElement('p');gp.textContent=r.lob;gt.append(gb,gp);g.append(n,gt);sh.appendChild(g);
   for(const t of exam.tasks){const x=r.tasks[t.nr]||{p:0,r:'nein'};const d=document.createElement('div');d.className='task r-'+x.r;const q=document.createElement('div');q.className='tq';const nn=document.createElement('span');nn.className='tn';nn.textContent=t.nr;const tx=document.createElement('span');tx.textContent=t.frage;const pt=document.createElement('span');pt.className='tp';pt.textContent=x.p+' / '+t.punkte+' P.';q.append(nn,tx,pt);
@@ -1738,6 +1959,24 @@ function showTestResult(it){if(!it.data.result){openTest(false);$('tTopic').valu
   $('exTitle').textContent=exam.meta.titel;$('exTime').hidden=true;renderResult();show('exam')}
 function leaveExam(after){const wasRun=exam&&exam.state!=='done';if(exam)clearInterval(exam.timer);
   wipe(wasRun?'Abgebrochen':'Geschafft!',wasRun?'Die Arbeit wurde nicht gewertet.':'Zurück zu Lumo.',()=>{show('main');exam=null;if(after)after();else openHub()})}
+
+/* ================= Tablet: Chat und Tafel nebeneinander ================= */
+async function setSplit(on){
+  if(on===split)return;split=on;$('splitBtn').setAttribute('aria-pressed',on);document.querySelector('.pane').classList.toggle('split',on);
+  if(on){if(!board){const bs=sb?(await sb.from('boards').select('id').order('updated_at',{ascending:false}).limit(1)).data:[];if(bs&&bs.length)await openBoard(bs[0].id);else await newBoard()}
+    $('pChat').classList.add('on');$('pBoard').classList.add('on');$('paneTitle').textContent=chat?chat.title:'Lernen mit Tafel';setTimeout(fitBoard,60)}
+  else{$('pBoard').classList.remove('on');panel('pChat',chat?chat.title:'Chat')}
+}
+$('splitBtn').addEventListener('click',()=>setSplit(!split));
+new ResizeObserver(()=>{const w=document.querySelector('.pane').clientWidth;$('splitBtn').classList.toggle('can',w>=860);if(split&&w<860)setSplit(false);if(split)fitBoard()}).observe(document.querySelector('.pane'));
+/* im Split sieht Lumo die Tafel und zeichnet direkt darauf */
+function applyBoardAnswer(a,t){
+  const pm=a.match(/\[\[PAPIER:(kariert|liniert|punkte|blanko)\]\]/i);if(pm&&pm[1].toLowerCase()!==paper){setPaper(pm[1].toLowerCase(),true)}
+  for(const m of a.matchAll(/\[\[RADIEREN:\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*([,;]\s*alles)?\s*\]\]/gi))lumoErase(+m[1],+m[2],+m[3],+m[4],!!m[5]);
+  const sv=extractSvg(a),ok=sv&&svgSafe(sv);
+  tlog.push({t:Date.now(),q:t,a,m:lastMeta,draw:sv?(ok?'ja':'KAPUTT (SVG nicht lesbar)'):(/<svg|```svg/i.test(a)?'ABGESCHNITTEN':'nein'),art:sv?(/data-place=["']view/i.test(sv)?'B (ins Vorhandene)':'A (neu, freier Platz)'):'',n:sv?(sv.match(/<(path|line|polyline|polygon|rect|circle|ellipse|text)\b/gi)||[]).length:0,er:[...a.matchAll(/\[\[RADIEREN:([^\]]*)\]\]/gi)].map(m=>m[1]),paper:pm?pm[1]:'',want:true,split:true});tlog=tlog.slice(-20);
+  if(ok)lumoDraw(ok,/(einzeichn|eintrag|in (mein|das|den|die) |ins |dazu|hinein|korrigier|verbesser|ergänz|markier|stimmt das|richtig\?|falsch|schau|guck)/i.test(t));changed();
+}
 
 /* Transkript (nur Admin): genau, was Lumo bekommen, geantwortet und gezeichnet hat */
 const tfmt=t=>new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
