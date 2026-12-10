@@ -678,6 +678,49 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .fvmusic button{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .fvmusic span{flex:1;font:800 13px 'Nunito',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fvmusic input{width:90px;accent-color:#FFC23D}
 .fvbtns{display:flex;gap:10px;width:min(360px,100%)}.fvb{flex:1;height:52px;background:rgba(255,255,255,.14);color:#fff}.fvb.end{background:rgba(229,72,77,.85)}
+
+/* Lernvideos */
+.vs{width:100%;height:100%;display:block;font-family:'Nunito',sans-serif}
+.vs .d{stroke-dasharray:1 1;stroke-dashoffset:1;animation:vd .9s cubic-bezier(.4,0,.2,1) forwards}
+.vs .f{opacity:0;animation:vf .6s ease forwards}
+.vs .p{opacity:0;transform-box:fill-box;transform-origin:center;animation:vpop .5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes vd{to{stroke-dashoffset:0}}@keyframes vf{to{opacity:1}}@keyframes vpop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.vs.still *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}
+.vp{position:absolute;inset:0;z-index:40;background:rgba(6,14,34,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;animation:vf .25s both}
+.vp[hidden]{display:none}
+.vpcard{width:min(100%,860px);max-height:100%;background:#0B1A3A;border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:12px;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.vphead{display:flex;align-items:center;gap:10px}.vphead b{flex:1;font:900 17px 'Nunito',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vptag{font:900 11px 'Nunito',sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#E0508C;padding:4px 9px;border-radius:999px;flex:none}
+.vpx{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vpstage{aspect-ratio:16/9;background:#fff;border-radius:16px;overflow:hidden;background-image:linear-gradient(#EEF3FB 1px,transparent 1px),linear-gradient(90deg,#EEF3FB 1px,transparent 1px);background-size:32px 32px}
+.vpcap{min-height:48px;font:700 16px/1.45 'Nunito',sans-serif;color:#E3EBFA;text-align:center;padding:0 8px}
+.vpseg{display:flex;gap:5px}.vpseg button{flex:1;height:14px;border:0;background:none;padding:5px 0;cursor:pointer}.vpseg i{display:block;height:4px;border-radius:99px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+.vpseg .done i{background:#FFC23D}.vpseg .cur i::after{content:'';position:absolute;inset:0;background:#FFC23D;transform-origin:left;transform:scaleX(0)}.vpseg .cur.run i::after{animation:vbar linear forwards;animation-duration:inherit}
+@keyframes vbar{to{transform:scaleX(1)}}
+.vpseg .cur i{animation-duration:6s}.vpseg .cur.run i::after{animation-duration:inherit}
+.vpctl{display:flex;align-items:center;gap:8px}.vpctl button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vpctl .vpplay{width:54px;height:54px;background:#FFC23D}.vpctl .vpplay img{filter:brightness(0) saturate(100%) invert(10%) sepia(37%) saturate(2800%) hue-rotate(212deg)!important}.vpsp{flex:1}
+.vpend{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#0B1A3A;text-align:center;padding:16px}.vpend b{font:900 26px 'Nunito',sans-serif}.vpend span{font-weight:700;color:#4E5F8A}.vpend div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}.vpend .btn{width:auto;padding:0 18px;height:46px;font-size:15px}
+.vcard{display:flex;flex-direction:column;border:0;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #E1E8F3,0 8px 20px -12px rgba(11,26,58,.25);overflow:hidden;padding:0;cursor:pointer;text-align:left;width:min(100%,320px);margin-top:10px;font-family:'Nunito',sans-serif;color:var(--navy);transition:transform .15s}
+.vcard:hover{transform:translateY(-2px)}
+.vth{position:relative;aspect-ratio:16/9;background:#fff;border-bottom:1px solid #EEF2FA}.vth .vs{pointer-events:none}
+.vpi{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(11,26,58,.85);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.vct{padding:10px 12px}.vct b{display:block;font-weight:900;font-size:15px}.vct small{color:#6A7BA6;font-weight:700;font-size:12px}
+.vtabs{display:flex;gap:6px;flex-wrap:wrap}.vtabs button{border:0;border-radius:999px;padding:8px 14px;background:#F2F6FC;font:800 14px 'Nunito',sans-serif;color:var(--navy);cursor:pointer}.vtabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.vgrid .vcard{width:100%;margin:0}
+/* Chat-Aktionen, Quiz, Animationen */
+.acts{display:flex;gap:2px;margin-top:8px;opacity:.55;transition:opacity .15s}.b.a:hover .acts,.acts:focus-within{opacity:1}
+.acts button{width:30px;height:30px;border:0;background:transparent;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer}.acts button:hover{background:#EEF3FB}
+.acts button.on{background:#E8F0FF}.acts button.ok{background:#E9FBEF}
+.b.u{position:relative}.uedit{position:absolute;left:-34px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:8px;background:transparent;display:flex;align-items:center;justify-content:center;opacity:0;cursor:pointer;transition:opacity .15s}
+.b.u:hover .uedit,.uedit:focus-visible{opacity:.7}@media (hover:none){.uedit{opacity:.4}}
+.quiz{margin-top:10px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #E1E8F3;padding:12px;display:flex;flex-direction:column;gap:8px;max-width:520px}
+.qh{display:flex;gap:8px;align-items:flex-start}.qh b{font-size:15px;line-height:1.4}
+.qa2{display:flex;align-items:center;gap:10px;border:0;background:#F5F8FC;border-radius:12px;padding:10px 12px;text-align:left;font:700 14.5px 'Nunito',sans-serif;color:var(--navy);cursor:pointer;transition:background .15s}
+.qa2 i{font-style:normal;width:24px;height:24px;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;box-shadow:0 0 0 1px #E1E8F3;flex:none}
+.qa2:hover{background:#EEF3FB}.qa2.r{background:#E3F8EC;box-shadow:0 0 0 2px #2BB673}.qa2.r i{background:#2BB673;color:#fff}.qa2.w{background:#FFECEC;box-shadow:0 0 0 2px #E5484D}.qa2.w i{background:#E5484D;color:#fff}
+.qfb{margin:2px 0 0!important;font-weight:800;font-size:14px}.qfb.r{color:#1E8C57}.qfb.w{color:#C42B30}
+.draw.anim{position:relative}.replay{display:flex;align-items:center;gap:6px;border:0;background:#F2F6FC;border-radius:999px;padding:6px 12px;font:800 13px 'Nunito',sans-serif;color:var(--navy);cursor:pointer;margin-top:6px}
 </style>
 </head>
 <body>
@@ -772,6 +815,13 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
             <div class="fvmusic" id="fvMusic" hidden><button type="button" id="fvPlay" aria-label="Musik an oder aus"><img class="i8 w" src="https://img.icons8.com/fluency-systems-regular/96/pause.png" alt="" width="20" height="20"></button><span id="fvSt">Radio</span><input type="range" id="fvVol" min="0" max="100" value="30" aria-label="Lautstärke"></div>
             <div class="fvbtns"><button class="btn fvb" id="fvPause" type="button">Pause</button><button class="btn fvb end" id="fvStop" type="button">Beenden</button></div>
           </section>
+          <div class="vp" id="vp" hidden><div class="vpcard">
+            <div class="vphead"><span class="vptag" id="vpTag">Mathe</span><b id="vpTitle"></b><button class="vpx" id="vpClose" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+            <div class="vpstage" id="vpStage"></div>
+            <div class="vpcap" id="vpCap"></div>
+            <div class="vpseg" id="vpSeg"></div>
+            <div class="vpctl"><button type="button" id="vpPrev" aria-label="Zurück"><img class="i8 w" src="https://img.icons8.com/fluency-systems-regular/96/chevron-left.png" alt="" width="22" height="22"></button><button type="button" class="vpplay" id="vpPlay" aria-label="Abspielen oder Pause"></button><button type="button" id="vpNext" aria-label="Weiter"><img class="i8 w" src="https://img.icons8.com/fluency-systems-regular/96/chevron-right.png" alt="" width="22" height="22"></button><span class="vpsp"></span><button type="button" id="vpSnd" aria-label="Stimme an oder aus"></button></div>
+          </div></div>
           <div class="wipe" id="wipe" hidden><div class="wc"></div><div class="wt"><b id="wipeT">Testklassenarbeit</b><span id="wipeS">Du bist jetzt in der Testklassenarbeit. Viel Erfolg!</span></div></div>
           <section class="view" id="main">
             <aside class="drawer" id="drawer" aria-label="Menü">
@@ -779,6 +829,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
               <nav class="dnav">
                 <button class="ditem" id="goBoard"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/whiteboard.png" alt="" width="22" height="22">Whiteboard</button>
                 <button class="ditem" id="goFocus"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/stopwatch.png" alt="" width="22" height="22">Lerntracker</button>
+                <button class="ditem" id="goVideos"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/video-playlist.png" alt="" width="22" height="22">Lernvideos</button>
                 <button class="ditem" id="goMore"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/sparkling.png" alt="" width="22" height="22">Weitere Optionen</button>
               </nav>
               <div class="dsep"></div>
@@ -920,6 +971,11 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
                 <p class="msg" id="pBuyMsg" role="status"></p>
                 <p class="hint center">Abo verlängert sich automatisch und ist jederzeit kündbar. Unter 18 nur mit Erlaubnis deiner Eltern.</p>
               </div></div>
+              <div class="panel" id="pVideos"><div class="form1">
+                <div class="lhead"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/video-playlist.png" alt="" width="34" height="34"><div><h2>Lernvideos</h2><p>Kurze Erklärvideos von Lumo. Lumo zeigt sie dir auch im Chat, wenn sie zum Thema passen.</p></div></div>
+                <div class="vtabs" id="vTabs"></div>
+                <div class="vgrid" id="vGrid"></div>
+              </div></div>
               <div class="panel" id="pProg"><div class="form1">
                 <div class="prog"><div class="pflame"><img class="i8 fl" src="https://img.icons8.com/fluency-systems-regular/96/fire-element.png" alt="" width="54" height="54"><b id="pStreak">0</b><span>Tage Streak</span></div>
                 <div class="pgrid"><div><b id="pBest">0</b><small>Längste Streak</small></div><div><b id="pXp">0</b><small>XP gesamt</small></div></div>
@@ -1024,6 +1080,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="videos.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1364,6 +1421,9 @@ const SYS=['Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Sch
 'STIL: Sehr kurz und übersichtlich. HÖCHSTENS 60 WÖRTER pro Antwort (ohne Zeichnung). Lieber eine kurze Liste mit "- " als lange Absätze. Begrüßung nur ein kurzer Satz. Einfache Wörter, passend zum Alter. Keine langen Einleitungen, keine Wiederholungen. Erkläre Schritt für Schritt und stelle am Ende höchstens eine kurze Rückfrage, damit das Kind mitdenkt. Löse Hausaufgaben nicht einfach komplett, sondern hilf beim Lösen.',
 'FORMAT: Kein Markdown außer "- " für Listen und **fett** für ein wichtiges Wort.',
 'LERNPLAN: Wenn das Kind mit einem NEUEN Lernthema anfängt (z. B. "Ich will Brüche lernen" oder "Wir schreiben bald eine Arbeit über …"), hänge ganz am Ende einmal an: [[PLAN:Thema|Schritt 1|Schritt 2|Schritt 3|Schritt 4]] mit 3 bis 6 kurzen Lernschritten. Nur bei einem neuen Thema, nicht bei jeder Nachricht.',
+'LERNVIDEOS: Es gibt fertige Lernvideos von Lumo: '+Object.entries(window.LUMO_VIDEOS||{}).map(([k,v])=>'[[VIDEO:'+k+']] '+v.title+' ('+v.fach+', Klasse '+v.klasse+')').join('; ')+'. Passt eins genau zum Thema, hänge den Tag einmal ans Ende deiner Antwort (nur beim ersten Erklären, nicht jedes Mal).',
+'QUIZ: Wenn du das Kind etwas abfragst, kannst du ein Klick-Quiz einbauen, eine eigene Zeile: [[QUIZ:Frage|Antwort 1|Antwort 2|Antwort 3|Nummer der richtigen Antwort]] mit 2 bis 4 Antworten. Danach keine Lösung verraten.',
+'ANIMATION: Hilft eine Bewegung oder ein Ablauf (Teile erscheinen nacheinander, ein Punkt wandert, Wasserkreislauf, Herzschlag), mache die Zeichnung animiert mit SVG-<animate>, <animateTransform> oder <animateMotion> (kein Script). Für Schritt für Schritt: Teile starten mit opacity="0" und bekommen <animate attributeName="opacity" from="0" to="1" begin="1s" dur="0.6s" fill="freeze"/>, jeder Schritt etwas später. Bewegungen dürfen mit repeatCount="indefinite" laufen.',
 'KNÖPFE: Unter deinen Antworten hat das Kind Knöpfe für: ganzes Thema erklären, Erklärung wie für 5/10/20 Jahre, Karteikarten und Testklassenarbeit. Schlage sie kurz vor, wenn es passt (z. B. nach dem Üben: "Willst du eine Testklassenarbeit probieren?").',
 'ZEICHNEN: Wenn jemand dich bittet, etwas zu zeichnen, zu malen, zu skizzieren oder zu veranschaulichen (oder eine Zeichnung beim Erklären wirklich hilft), dann zeichne es als SVG. Schreibe erst einen kurzen Satz, dann genau einen Block: ```svg ... ```. Regeln für das SVG: viewBox="0 0 400 300", keine width/height, weißer Hintergrund, klare Formen, kräftige Farben (Dunkelblau #0E1E4A, Blau #3D7BF7, Gelb #FFC23D, Grün #2BB673, Rot #E5484D), Beschriftungen mit font-family="Nunito, Arial" und font-size mindestens 16. Kein Script, keine Bilder von außen, keine Links. Aufbau wie ein guter Lehrer an der Tafel: ganz oben eine kurze Überschrift (font-size 26), darunter die Zeichnung mit Abstand zum Rand; wichtige Teile mit einem Rahmen (rect mit rx=12, nur stroke, kein fill) eingrenzen; Beschriftungen mit kleinen Pfeilen (line) an die Teile führen; Formen lieber mit Linien (stroke) als mit großen Flächen. Nichts darf sich überlappen. Halte die Zeichnung einfach (höchstens 30 Elemente) und schließe sie immer mit </svg> und ``` ab.'].join('\n');
 
@@ -1395,8 +1455,8 @@ function drawer(o){$('drawer').classList.toggle('open',o);$('scrim').classList.t
 $('openDrawer').addEventListener('click',()=>drawer(true));
 $('closeDrawer').addEventListener('click',()=>drawer(false));
 $('scrim').addEventListener('click',()=>drawer(false));
-function panel(id,title){if(split&&id!=='pChat'&&id!=='pBoard')setSplit(false);for(const p of['pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans','pProg','pFocus','pPlus'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
-  $('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goMore').setAttribute('aria-current',['pMore','pTest','pCards','pPlans','pProg','pPlus'].includes(id));$('goFocus').setAttribute('aria-current',id==='pFocus');
+function panel(id,title){if(split&&id!=='pChat'&&id!=='pBoard')setSplit(false);for(const p of['pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans','pProg','pFocus','pPlus','pVideos'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
+  $('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goMore').setAttribute('aria-current',['pMore','pTest','pCards','pPlans','pProg','pPlus'].includes(id));$('goVideos').setAttribute('aria-current',id==='pVideos');$('goFocus').setAttribute('aria-current',id==='pFocus');
   if(id==='pBoard')setTimeout(fitBoard,30);renderList();drawer(false)}
 $('goBoard').addEventListener('click',()=>{panel('pBoards','Whiteboards');listBoards()});
 $('goMore').addEventListener('click',openHub);
@@ -1437,14 +1497,18 @@ function bubble(role,text,cls){
   const d=document.createElement('div');d.className='b '+(role==='user'?'u':'a')+(cls?' '+cls:'');
   if(role!=='user'&&!cls&&/\[\[SICHERHEIT\]\]|^WARNUNG: Lumo gibt keine/.test(text.trim())){d.classList.add('warn');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';const w=document.createElement('div');const h=document.createElement('b');h.textContent='Warnung';const p1=document.createElement('span');p1.textContent=text.replace(/^WARNUNG:\s*/,'').replace('[[SICHERHEIT]]','Lumo gibt keine geheimen oder sensiblen Daten heraus.');w.append(h,p1);d.appendChild(w)}
   else if(role!=='user'&&!cls&&/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(text.trim())){d.classList.add('off');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';const sp=document.createElement('span');sp.textContent=OFF_TXT;d.appendChild(sp)}
-  else if(role==='user'||cls){d.textContent=text}else{
+  else if(role==='user'||cls){d.textContent=text;if(role==='user'&&!cls)setTimeout(()=>{const e=document.createElement('button');e.type='button';e.className='uedit';e.setAttribute('aria-label','Nachricht bearbeiten');e.innerHTML='<img class="i8" src="'+I8+'pencil.png" alt="" width="15" height="15">';e.addEventListener('click',()=>editMsg(d,text));d.appendChild(e)},0)}else{
     let plan=null;const pmt=text.match(/\[\[PLAN:([^\]]+)\]\]/);if(pmt){plan=pmt[1].split('|').map(x=>x.trim()).filter(Boolean);text=text.replace(pmt[0],'').trim()}
+    const vids=[...text.matchAll(/\[\[VIDEO:([\w-]+)\]\]/g)].map(m=>m[1]).filter(k=>(window.LUMO_VIDEOS||{})[k]);text=text.replace(/\[\[VIDEO:[\w-]+\]\]/g,'').trim();
+    const quizzes=[...text.matchAll(/\[\[QUIZ:([^\]]+)\]\]/g)].map(m=>m[1].split('|').map(x=>x.trim()));text=text.replace(/\[\[QUIZ:[^\]]+\]\]/g,'').trim();
+    setTimeout(()=>{for(const q of quizzes)d.appendChild(quizCard(q));for(const k of vids)d.appendChild(videoCard(k));if(role==='assistant'&&!cls)d.appendChild(msgActs(d,text))},0);
     if(/(^|\n)## /.test(text))d.classList.add('wide');
     const norm=text.replace(/```svg\s*/gi,'').replace(/```\w*/g,'').replace(/<svg(?![\s\S]*<\/svg>)[\s\S]*$/i,'');
     const segs=norm.split(/(<svg[\s\S]*?<\/svg>)/i);
     segs.forEach((seg,i)=>{
       if(i%2){const ok=svgSafe(seg);if(!ok)return;const fig=document.createElement('figure');fig.className='draw';
         const img=document.createElement('img');img.alt='Zeichnung von Lumo';img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ok);
+        if(/<animate/i.test(ok)){fig.classList.add('anim');const rp=document.createElement('button');rp.type='button';rp.className='replay';rp.innerHTML='<img class="i8" src="'+I8+'refresh.png" alt="" width="16" height="16">';rp.append('Nochmal abspielen');rp.addEventListener('click',()=>{img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ok+'<!--'+Date.now()+'-->')});setTimeout(()=>fig.appendChild(rp),0)}
         const bt=document.createElement('button');bt.type='button';bt.className='toboard';bt.textContent='Aufs Whiteboard';
         bt.addEventListener('click',async()=>{if(!board)await newBoard();else panel('pBoard',board.title);setTimeout(()=>lumoDraw(ok),400)});
         fig.append(img,bt);d.appendChild(fig);const nt=document.createElement('div');nt.className='onb';nt.textContent='Lumo zeichnet das an der Tafel daneben.';d.appendChild(nt);return}
@@ -1497,6 +1561,7 @@ const AB=[{k:'test',name:'Testklassenarbeit',desc:'Eine Probe-Arbeit mit Timer u
  {k:'cards',name:'Karteikarten',desc:'Lumo macht dir Karten und fragt dich ab, bis du alles weißt.',icon:'note',c1:'#6FA3FF',c2:'#3D7BF7'},
  {k:'plans',name:'Lernpläne',desc:'Kleine Pläne Schritt für Schritt. Zum Abhaken.',icon:'todo-list',c1:'#5FD39A',c2:'#2BB673'},
  {k:'board',name:'Whiteboard',desc:'Zeichnen, rechnen und erklären mit Lumos Stift.',icon:'whiteboard',c1:'#FFD36B',c2:'#E8A400'},
+ {k:'videos',name:'Lernvideos',desc:'Kurze Erklärvideos mit Stimme. Erst Mathe, bald mehr.',icon:'video-playlist',c1:'#FF8FB1',c2:'#E0508C'},
  {k:'focus',name:'Lerntracker',desc:'Lernzeit stellen, dranbleiben und leise Musik hören.',icon:'stopwatch',c1:'#5ED6D0',c2:'#14A39B'},
  {k:'plus',name:'Lumo Plus',desc:'Mehr Credits, Farbthemen, deine Musik und mehr.',icon:'crown',c1:'#FFD27A',c2:'#E09A12'},
  {k:'prog',name:'Mein Fortschritt',desc:'Deine Streak, dein Level und deine XP.',icon:'trophy',c1:'#A98BFF',c2:'#7C5CF0'}];
@@ -1513,7 +1578,7 @@ function abSync(){const T=$('abTrack'),i=Math.max(0,Math.min(AB.length-1,Math.ro
   if(i!==abI||!$('abName').textContent){abI=i;const o=AB[i];$('abName').textContent=o.name;$('abName').style.setProperty('--c2',o.c2);$('abDesc').textContent=o.desc;$('abName').classList.remove('swap');void $('abName').offsetWidth;$('abName').classList.add('swap');
     [...$('abDots').children].forEach((d,j)=>d.classList.toggle('on',j===i))}}
 function abGo(i){const T=$('abTrack');T.scrollTo({left:i*abStep(),behavior:'smooth'})}
-function abOpen(){const k=AB[abI].k;if(k==='test')openTest(false);else if(k==='cards')openCards();else if(k==='plans')openPlans();else if(k==='board'){panel('pBoards','Whiteboards');listBoards()}else if(k==='focus')openFocus();else if(k==='plus')openPlus();else openProg()}
+function abOpen(){const k=AB[abI].k;if(k==='test')openTest(false);else if(k==='cards')openCards();else if(k==='plans')openPlans();else if(k==='board'){panel('pBoards','Whiteboards');listBoards()}else if(k==='focus')openFocus();else if(k==='videos')openVideos();else if(k==='plus')openPlus();else openProg()}
 $('abL').addEventListener('click',()=>abGo(Math.max(0,abI-1)));$('abR').addEventListener('click',()=>abGo(Math.min(AB.length-1,abI+1)));$('abGo').addEventListener('click',abOpen);
 function startMain(user){
   uid=user&&user.id?user.id:'gast';
@@ -1532,7 +1597,7 @@ async function sendChat(t,o={}){
   const c=chat;await saveChat(c);
   const dots=document.createElement('div');dots.className='b a dots';dots.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(dots);$('msgs').scrollTop=1e9;
   try{
-    const want=!o.sys&&/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig|tafel/i.test(t);
+    const want=!o.sys&&/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig|tafel|animier|animation|beweg|ablauf/i.test(t);
     let sys=o.sys?SYS+o.sys:want?SYS+DRAW_GUIDE:SYS,msgs=context(c.msgs);
     if(split&&!o.sys){const img=boardImage();sys=BOARD_SYS+(want?DRAW_GUIDE:'')+'\nIM CHAT NEBEN DER TAFEL: Du darfst hier normal im Chat erklären (bis 80 Wörter). Zeichnungen landen automatisch auf der Tafel daneben.';
       const lm=msgs[msgs.length-1];if(img&&lm&&lm.role==='user')lm.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img.data}},{type:'text',text:lastInfo()+'[Aktuelles Papier: '+PAPERS[paper]+'] [Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+lm.content+(want?'\n\n(Zeichne das in einem ```svg``` Block auf die Tafel.)':'')}]}
@@ -1879,7 +1944,7 @@ $('bform').addEventListener('submit',async e=>{
   const say=$('bsay');say.hidden=false;say.textContent='Lumo schaut aufs Whiteboard …';
   try{
     const msgs=context(boardMsgs),img=boardImage();
-    const wantDraw=/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig mir|aufmal|auf\s*mal/i.test(t);
+    const wantDraw=/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig mir|aufmal|auf\s*mal|animier|animation|beweg|ablauf/i.test(t);
     const lastM=msgs[msgs.length-1];let utext=lastM.content;
     if(wantDraw)utext+='\n\n(Wichtig: Zeichne das jetzt in einem ```svg``` Block. Gehört es zu etwas, das schon an der Tafel steht (z. B. ein gezeichnetes Koordinatensystem oder eine Figur), dann zeichne mit Art B GENAU IN diese Zeichnung hinein, nicht daneben. Nur wenn es etwas ganz Neues ist, nimm Art A.)';
     if(img)utext=lastInfo()+'[Aktuelles Papier: '+PAPERS[paper]+'] [Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+utext;
@@ -2203,6 +2268,61 @@ async function endFocus(done){if(!fs)return;clearInterval(fs.t);const f=fs;fs=nu
   await wipe(done?'Geschafft!':'Beendet',done?mins+' Minuten gelernt. Stark!':mins+' Minuten gelernt.',()=>{show('main');openFocus()});
 }
 $('fStart').addEventListener('click',startFocus);
+
+/* ================= Chat: Aktionen, Quiz, Videos ================= */
+function msgActs(d,text){const w=document.createElement('div');w.className='acts';
+  const mk=(icon,label,fn)=>{const b=document.createElement('button');b.type='button';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<img class="i8" src="'+I8+icon+'.png" alt="" width="16" height="16">';b.addEventListener('click',()=>fn(b));w.appendChild(b);return b};
+  const plain=stripCode(text).replace(/\[\[[^\]]+\]\]/g,'');
+  mk('copy','Kopieren',async b=>{try{await navigator.clipboard.writeText(plain)}catch(e){}b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200)});
+  mk('speaker','Vorlesen',()=>{stopSpeak();if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(plain);if(voice)u.voice=voice;u.lang='de-DE';u.rate=1;speechSynthesis.speak(u)});
+  mk('refresh','Neu antworten',()=>regen(d));
+  const up=mk('like','Gute Antwort',()=>rate(d,1,up,dn)),dn=mk('dislike','Schlechte Antwort',()=>rate(d,-1,up,dn));
+  return w}
+function msgIndex(d){const bs=[...$('msgs').querySelectorAll('.b.u,.b.a')].filter(x=>!x.classList.contains('dots')&&!x.classList.contains('err')&&!x.classList.contains('dots2'));return bs.indexOf(d)}
+function rate(d,v,up,dn){if(!chat)return;const i=msgIndex(d),m=chat.msgs[i];if(!m)return;m.meta={...(m.meta||{}),rate:m.meta&&m.meta.rate===v?0:v};up.classList.toggle('on',m.meta.rate===1);dn.classList.toggle('on',m.meta.rate===-1);saveChat(chat)}
+async function regen(d){if(!chat||busy)return;const i=msgIndex(d);if(i<1||chat.msgs[i].role!=='assistant')return;const q=chat.msgs[i-1];if(!q||q.role!=='user')return;chat.msgs.splice(i-1);renderMsgs();await sendChat(q.content)}
+function editMsg(d,text){if(!chat||busy)return;const i=msgIndex(d);if(i<0)return;chat.msgs.splice(i);renderMsgs();if(!chat.msgs.length)$('msgs').textContent='';ta.value=text;ta.dispatchEvent(new Event('input'));ta.focus();saveChat(chat)}
+function quizCard(q){const c=document.createElement('div');c.className='quiz';if(q.length<4)return c;const ans=q.slice(1,-1),right=parseInt(q[q.length-1],10)-1;
+  const h=document.createElement('div');h.className='qh';h.innerHTML='<img class="i8" src="'+I8+'quiz.png" alt="" width="18" height="18">';const hb=document.createElement('b');hb.textContent=q[0];h.appendChild(hb);c.appendChild(h);
+  let done=false;ans.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='qa2';const n=document.createElement('i');n.textContent=String.fromCharCode(65+i);b.append(n,a);
+    b.addEventListener('click',()=>{if(done)return;done=true;b.classList.add(i===right?'r':'w');if(i!==right&&c.querySelectorAll('.qa2')[right])c.querySelectorAll('.qa2')[right].classList.add('r');
+      const fb=document.createElement('p');fb.className='qfb '+(i===right?'r':'w');fb.textContent=i===right?'Richtig! Super gemacht.':'Nicht ganz. Die richtige Antwort ist markiert.';c.appendChild(fb);if(i===right)gainXP(2)});c.appendChild(b)});
+  return c}
+function videoCard(k){const v=LUMO_VIDEOS[k],b=document.createElement('button');b.type='button';b.className='vcard';
+  const th=document.createElement('div');th.className='vth';th.innerHTML='<svg viewBox="0 0 640 360" class="vs still">'+v.scenes[Math.min(1,v.scenes.length-1)].svg+'</svg><span class="vpi"><img class="i8 w" src="'+I8+'play.png" alt="" width="22" height="22"></span>';
+  const t=document.createElement('span');t.className='vct';const bb=document.createElement('b');bb.textContent=v.title;const sm=document.createElement('small');sm.textContent=v.fach+' · Klasse '+v.klasse+' · '+v.scenes.length+' Szenen';t.append(bb,sm);
+  b.append(th,t);b.addEventListener('click',()=>openVideo(k));return b}
+/* Lernvideo-Player */
+let vpS={k:null,i:0,play:false,t:0,snd:true};try{vpS.snd=localStorage.getItem('lumo-vsnd')!=='0'}catch(e){}
+function vpBtns(){$('vpPlay').innerHTML='<img class="i8 w" src="'+I8+(vpS.play?'pause':'play')+'.png" alt="" width="26" height="26">';$('vpSnd').innerHTML='<img class="i8 w" src="'+I8+(vpS.snd?'speaker':'mute')+'.png" alt="" width="20" height="20">'}
+function openVideo(k){const v=LUMO_VIDEOS[k];if(!v)return;stopSpeak();vpS.k=k;$('vpTitle').textContent=v.title;$('vpTag').textContent=v.fach+' · Kl. '+v.klasse;
+  const S=$('vpSeg');S.textContent='';v.scenes.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Szene '+(i+1));b.innerHTML='<i></i>';b.addEventListener('click',()=>vpGo(i,true));S.appendChild(b)});
+  $('vp').hidden=false;vpS.play=true;vpGo(0,true)}
+function vpGo(i,start){const v=LUMO_VIDEOS[vpS.k];clearTimeout(vpS.t);stopSpeak();
+  if(i>=v.scenes.length){vpEnd();return}vpS.i=Math.max(0,i);const sc=v.scenes[vpS.i];
+  $('vpStage').innerHTML='<svg viewBox="0 0 640 360" class="vs">'+sc.svg+'</svg>';$('vpCap').textContent=sc.say;
+  [...$('vpSeg').children].forEach((b,j)=>{b.className=j<vpS.i?'done':j===vpS.i?'cur'+(vpS.play?' run':''):'';b.firstChild.style.animationDuration=vpDur(sc)+'s'});vpBtns();
+  if(vpS.play)vpRun(sc)}
+const vpDur=sc=>Math.max(5,sc.say.length/13.5)+1.2;
+function vpRun(sc){clearTimeout(vpS.t);const next=()=>{if(vpS.play)vpS.t=setTimeout(()=>vpGo(vpS.i+1),1100)};
+  if(vpS.snd&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance(sc.say);if(voice)u.voice=voice;u.lang='de-DE';u.rate=.98;let ended=false;u.onend=()=>{if(!ended){ended=true;next()}};speechSynthesis.speak(u);vpS.t=setTimeout(()=>{if(!ended){ended=true;next()}},vpDur(sc)*1000+4000)}
+  else vpS.t=setTimeout(()=>vpGo(vpS.i+1),vpDur(sc)*1000)}
+function vpEnd(){vpS.play=false;vpBtns();const v=LUMO_VIDEOS[vpS.k];[...$('vpSeg').children].forEach(b=>b.className='done');
+  $('vpStage').innerHTML='<div class="vpend"><b>Video fertig!</b><span>Willst du testen, ob du es verstanden hast?</span><div><button type="button" class="btn main" id="vpAsk">Lumo, frag mich ab</button><button type="button" class="btn soft" id="vpAgain">Nochmal ansehen</button></div></div>';$('vpCap').textContent=v.title;
+  $('vpAgain').addEventListener('click',()=>{vpS.play=true;vpGo(0,true)});
+  $('vpAsk').addEventListener('click',()=>{closeVideo();chat=null;renderMsgs();panel('pChat',v.title);sendChat('Ich habe das Lernvideo „'+v.title+'“ angesehen. Frag mich bitte mit einem kurzen Quiz dazu ab.')})}
+function closeVideo(){clearTimeout(vpS.t);stopSpeak();vpS.play=false;$('vp').hidden=true;$('vpStage').textContent=''}
+$('vpClose').addEventListener('click',closeVideo);$('vp').addEventListener('click',e=>{if(e.target===$('vp'))closeVideo()});
+$('vpPlay').addEventListener('click',()=>{if(vpS.i>=LUMO_VIDEOS[vpS.k].scenes.length-1&&!vpS.play&&!$('vpStage').querySelector('.vs')){vpS.play=true;vpGo(0,true);return}vpS.play=!vpS.play;if(vpS.play)vpGo(vpS.i,true);else{clearTimeout(vpS.t);stopSpeak();vpBtns();[...$('vpSeg').children].forEach(b=>b.classList.remove('run'))}});
+$('vpPrev').addEventListener('click',()=>vpGo(vpS.i-1,true));$('vpNext').addEventListener('click',()=>vpGo(vpS.i+1,true));
+$('vpSnd').addEventListener('click',()=>{vpS.snd=!vpS.snd;try{localStorage.setItem('lumo-vsnd',vpS.snd?'1':'0')}catch(e){}if(!vpS.snd)stopSpeak();vpBtns()});
+document.addEventListener('keydown',e=>{if($('vp').hidden)return;if(e.key==='Escape')closeVideo();else if(e.key==='ArrowRight')vpGo(vpS.i+1,true);else if(e.key==='ArrowLeft')vpGo(vpS.i-1,true);else if(e.key===' '){e.preventDefault();$('vpPlay').click()}});
+const FAECHER=['Mathe','Deutsch','Englisch','Physik'];let vFach='Mathe';
+function openVideos(){panel('pVideos','Lernvideos');const T=$('vTabs');T.textContent='';
+  for(const f of FAECHER){const b=document.createElement('button');b.type='button';b.textContent=f;b.setAttribute('aria-pressed',f===vFach);b.addEventListener('click',()=>{vFach=f;openVideos()});T.appendChild(b)}
+  const G2=$('vGrid');G2.textContent='';const list=Object.keys(LUMO_VIDEOS).filter(k=>LUMO_VIDEOS[k].fach===vFach);
+  if(!list.length){G2.innerHTML='<p class="lempty">Videos für '+vFach+' kommen bald.</p>';return}for(const k of list)G2.appendChild(videoCard(k))}
+$('goVideos').addEventListener('click',openVideos);
 
 /* Transkript (nur Admin): genau, was Lumo bekommen, geantwortet und gezeichnet hat */
 const tfmt=t=>new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
