@@ -212,7 +212,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .spk:not(.on) .w{display:none}.spk:not(.on){opacity:.55}
 .composer .mic{margin-left:-8px}
 /* Tafel mit Punkten */
-.bwrap{position:relative;flex:1;min-height:0;background-color:#FCFDFF;background-image:radial-gradient(circle,#C5D3EC 1.3px,transparent 1.6px);background-size:24px 24px;overflow:hidden}
+.bwrap{position:relative;flex:1;min-height:0;background-color:#FFFFFF;background-image:linear-gradient(#D9E4F4 1px,transparent 1px),linear-gradient(90deg,#D9E4F4 1px,transparent 1px);background-size:24px 24px;overflow:hidden}
 .bwrap canvas{position:absolute;inset:0;width:100%;height:100%}
 .lpen{position:absolute;left:0;top:0;width:34px;height:34px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:3;will-change:transform}
 .lpen.on{opacity:1}
@@ -256,7 +256,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .rnbox input{flex:1 1 180px;height:44px;border-radius:12px;border:1.5px solid var(--sky2);padding:0 14px;font:700 16px 'Nunito',sans-serif;color:var(--navy)}
 .rnbox .btn{width:auto;flex:none;padding:0 16px;height:44px;font-size:15px}
 .blist{flex:1;overflow-y:auto;padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;align-content:start}
-.bcard{aspect-ratio:4/3;border:0;border-radius:18px;background-color:#FCFDFF;background-image:radial-gradient(circle,#C5D3EC 1.2px,transparent 1.5px);background-size:16px 16px;box-shadow:0 0 0 1.5px #DCE9FF;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:12px;text-align:left;color:var(--navy);gap:2px}
+.bcard{aspect-ratio:4/3;border:0;border-radius:18px;background-color:#fff;background-image:linear-gradient(#E1EAF6 1px,transparent 1px),linear-gradient(90deg,#E1EAF6 1px,transparent 1px);background-size:16px 16px;box-shadow:0 0 0 1.5px #DCE9FF;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:12px;text-align:left;color:var(--navy);gap:2px}
 .bcard b{font:800 16px 'Nunito',sans-serif;background:#fff;border-radius:8px;padding:2px 6px}
 .bcard small{font:700 12px 'Nunito',sans-serif;color:#6A7BA6;background:#fff;border-radius:6px;padding:1px 6px}
 .bcard.new{background:var(--sky);background-image:none;align-items:center;justify-content:center;font:800 16px 'Nunito',sans-serif}
@@ -1125,12 +1125,24 @@ async function scribbleFill(pts,color){
 async function drawSvg(svgText){
   fitBoard();const g=geom(svgText);if(!g.items.length)return;
   try{await document.fonts.load(hand(24))}catch(e){}
-  const vb=g.vb,b=bounds(),vw=cssW()/view.z;
-  /* freien Platz suchen: unter allem, was schon da ist */
-  const W=Math.min(Math.max(vw*0.9,360),900),H=W*vb[3]/vb[2];
-  const X=b?b[0]:view.x+(vw-W)/2,Y=b?b[1]+b[3]+70:view.y+40;
-  await animateView([X-20,Y-20,W+40,H+40],0.95);
-  const sc=W/vb[2],T=p=>[X+(p[0]-vb[0])*sc,Y+(p[1]-vb[1])*sc];
+  const vb=g.vb;let sc,T;
+  if(/data-place=["']view["']/i.test(svgText)&&shot){
+    /* genau an die Stelle im Bild zeichnen: verbessern, Merksätze am Rand, Pfeile auf Vorhandenes */
+    const sv=shot.view,k=(shot.cw/vb[2]);sc=k/sv.z;
+    T=p=>[sv.x+((p[0]-vb[0])*k)/sv.z,sv.y+((p[1]-vb[1])*(shot.ch/vb[3]))/sv.z];
+    const tl=T([vb[0],vb[1]]),br=T([vb[0]+vb[2],vb[1]+vb[3]]);
+    if(Math.abs(view.x-sv.x)>2||Math.abs(view.z-sv.z)>0.01)await animateView([tl[0],tl[1],br[0]-tl[0],br[1]-tl[1]],1);
+  }else{
+    const vw=cssW()/view.z,vh=cssH()/view.z;
+    let W=Math.min(vw*0.62,700),H=W*vb[3]/vb[2];if(H>vh*0.8){H=vh*0.8;W=H*vb[2]/vb[3]}
+    /* erst im sichtbaren Bereich einen freien Platz suchen, dann rechts, dann darunter */
+    let spot=null;const step=24;
+    for(let yy=view.y+step;yy+H<view.y+vh-step&&!spot;yy+=step*2)for(let xx=view.x+step;xx+W<view.x+vw-step&&!spot;xx+=step*2){
+      const m=36,s0=toScreen(xx-m,yy-m);if(inkIn(s0[0]*R,s0[1]*R,(W+2*m)*view.z*R,(H+2*m)*view.z*R)===0)spot=[xx,yy]}
+    if(!spot){const b=bounds();spot=b?[b[0]+b[2]+80,b[1]+30]:[view.x+(vw-W)/2,view.y+40];if(b&&b[2]>2200)spot=[b[0],b[1]+b[3]+70]}
+    const[X,Y]=spot;await animateView([X-30,Y-30,W+60,H+60],0.95);
+    sc=W/vb[2];T=p=>[X+(p[0]-vb[0])*sc,Y+(p[1]-vb[1])*sc];
+  }
   lpen.classList.add('on');if(!penAt)penTo(...toWorld(cssW()*0.92,cssH()*0.92));
   await sleep(300+Math.random()*300);
   for(const it of g.items){
@@ -1172,11 +1184,22 @@ async function saveBoard(){
 $('renameBoard').addEventListener('click',()=>{if(!board)return;const f=$('rnField');f.value=board.title;$('rnBox').hidden=false;f.focus();f.select()});
 $('rnBox').addEventListener('submit',e=>{e.preventDefault();const v=$('rnField').value.trim();if(v&&board){board.title=v.slice(0,60);$('paneTitle').textContent=board.title;saveBoard()}$('rnBox').hidden=true});
 $('rnCancel').addEventListener('click',()=>$('rnBox').hidden=true);
+function inkIn(x,y,w,h){
+  x=Math.max(0,Math.floor(x));y=Math.max(0,Math.floor(y));w=Math.min(cv.width-x,Math.floor(w));h=Math.min(cv.height-y,Math.floor(h));
+  if(w<8||h<8)return 1;const d=cx.getImageData(x,y,w,h).data;let ink=0,n=0;for(let i=3;i<d.length;i+=4*3){n++;if(d[i]>20)ink++}return ink/n;
+}
+let shot=null;
 function boardImage(){
   if(!cv.width||!cv.height)return null;
   const w=Math.min(900,cv.width),h=Math.round(cv.height*w/cv.width),c=document.createElement('canvas');c.width=w;c.height=h;
-  const g2=c.getContext('2d');g2.fillStyle='#fff';g2.fillRect(0,0,w,h);g2.drawImage(cv,0,0,w,h);
-  return c.toDataURL('image/jpeg',0.7).split(',')[1];
+  const g2=c.getContext('2d');g2.fillStyle='#fff';g2.fillRect(0,0,w,h);
+  /* Kästchen mit ins Bild, damit Lumo Positionen besser abschätzen kann */
+  const k=w/cssW(),gs=24*view.z*k;g2.strokeStyle='#E3EBF7';g2.lineWidth=1;
+  for(let x=(-view.x*view.z*k)%gs;x<w;x+=gs){g2.beginPath();g2.moveTo(x,0);g2.lineTo(x,h);g2.stroke()}
+  for(let y=(-view.y*view.z*k)%gs;y<h;y+=gs){g2.beginPath();g2.moveTo(0,y);g2.lineTo(w,y);g2.stroke()}
+  g2.drawImage(cv,0,0,w,h);
+  shot={w,h,view:{...view},cw:cssW(),ch:cssH()};
+  return{data:c.toDataURL('image/jpeg',0.72).split(',')[1],w,h};
 }
 
 /* Sprache: Sprechen (Speech-to-Text) und Vorlesen (Text-to-Speech) im Browser, kostenlos */
@@ -1211,7 +1234,18 @@ attachMic($('micBoard'),$('bask'),()=>$('bform').requestSubmit());
 $('lookBtn').addEventListener('click',()=>{$('bask').value='Schau dir an, was ich auf das Whiteboard gezeichnet oder geschrieben habe, und hilf mir dabei.';$('bform').requestSubmit()});
 
 /* Mini-Chat am Whiteboard: Lumo antwortet kurz, spricht und zeichnet mit */
-const BOARD_SYS=SYS+'\nWHITEBOARD: Du bist gerade am Whiteboard und bekommst ein Bild davon, was gerade darauf steht (auch was das Kind selbst geschrieben oder gemalt hat). Beziehe dich darauf, z. B. auf eine Rechnung, die dort steht. Antworte in höchstens 2 kurzen Sätzen, weil deine Antwort vorgelesen wird. Wenn eine Zeichnung hilft oder gewünscht ist, füge IMMER einen neuen ```svg``` Block hinzu (bei jeder Bitte erneut, auch wenn du vorher schon gezeichnet hast), den du dann selbst aufs Whiteboard zeichnest. Zeichne vor allem mit Linien (stroke) wie mit einem Stift und nur wenige Flächen.';
+const BOARD_SYS=SYS+'\n'+[
+'WHITEBOARD: Du stehst am Whiteboard (kariertes Papier, 1 Kästchen = 24 Pixel im Bild) und bekommst ein Bild davon, was gerade darauf steht, auch was das Kind selbst gezeichnet oder geschrieben hat. Beziehe dich genau darauf.',
+'Antworte in höchstens 2 kurzen Sätzen (wird evtl. vorgelesen). Wenn eine Zeichnung hilft oder gewünscht ist, füge IMMER einen neuen ```svg``` Block hinzu, den du selbst mit deinem Stift zeichnest.',
+'ZWEI ARTEN ZU ZEICHNEN:',
+'A) NEUE ZEICHNUNG: <svg viewBox="0 0 400 300"> ... Lumo sucht selbst einen freien Platz.',
+'B) AUF DAS VORHANDENE (verbessern, korrigieren, Pfeile auf etwas, Merksatz am Rand, Haken setzen, etwas ergänzen): <svg data-place="view" viewBox="0 0 BREITE HÖHE"> mit genau der Bildgröße, die oben angegeben ist. Die Koordinaten sind dann Pixel im Bild (0,0 = oben links). Zeichne genau neben oder über die Stelle, um die es geht. Nutze diese Art IMMER, wenn du etwas Vorhandenes verbesserst oder ergänzt.',
+'KORRIGIEREN wie ein Lehrer: Fehler rot (#E5484D) durchstreichen oder einkreisen, daneben die richtige Version in Grün (#2BB673) zeichnen, Richtiges mit grünem Haken markieren. Ein kurzer Satz sagt, was falsch war.',
+'MERKSÄTZE: klein am Rand (font-size 16-18) in einem Kasten (rect rx=10, stroke #FFC23D, kein fill), z. B. rechts neben der Zeichnung.',
+'GUTE ZEICHNUNGEN: Nur zeichnen, was fachlich richtig ist. Wenige, klare Elemente. Beschriftungen direkt an das Teil, nichts überlappt. Überschrift oben (font-size 24-26). Linien (stroke) wie mit einem Stift.',
+'KOORDINATENSYSTEM (immer so): Ursprung (0|0) unten links, x-Achse waagerecht nach rechts, y-Achse senkrecht nach oben, beide mit Pfeilspitze (kleines Dreieck) am Ende und Beschriftung x bzw. y an der Pfeilspitze. Gleichmäßige Teilstriche (z. B. alle 30 Pixel) mit Zahlen 1, 2, 3 … darunter bzw. links daneben. Die 0 steht am Ursprung. Punkte als kleine gefüllte Kreise mit Beschriftung wie A(2|3). Geraden mit y = mx + b richtig berechnen. Keine Kästen ohne Bedeutung.',
+'BRÜCHE: Kreis oder Rechteck in gleich große Teile teilen, Anteil ausmalen. ZAHLENSTRAHL: Linie mit gleichmäßigen Strichen und Zahlen. GEOMETRIE: Ecken mit A, B, C beschriften, Winkel als kleinen Bogen.'
+].join('\n');
 let boardMsgs=[],bbusy=false;
 $('bform').addEventListener('submit',async e=>{
   e.preventDefault();const t=$('bask').value.trim();if(!t||bbusy)return;
@@ -1223,7 +1257,8 @@ $('bform').addEventListener('submit',async e=>{
     const wantDraw=/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig mir|aufmal|auf\s*mal/i.test(t);
     const lastM=msgs[msgs.length-1];let utext=lastM.content;
     if(wantDraw)utext+='\n\n(Wichtig: Zeichne das jetzt als NEUE Zeichnung in einem ```svg``` Block, auch wenn schon etwas auf dem Whiteboard ist. Die alten Zeichnungen bleiben stehen, deine neue kommt darunter.)';
-    lastM.content=img?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:utext}]:utext;
+    if(img)utext='[Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+utext;
+    lastM.content=img?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img.data}},{type:'text',text:utext}]:utext;
     const a=await askClaude(msgs,BOARD_SYS,2500);
     const drew=!!extractSvg(a);
     boardMsgs.push({role:'assistant',content:(stripCode(a)||'')+(drew?'\n[Ich habe dazu eine Zeichnung aufs Whiteboard gemalt.]':'')});
