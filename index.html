@@ -349,9 +349,9 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .tb img{width:22px;height:22px;opacity:.78;pointer-events:none;filter:brightness(0) saturate(100%) invert(10%) sepia(37%) saturate(2800%) hue-rotate(212deg)}
 .tb:hover{background:#EEF3FB}.tb:hover img{opacity:1}
 .tb:disabled{opacity:.3;cursor:default}.tb:disabled:hover{background:transparent}
-.seg{display:flex;gap:2px;padding:3px;background:#EDF2FA;border-radius:12px;flex:none}
-.seg .tb{width:40px;height:34px;border-radius:9px}
-.seg .tb.on{background:#fff;box-shadow:0 1px 3px rgba(11,26,58,.16)}.seg .tb.on img{opacity:1}
+.tseg{display:flex;gap:2px;padding:3px;background:#EDF2FA;border-radius:12px;flex:none}
+.tseg .tb{width:40px;height:34px;border-radius:9px}
+.tseg .tb.on{background:#fff;box-shadow:0 1px 3px rgba(11,26,58,.16)}.tseg .tb.on img{opacity:1}
 .tdv{width:1px;height:24px;background:#E1E8F3;flex:none;margin:0 3px}
 .cdot{width:30px;height:30px;border:0;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
 .cdot i{width:18px;height:18px;border-radius:50%;display:block;transition:transform .15s}
@@ -598,7 +598,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
                 <div class="tbar"><div class="tools" id="tools">
                   <div class="tg"><button class="tb" id="undoBtn" aria-label="Rückgängig" title="Rückgängig" disabled><img src="https://img.icons8.com/fluency-systems-regular/96/undo.png" alt="" width="22" height="22"></button><button class="tb" id="redoBtn" aria-label="Wiederholen" title="Wiederholen" disabled><img src="https://img.icons8.com/fluency-systems-regular/96/redo.png" alt="" width="22" height="22"></button></div>
                   <span class="tdv"></span>
-                  <div class="seg" role="group" aria-label="Werkzeug">
+                  <div class="tseg" role="group" aria-label="Werkzeug">
                     <button class="tb on" data-t="pen" aria-label="Stift" title="Stift"><img src="https://img.icons8.com/fluency-systems-regular/96/ball-point-pen.png" alt="" width="22" height="22"></button>
                     <button class="tb" data-t="mark" aria-label="Textmarker" title="Textmarker"><img src="https://img.icons8.com/fluency-systems-regular/96/marker-pen.png" alt="" width="22" height="22"></button>
                     <button class="tb" data-t="erase" aria-label="Radierer" title="Radierer"><img src="https://img.icons8.com/fluency-systems-regular/96/eraser.png" alt="" width="22" height="22"></button>
