@@ -220,6 +220,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .bwrap canvas{position:absolute;inset:0;width:100%;height:100%}
 .lpen{position:absolute;left:0;top:0;width:34px;height:34px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:3;will-change:transform}
 .lpen.on{opacity:1}
+.lpen.rub svg path:first-child{fill:#FFB3C1}
 .lpen.on svg{animation:wiggle .35s ease-in-out infinite alternate}
 @keyframes wiggle{from{rotate:-4deg}to{rotate:5deg}}
 .lpen svg{width:34px;height:34px;transform:translate(-4px,-28px);filter:drop-shadow(0 3px 4px rgba(14,30,74,.25))}
@@ -334,6 +335,42 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .dsep{background:var(--line)}
 .b.a{background:#F1F5FB}
 .composer{box-shadow:0 0 0 1px var(--sky2),0 8px 24px rgba(11,26,58,.06)}
+
+/* Whiteboard-Leiste wie ein echtes Schreibprogramm (Icons von Icons8) */
+#pBoard{position:relative}
+.tbar{display:flex;align-items:center;background:#FBFCFE;border-bottom:1px solid #E6EDF7}
+.tbar>#moreBtn{margin:0 8px 0 2px;box-shadow:-10px 0 10px -6px #FBFCFE}
+.tools{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:6px 4px 6px 10px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.pane{container-type:inline-size}
+@container (max-width:620px){#zOut,#zIn,#zoomLbl,.zdv{display:none}.tools{gap:3px}.cdot{width:27px}.tdv{margin:0 1px}}
+.tools::-webkit-scrollbar{display:none}
+.tg{display:flex;align-items:center;gap:2px;flex:none}
+.tb{width:38px;height:38px;border:0;border-radius:10px;background:transparent;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;transition:background .15s,opacity .15s}
+.tb img{width:22px;height:22px;opacity:.78;pointer-events:none;filter:brightness(0) saturate(100%) invert(10%) sepia(37%) saturate(2800%) hue-rotate(212deg)}
+.tb:hover{background:#EEF3FB}.tb:hover img{opacity:1}
+.tb:disabled{opacity:.3;cursor:default}.tb:disabled:hover{background:transparent}
+.seg{display:flex;gap:2px;padding:3px;background:#EDF2FA;border-radius:12px;flex:none}
+.seg .tb{width:40px;height:34px;border-radius:9px}
+.seg .tb.on{background:#fff;box-shadow:0 1px 3px rgba(11,26,58,.16)}.seg .tb.on img{opacity:1}
+.tdv{width:1px;height:24px;background:#E1E8F3;flex:none;margin:0 3px}
+.cdot{width:30px;height:30px;border:0;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.cdot i{width:18px;height:18px;border-radius:50%;display:block;transition:transform .15s}
+.cdot.on{box-shadow:0 0 0 2px var(--navy)}.cdot.on i{transform:scale(.86)}
+.wdot{display:block;border-radius:50%;background:var(--navy)}
+.tmenu{position:absolute;right:10px;top:52px;z-index:6;background:#fff;border-radius:14px;padding:6px;min-width:190px;box-shadow:0 0 0 1px #E6EDF7,0 12px 32px rgba(11,26,58,.14);animation:rise .2s both}
+.tmenu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;border-radius:10px;padding:10px 12px;font:700 15px 'Nunito',sans-serif;color:var(--navy);cursor:pointer;text-align:left}
+.tmenu button:hover{background:#EEF3FB}
+.tmenu img{width:20px;height:20px;filter:brightness(0) saturate(100%) invert(10%) sepia(37%) saturate(2800%) hue-rotate(212deg)}
+.tmenu .danger{color:#C42B30}.tmenu .danger img{filter:brightness(0) saturate(100%) invert(27%) sepia(83%) saturate(2400%) hue-rotate(345deg)}
+.zl{font:800 12px 'Nunito',sans-serif;min-width:40px}
+.icons8{color:#6A7BA6;font-size:13px}.icons8 a{color:var(--blue)}
+.trb{width:44px;height:44px;flex:none}.trb img{filter:brightness(0) saturate(100%) invert(10%) sepia(37%) saturate(2800%) hue-rotate(212deg);opacity:.8}
+.trbox{position:absolute;inset:0;z-index:20;background:rgba(11,26,58,.35);display:flex;align-items:center;justify-content:center;padding:16px;animation:rise .2s both}
+.trbox[hidden]{display:none}
+.trcard{width:min(100%,720px);height:min(100%,640px);background:#fff;border-radius:18px;display:flex;flex-direction:column;padding:14px;gap:8px;box-shadow:0 20px 60px rgba(11,26,58,.3)}
+.trhead{display:flex;align-items:center;gap:8px}.trhead b{font-size:18px}.trsp{flex:1}.trhead .btn{width:auto;height:40px;padding:0 16px;font-size:15px;margin:0}
+.trhint{margin:0;font-size:13px;color:#6A7BA6}
+.trcard textarea{flex:1;border:1px solid #E6EDF7;border-radius:12px;padding:12px;font:500 12px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--navy);resize:none;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -433,7 +470,8 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
             </aside>
             <div class="scrim" id="scrim"></div>
             <div class="pane">
-              <header class="top"><button class="ib" id="openDrawer" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="ttl" id="paneTitle">Chat</div><span class="ib-sp"></span></header>
+              <header class="top"><button class="ib" id="openDrawer" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="ttl" id="paneTitle">Chat</div><span class="ib-sp" id="ibSp"></span><button class="ib trb" id="trBtn" hidden aria-label="Transkript zeigen" title="Transkript zeigen"><img src="https://img.icons8.com/fluency-systems-regular/96/document.png" alt="" width="22" height="22"></button></header>
+              <div class="trbox" id="trBox" hidden><div class="trcard"><div class="trhead"><b>Transkript</b><span class="trsp"></span><button class="btn main" id="trCopy" type="button">Kopieren</button><button class="tb" id="trClose" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><p class="trhint">Nur für dich als Admin. Kopieren und Claude schicken, dann kann Claude Lumo verbessern.</p><textarea id="trText" readonly></textarea></div></div>
               <div class="panel on" id="pChat">
                 <div class="msgs" id="msgs"></div>
                 <form class="composer" id="composer">
@@ -443,21 +481,37 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
                 </form>
               </div>
               <div class="panel" id="pBoard">
-                <div class="tools">
-                  <button class="tool on" data-t="pen" data-c="#0E1E4A" aria-label="Stift dunkelblau"><i style="background:#0E1E4A"></i></button>
-                  <button class="tool" data-t="pen" data-c="#3D7BF7" aria-label="Stift blau"><i style="background:#3D7BF7"></i></button>
-                  <button class="tool" data-t="pen" data-c="#E8A400" aria-label="Stift gelb"><i style="background:#FFC23D"></i></button>
-                  <button class="tool" data-t="pen" data-c="#E5484D" aria-label="Stift rot"><i style="background:#E5484D"></i></button>
-                  <button class="tool" data-t="erase" aria-label="Radierer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4-4L14 6l6 6-9 9H7z"/><path d="M21 21H7"/></svg></button>
-                  <button class="tool" data-t="hand" aria-label="Verschieben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-3a2 2 0 0 0-4 0"/></svg></button>
-                  <button class="tool" id="paperBtn" aria-label="Papier wechseln" title="Papier: Kariert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg></button>
+                <div class="tbar"><div class="tools" id="tools">
+                  <div class="tg"><button class="tb" id="undoBtn" aria-label="Rückgängig" title="Rückgängig" disabled><img src="https://img.icons8.com/fluency-systems-regular/96/undo.png" alt="" width="22" height="22"></button><button class="tb" id="redoBtn" aria-label="Wiederholen" title="Wiederholen" disabled><img src="https://img.icons8.com/fluency-systems-regular/96/redo.png" alt="" width="22" height="22"></button></div>
+                  <span class="tdv"></span>
+                  <div class="seg" role="group" aria-label="Werkzeug">
+                    <button class="tb on" data-t="pen" aria-label="Stift" title="Stift"><img src="https://img.icons8.com/fluency-systems-regular/96/ball-point-pen.png" alt="" width="22" height="22"></button>
+                    <button class="tb" data-t="mark" aria-label="Textmarker" title="Textmarker"><img src="https://img.icons8.com/fluency-systems-regular/96/marker-pen.png" alt="" width="22" height="22"></button>
+                    <button class="tb" data-t="erase" aria-label="Radierer" title="Radierer"><img src="https://img.icons8.com/fluency-systems-regular/96/eraser.png" alt="" width="22" height="22"></button>
+                    <button class="tb" data-t="hand" aria-label="Verschieben" title="Verschieben"><img src="https://img.icons8.com/fluency-systems-regular/96/hand.png" alt="" width="22" height="22"></button>
+                  </div>
+                  <span class="tdv"></span>
+                  <div class="tg">
+                    <button class="cdot on" data-c="#0E1E4A" aria-label="Dunkelblau"><i style="background:#0E1E4A"></i></button>
+                    <button class="cdot" data-c="#3D7BF7" aria-label="Blau"><i style="background:#3D7BF7"></i></button>
+                    <button class="cdot" data-c="#E5484D" aria-label="Rot"><i style="background:#E5484D"></i></button>
+                    <button class="cdot" data-c="#2BB673" aria-label="Grün"><i style="background:#2BB673"></i></button>
+                    <button class="cdot" data-c="#E8A400" aria-label="Gelb"><i style="background:#FFC23D"></i></button>
+                    <button class="tb" id="widthBtn" aria-label="Strichstärke" title="Strichstärke"><span class="wdot" id="wdot"></span></button>
+                  </div>
                   <span class="tsp"></span>
-                  <button class="tool" id="zOut" aria-label="Verkleinern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-                  <span class="zl" id="zoomLbl">100%</span>
-                  <button class="tool" id="zIn" aria-label="Vergrößern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-                  <button class="tool" id="zFit" aria-label="Alles zeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-                  <button class="tool" id="renameBoard" aria-label="Umbenennen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
-                  <button class="tool" id="clearBoard" aria-label="Alles löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
+                  <div class="tg">
+                    <button class="tb" id="paperBtn" aria-label="Papier wechseln" title="Papier: Kariert"><img src="https://img.icons8.com/fluency-systems-regular/96/grid.png" alt="" width="22" height="22"></button>
+                    <span class="tdv zdv"></span>
+                    <button class="tb" id="zOut" aria-label="Verkleinern" title="Verkleinern"><img src="https://img.icons8.com/fluency-systems-regular/96/zoom-out.png" alt="" width="22" height="22"></button>
+                    <span class="zl" id="zoomLbl">100%</span>
+                    <button class="tb" id="zIn" aria-label="Vergrößern" title="Vergrößern"><img src="https://img.icons8.com/fluency-systems-regular/96/zoom-in.png" alt="" width="22" height="22"></button>
+                    <button class="tb" id="zFit" aria-label="Alles zeigen" title="Alles zeigen"><img src="https://img.icons8.com/fluency-systems-regular/96/full-screen.png" alt="" width="22" height="22"></button>
+                  </div>
+                </div><button class="tb" id="moreBtn" aria-label="Mehr" title="Mehr" aria-expanded="false"><img src="https://img.icons8.com/fluency-systems-regular/96/more.png" alt="" width="22" height="22"></button></div>
+                <div class="tmenu" id="tmenu" hidden>
+                  <button id="renameBoard"><img src="https://img.icons8.com/fluency-systems-regular/96/edit.png" alt="" width="22" height="22">Umbenennen</button>
+                  <button id="clearBoard" class="danger"><img src="https://img.icons8.com/fluency-systems-regular/96/trash.png" alt="" width="22" height="22">Alles löschen</button>
                 </div>
                 <form class="rnbox" id="rnBox" hidden><input id="rnField" maxlength="60" aria-label="Name des Whiteboards"><button class="btn main" type="submit">Speichern</button><button class="btn google" type="button" id="rnCancel">Abbrechen</button></form>
                 <div class="bwrap" id="bwrap">
@@ -504,7 +558,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
               </div>
               <div class="group">
                 <div class="gt">Info</div>
-                <div class="srow static"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="st">Lumo Lernen<small>Version 0.9 · Beta</small></span></div>
+                <div class="srow static"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="st">Lumo Lernen<small>Version 0.9 · Beta · Icons von <a href="https://icons8.com" target="_blank" rel="noopener">Icons8</a></small></span></div>
               </div>
             </div>
             <div class="set" id="setDev" hidden>
@@ -533,6 +587,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
                   <button id="m-haiku" type="button">Haiku 5.5<small>sehr günstig</small></button>
                   <button id="m-sonnet" type="button">Sonnet 5.5<small>klüger, ca. 20× teurer</small></button>
                 </div>
+                <label class="srow"><span class="st">Zeichnungen mit Sonnet<small>Viel genauere Zeichnungen (Auge, Wald, Organe …), ca. 2 Cent pro Zeichnung</small></span><input type="checkbox" class="sw" id="optDrawS"></label>
               </div>
               <div class="box">
                 <h3>Umrechnung</h3>
@@ -749,17 +804,18 @@ $('logout').addEventListener('click',async()=>{if(sb)await sb.auth.signOut();spl
 let isAdmin=false,conf=null;
 const berlin=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(d);
 const eur=v=>v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:v<0.1&&v>0?4:2})+' €';
-async function askClaude(messages,system,maxTokens){
-  if(!sb)throw new Error('Keine Verbindung zum Server.');
-  const{data,error}=await sb.functions.invoke('chat',{body:{messages,system,max_tokens:maxTokens||600}});
+let lastMeta={};
+async function askClaude(messages,system,maxTokens,draw){
+  if(!sb)throw new Error('Keine Verbindung zum Server.');lastMeta={};
+  const{data,error}=await sb.functions.invoke('chat',{body:{messages,system,max_tokens:maxTokens||600,draw:!!draw}});
   if(error){let m=error.message;try{const j=await error.context.json();if(j&&j.error)m=j.error}catch(e){}throw new Error(m)}
-  if(isAdmin)renderSet();
+  lastMeta={model:data.model,stop:data.stop,usd:data.usd};if(isAdmin)renderSet();
   return data.text||'';
 }
 async function checkAdmin(uid){
   isAdmin=false;if(!sb)return;
   const{data}=await sb.from('app_admins').select('user_id').eq('user_id',uid).maybeSingle();
-  isAdmin=!!data;$('devGroup').hidden=!isAdmin;
+  isAdmin=!!data;$('devGroup').hidden=!isAdmin;$('trBtn').hidden=!isAdmin;$('ibSp').hidden=isAdmin;
 }
 async function renderSet(){
   if(!isAdmin||!sb)return;
@@ -780,7 +836,7 @@ async function renderSet(){
   const exp=conf.key_expires?new Date(conf.key_expires).getTime():0;
   $('kState').textContent=conf.claude_key?'Gespeichert (…'+conf.claude_key.slice(-4)+')':'Kein Schlüssel';
   $('kExp').textContent=exp?new Date(exp).toLocaleDateString('de-DE',{day:'numeric',month:'long'})+(Date.now()>exp?' (abgelaufen)':' (noch '+Math.ceil((exp-Date.now())/864e5)+' Tage)'):'–';
-  $('m-haiku').setAttribute('aria-pressed',conf.model!=='sonnet');$('m-sonnet').setAttribute('aria-pressed',conf.model==='sonnet');
+  $('optDrawS').checked=!!conf.draw_sonnet;$('m-haiku').setAttribute('aria-pressed',conf.model!=='sonnet');$('m-sonnet').setAttribute('aria-pressed',conf.model==='sonnet');
 }
 async function setConf(patch){const{error}=await sb.from('app_config').update({...patch,updated_at:new Date().toISOString()}).eq('id',1);if(error)msg(error.message,false);await renderSet();return!error}
 const msg=(t,ok)=>{$('kMsg').textContent=t;$('kMsg').className='msg '+(ok?'ok':'bad')};
@@ -796,6 +852,7 @@ $('kTest').addEventListener('click',async()=>{
 $('kDel').addEventListener('click',async()=>{if(await setConf({claude_key:null,key_expires:null}))msg('Schlüssel gelöscht.',true)});
 $('m-haiku').addEventListener('click',()=>setConf({model:'haiku'}));
 $('m-sonnet').addEventListener('click',()=>setConf({model:'sonnet'}));
+$('optDrawS').addEventListener('change',()=>setConf({draw_sonnet:$('optDrawS').checked}));
 $('limit').addEventListener('change',()=>{const v=parseFloat(String($('limit').value).replace(',','.'));setConf({daily_limit_eur:v>0?v:0})});
 $('rate').addEventListener('change',()=>{const v=parseFloat(String($('rate').value).replace(',','.'));if(v>0)setConf({usd_eur:v})});
 function setPage(dev){$('setMain').hidden=dev;$('setDev').hidden=!dev;$('setTitle').textContent=dev?'Entwickler':'Einstellungen';$('settings').scrollTop=0}
@@ -885,7 +942,7 @@ async function loadProfile(){if(!sb)return null;const{data}=await sb.from('profi
 
 /* ---------- Hauptbildschirm: Menü, Chats, Whiteboard ---------- */
 const extractSvg=a=>{const m=a.match(/<svg[\s\S]*?<\/svg>/i);return m?m[0]:null};
-const stripCode=a=>a.replace(/\[\[PAPIER:\w+\]\]/gi,'').replace(/```svg[\s\S]*?(```|$)/gi,'').replace(/<svg[\s\S]*?(<\/svg>|$)/gi,'').replace(/```\w*/g,'').replace(/\*\*/g,'').trim();
+const stripCode=a=>a.replace(/\[\[(PAPIER|RADIEREN):[^\]]*\]\]/gi,'').replace(/```svg[\s\S]*?(```|$)/gi,'').replace(/<svg[\s\S]*?(<\/svg>|$)/gi,'').replace(/```\w*/g,'').replace(/\*\*/g,'').trim();
 const OFF_TXT='Das ist kein Schulthema. Frag mich etwas zur Schule, dann helfe ich dir gern!';
 const SYS=['Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Schüler der 1. bis 10. Klasse in Deutschland. Antworte immer auf Deutsch.',
 'ROLLE: Du bist ein geduldiger Lehrer und ein Coach zugleich: ruhig, freundlich und klar. Du lässt das Kind möglichst selbst draufkommen: Stelle eine gute Leitfrage oder gib einen kleinen Tipp, statt sofort die Lösung zu verraten. Wenn das Kind feststeckt oder ausdrücklich nach der Lösung fragt, erkläre den Weg Schritt für Schritt. Lobe echte Fortschritte konkret (nicht übertrieben). Fehler sind okay: zeige freundlich, wo es hakt.',
@@ -893,6 +950,13 @@ const SYS=['Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Sch
 'FORMAT: Kein Markdown außer "- " für Listen und **fett** für ein wichtiges Wort.',
 'ZEICHNEN: Wenn jemand dich bittet, etwas zu zeichnen, zu malen, zu skizzieren oder zu veranschaulichen (oder eine Zeichnung beim Erklären wirklich hilft), dann zeichne es als SVG. Schreibe erst einen kurzen Satz, dann genau einen Block: ```svg ... ```. Regeln für das SVG: viewBox="0 0 400 300", keine width/height, weißer Hintergrund, klare Formen, kräftige Farben (Dunkelblau #0E1E4A, Blau #3D7BF7, Gelb #FFC23D, Grün #2BB673, Rot #E5484D), Beschriftungen mit font-family="Nunito, Arial" und font-size mindestens 16. Kein Script, keine Bilder von außen, keine Links. Aufbau wie ein guter Lehrer an der Tafel: ganz oben eine kurze Überschrift (font-size 26), darunter die Zeichnung mit Abstand zum Rand; wichtige Teile mit einem Rahmen (rect mit rx=12, nur stroke, kein fill) eingrenzen; Beschriftungen mit kleinen Pfeilen (line) an die Teile führen; Formen lieber mit Linien (stroke) als mit großen Flächen. Nichts darf sich überlappen. Halte die Zeichnung einfach (höchstens 30 Elemente) und schließe sie immer mit </svg> und ``` ab.'].join('\n');
 
+const DRAW_GUIDE='\n'+['PROFI-ZEICHNUNG wie in einem guten Schulbuch (diese Regeln gehen den anderen Zeichenregeln vor):',
+'- Zeichne das echte Ding erkennbar und fachlich richtig, NICHT als Kästen und Kreise. Organische Formen (Organe, Tiere, Pflanzen, Bäume, Landschaft) immer mit geschwungenen Kurven: <path d="M … C …">.',
+'- Plane zuerst: Umriss, dann innere Teile, dann Beschriftungen. 8 bis 14 wichtige Teile mit dem Fachbegriff beschriften, Beschriftungen links und rechts am Rand, mit dünner Führungslinie (line) zum Teil. Bis zu 70 Elemente sind erlaubt. Für viele Details nimm viewBox="0 0 800 600" (Schrift dann mindestens 22), bei Art B die Bildgröße.',
+'- Natürliche Farben: Gewebe #F4B6A6 und #E58F7B, Blut #E5484D, Nerven #FFC23D, Holz #8B5A2B, Blätter #2BB673 und #1E8C57, Erde #A0754B, Wasser #3D7BF7. Flächen hell füllen (fill-opacity 0.5) mit dunklem Umriss.',
+'- Querschnitte (Auge, Ohr, Herz, Blüte, Zelle, Zahn) als Schnittbild von der Seite. Stockwerke und Schichten (Stockwerke des Waldes, Bodenschichten, Atmosphäre, Erdaufbau) als waagerechte Bänder übereinander, mit gestrichelten Linien getrennt, jede Schicht links mit Name und Höhe beschriftet, und in jeder Schicht die typischen Pflanzen oder Tiere richtig gezeichnet (Baum = Stamm mit Ästen und Krone aus mehreren Blätterbögen, Strauch, Farn, Gras, Moos, Pilz).',
+'- Beispiele: AUGE (Seitenschnitt): runder Augapfel, vorne gewölbte Hornhaut, Iris mit Pupille, dahinter die linsenförmige Linse mit Ziliarmuskel, innen Glaskörper, hinten Netzhaut als innere Linie, Aderhaut und Lederhaut außen, Sehnerv nach hinten, gelber Fleck und blinder Fleck. WALD: Bodenschicht (Moose, Pilze), Krautschicht bis 1 m (Gräser, Farne, Blumen), Strauchschicht bis 5 m (Hasel, Holunder), Baumschicht bis 40 m (Buche, Eiche, Fichte). GESCHLECHTSORGANE: sachlich wie im Biobuch der 5./6. Klasse als schematischer Schnitt (weiblich von vorne: Gebärmutter, Eileiter, Eierstöcke, Scheide; männlich von der Seite: Hoden, Nebenhoden, Spermienleiter, Bläschendrüse, Vorsteherdrüse, Harnblase, Harnröhre, Penis).',
+'- Schließe die Zeichnung immer mit </svg> und ``` ab.'].join('\n');
 let uid='gast',chats=[],chat=null,busy=false;
 /* Chats liegen in Supabase: auf jedem Gerät gleich */
 async function loadChats(){
@@ -982,14 +1046,14 @@ $('composer').addEventListener('submit',async e=>{
   const dots=document.createElement('div');dots.className='b a dots';dots.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(dots);$('msgs').scrollTop=1e9;
   try{
     const want=/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich/i.test(t);
-    const a=(await askClaude(context(c.msgs),SYS,want?2500:1000))||'Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!';
-    dots.remove();c.msgs.push({role:'assistant',content:a});if(chat===c)bubble('assistant',a);await saveChat(c);
+    const a=(await askClaude(context(c.msgs),want?SYS+DRAW_GUIDE:SYS,want?4000:1000,want))||'Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!';
+    dots.remove();c.msgs.push({role:'assistant',content:a,meta:{...lastMeta,t:Date.now()}});if(chat===c)bubble('assistant',a);await saveChat(c);
   }catch(err){dots.remove();if(chat===c)bubble('assistant',err.message,'err')}
   busy=false;$('sendBtn').disabled=false;
 });
 /* ================= Whiteboard: unendliche Tafel (verschieben, zoomen, Stift mit Druck) ================= */
 const cv=$('board'),cx=cv.getContext('2d'),R=2;
-let paper='kariert',view={x:0,y:0,z:1},items=[],tool='pen',pen='#0E1E4A',board=null,boards=[],saveT=0;
+let paper='kariert',view={x:0,y:0,z:1},items=[],tool='pen',pen='#0E1E4A',wi=1,hist=[],fut=[],board=null,boards=[],saveT=0;
 const scaleK=()=>app.getBoundingClientRect().width/app.clientWidth||1;
 const cssW=()=>cv.width/R,cssH=()=>cv.height/R;
 const toWorld=(sx,sy)=>[view.x+sx/view.z,view.y+sy/view.z];
@@ -997,6 +1061,7 @@ const toScreen=(wx,wy)=>[(wx-view.x)*view.z,(wy-view.y)*view.z];
 function fitBoard(){const r=cv.getBoundingClientRect(),k=scaleK(),w=Math.round(r.width/k),h=Math.round(r.height/k);if(!w||!h)return;if(cv.width!==w*R||cv.height!==h*R){cv.width=w*R;cv.height=h*R}render()}
 function setT(){cx.setTransform(R*view.z,0,0,R*view.z,-view.x*R*view.z,-view.y*R*view.z)}
 function drawItem(it){
+  if(it.k==='s'&&it.mk){const p=it.p;if(p.length<6)return;cx.save();cx.globalAlpha=it.a||.35;cx.strokeStyle=it.c;cx.lineCap=cx.lineJoin='round';cx.lineWidth=p[2];cx.beginPath();cx.moveTo(p[0],p[1]);for(let i=3;i<p.length;i+=3)cx.lineTo(p[i],p[i+1]);cx.stroke();cx.restore();return}
   if(it.k==='s'){const p=it.p;if(p.length<6)return;cx.save();cx.globalCompositeOperation=it.er?'destination-out':'source-over';cx.globalAlpha=it.a||1;cx.strokeStyle=it.c;cx.lineCap=cx.lineJoin='round';
     for(let i=3;i<p.length;i+=3){cx.lineWidth=p[i+2];cx.beginPath();cx.moveTo(p[i-3],p[i-2]);cx.lineTo(p[i],p[i+1]);cx.stroke()}cx.restore()}
   else if(it.k==='t'){cx.save();cx.fillStyle=it.c;cx.font=hand(it.f);for(const[ch,x,y,r]of it.ch){cx.save();cx.translate(x,y);cx.rotate(r);cx.fillText(ch,0,0);cx.restore()}cx.restore()}
@@ -1021,8 +1086,9 @@ cv.addEventListener('pointerdown',e=>{
   const touchPan=e.pointerType==='touch'&&penSeen; /* Handballen-Schutz: mit Stift malt nur der Stift, Finger verschieben */
   if(ptrs.size===2){stroke=null;const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.sp[0]-b.sp[0],a.sp[1]-b.sp[1]),m:[(a.sp[0]+b.sp[0])/2,(a.sp[1]+b.sp[1])/2],v:{...view}};return}
   if(tool==='hand'||touchPan||e.button===1||e.button===2){panStart={sp,v:{...view}};return}
-  const[wx,wy]=toWorld(sp[0],sp[1]);const base=tool==='erase'?36:4;
-  stroke={k:'s',c:pen,er:tool==='erase',p:[wx,wy,base/view.z*(e.pointerType==='pen'?0.4+(e.pressure||0.5)*1.2:1)],base,ptype:e.pointerType};
+  const[wx,wy]=toWorld(sp[0],sp[1]);const mk=tool==='mark',base=tool==='erase'?36:mk?20:WIDTHS[wi];snap();
+  stroke={k:'s',c:pen,er:tool==='erase',p:[wx,wy,base/view.z*(!mk&&e.pointerType==='pen'?0.4+(e.pressure||0.5)*1.2:1)],base,ptype:e.pointerType};
+  if(mk){stroke.mk=1;stroke.a=.35}
   items.push(stroke);
 });
 cv.addEventListener('pointermove',e=>{
@@ -1033,9 +1099,10 @@ cv.addEventListener('pointermove',e=>{
   if(!stroke)return;
   const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
   for(const ev of evs){const sp=screenPt(ev),[wx,wy]=toWorld(sp[0],sp[1]),p=stroke.p,n=p.length;
-    const pr=stroke.ptype==='pen'?0.4+(ev.pressure||0.5)*1.2:1,w=stroke.base/view.z*pr,lw=p[n-1]*0.6+w*0.4;
+    const pr=stroke.ptype==='pen'&&!stroke.mk?0.4+(ev.pressure||0.5)*1.2:1,w=stroke.base/view.z*pr,lw=stroke.mk?p[2]:p[n-1]*0.6+w*0.4;
     if(Math.hypot(wx-p[n-3],wy-p[n-2])<0.6/view.z)continue;
-    seg(stroke,p[n-3],p[n-2],wx,wy,lw);p.push(+wx.toFixed(1),+wy.toFixed(1),+lw.toFixed(2))}
+    if(!stroke.mk)seg(stroke,p[n-3],p[n-2],wx,wy,lw);p.push(+wx.toFixed(1),+wy.toFixed(1),+lw.toFixed(2))}
+  if(stroke.mk)render();
 });
 function up(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){panStart=null;if(stroke){if(stroke.p.length<6){stroke.p.push(stroke.p[0]+0.1,stroke.p[1],stroke.p[2]);render()}stroke=null;changed()}}}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
@@ -1046,9 +1113,26 @@ cv.addEventListener('wheel',e=>{e.preventDefault();const sp=screenPt(e);
 function zoomBy(f){const c=[cssW()/2,cssH()/2],w=toWorld(c[0],c[1]),z=Math.max(0.2,Math.min(4,view.z*f));view={x:w[0]-c[0]/z,y:w[1]-c[1]/z,z};render()}
 $('zIn').addEventListener('click',()=>zoomBy(1.25));$('zOut').addEventListener('click',()=>zoomBy(0.8));
 $('zFit').addEventListener('click',()=>{const b=bounds();if(!b){view={x:0,y:0,z:1};render();return}animateView(b,0.85)});
-document.querySelectorAll('.tool[data-t]').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.t;if(b.dataset.c)pen=b.dataset.c;document.querySelectorAll('.tool[data-t]').forEach(x=>x.classList.toggle('on',x===b))}));
+const WIDTHS=[2.5,4,7];
+function updWidth(){const d=$('wdot'),n=[5,8,12][wi];d.style.width=d.style.height=n+'px';d.style.background=pen}
+document.querySelectorAll('.tb[data-t]').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.t;if(tool==='mark'&&pen==='#0E1E4A')selColor('#E8A400');document.querySelectorAll('.tb[data-t]').forEach(x=>x.classList.toggle('on',x===b))}));
+function selColor(c){pen=c;document.querySelectorAll('.cdot').forEach(x=>x.classList.toggle('on',x.dataset.c===c));updWidth();if(tool==='erase'||tool==='hand'){tool='pen';document.querySelectorAll('.tb[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t==='pen'))}}
+document.querySelectorAll('.cdot').forEach(b=>b.addEventListener('click',()=>selColor(b.dataset.c)));
+$('widthBtn').addEventListener('click',()=>{wi=(wi+1)%3;updWidth()});updWidth();
+/* Rückgängig / Wiederholen */
+function updUndo(){$('undoBtn').disabled=!hist.length;$('redoBtn').disabled=!fut.length}
+function snap(){hist.push(items.slice());if(hist.length>60)hist.shift();fut=[];updUndo()}
+function undo(){if(!hist.length||lpen.classList.contains('on'))return;fut.push(items);items=hist.pop();render();changed();updUndo()}
+function redo(){if(!fut.length||lpen.classList.contains('on'))return;hist.push(items);items=fut.pop();render();changed();updUndo()}
+$('undoBtn').addEventListener('click',undo);$('redoBtn').addEventListener('click',redo);
+document.addEventListener('keydown',e=>{if(!$('pBoard').classList.contains('on')||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo()}});
+/* Menü „Mehr“ */
+function tmenu(o){$('tmenu').hidden=!o;$('moreBtn').setAttribute('aria-expanded',o)}
+$('moreBtn').addEventListener('click',e=>{e.stopPropagation();tmenu($('tmenu').hidden)});
+document.addEventListener('click',e=>{if(!$('tmenu').hidden&&!$('tmenu').contains(e.target))tmenu(false)});
 $('paperBtn').addEventListener('click',()=>{const ks=Object.keys(PAPERS);setPaper(ks[(ks.indexOf(paper)+1)%ks.length],true);changed()});
-$('clearBoard').addEventListener('click',()=>{if(!items.length)return;items=[];render();changed()});
+$('clearBoard').addEventListener('click',()=>{tmenu(false);if(!items.length)return;snap();items=[];render();changed()});
 new ResizeObserver(()=>{if($('pBoard').classList.contains('on'))fitBoard()}).observe($('bwrap'));
 
 function bounds(){let a=[1e9,1e9,-1e9,-1e9],any=false;
@@ -1090,9 +1174,27 @@ function geom(svgText){
   }
   host.remove();return{items:out,vb:[vb.x||0,vb.y||0,vb.width||400,vb.height||300]};
 }
+function itemBox(it){const pts=it.k==='s'?it.p:it.k==='f'?it.poly:it.ch.flatMap(c=>[c[1],c[2]]),st=it.k==='s'?3:2;let a=[1e9,1e9,-1e9,-1e9];
+  for(let i=0;i<pts.length;i+=st){a[0]=Math.min(a[0],pts[i]);a[1]=Math.min(a[1],pts[i+1]);a[2]=Math.max(a[2],pts[i]);a[3]=Math.max(a[3],pts[i+1])}return a}
+/* Lumo radiert: eigene falsche Zeichnungen (oder auf Wunsch alles) in einem Bereich des Bildes */
+function lumoErase(px,py,pw,ph,all){drawQueue=drawQueue.then(()=>Promise.race([eraseRect(px,py,pw,ph,all),sleep(20000)])).catch(err=>console.error(err)).finally(()=>lpen.classList.remove('on'));return drawQueue}
+async function eraseRect(px,py,pw,ph,all){
+  if(!shot)return;fitBoard();const sv=shot.view,k=shot.cw/shot.w;
+  const W=([x,y])=>[sv.x+x*k/sv.z,sv.y+y*k/sv.z];const[x0,y0]=W([px,py]),[x1,y1]=W([px+pw,py+ph]);
+  const mx=(x1-x0)*0.08,my=(y1-y0)*0.08;
+  const hit=items.filter(it=>{if(it.er||(!all&&!it.o))return false;const b=itemBox(it),cxm=(b[0]+b[2])/2,cym=(b[1]+b[3])/2;return cxm>=x0-mx&&cxm<=x1+mx&&cym>=y0-my&&cym<=y1+my});
+  if(!hit.length)return;snap();
+  if(Math.abs(view.x-sv.x)>2||Math.abs(view.z-sv.z)>0.01)await animateView([x0-40,y0-40,x1-x0+80,y1-y0+80],0.9);
+  lpen.classList.add('on');lpen.classList.add('rub');await penMove(x0,y0,300);
+  const rows=Math.max(2,Math.ceil((y1-y0)/(36/view.z))),left=new Set(hit);
+  for(let r=0;r<=rows;r++){const yy=y0+(y1-y0)*r/rows,xe=r%2?x0:x1;await penMove(xe,yy,260);
+    for(const it of[...left]){const b=itemBox(it);if((b[1]+b[3])/2<=yy+(y1-y0)/rows*0.6){items=items.filter(x=>x!==it);left.delete(it)}}render()}
+  if(left.size){items=items.filter(x=>!left.has(x));render()}
+  lpen.classList.remove('rub');await sleep(200);changed();
+}
 function lumoDraw(svgText){drawQueue=drawQueue.then(()=>Promise.race([drawSvg(svgText),sleep(90000)])).catch(err=>{console.error(err)}).finally(()=>lpen.classList.remove('on'));return drawQueue}
 async function writeText(str,x,y,size,color){
-  const it={k:'t',c:color,f:+size.toFixed(1),ch:[]};items.push(it);
+  const it={k:'t',o:1,c:color,f:+size.toFixed(1),ch:[]};items.push(it);
   cx.save();cx.font=hand(size);const total=cx.measureText(str).width;cx.restore();
   await penMove(x,y-size*0.3,260+Math.random()*220);let xx=x;
   for(const ch of str){
@@ -1104,7 +1206,7 @@ async function writeText(str,x,y,size,color){
   return total;
 }
 async function handStroke(pts,color,width,ms){
-  const n=pts.length;if(n<2)return;const it={k:'s',c:color,p:[]};items.push(it);
+  const n=pts.length;if(n<2)return;const it={k:'s',o:1,c:color,p:[]};items.push(it);
   let jx=0,jy=0,prev=pts[0];it.p.push(+prev[0].toFixed(1),+prev[1].toFixed(1),width);
   const t0=performance.now(),bow=(Math.random()-.5)*width*1.2;let i=1;
   while(i<n){
@@ -1121,7 +1223,7 @@ async function handStroke(pts,color,width,ms){
 async function scribbleFill(pts,color){
   let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;for(const q of pts){mnx=Math.min(mnx,q[0]);mny=Math.min(mny,q[1]);mxx=Math.max(mxx,q[0]);mxy=Math.max(mxy,q[1])}
   const size=Math.max(mxx-mnx,mxy-mny),lw=Math.max(4,size/12),step=lw*0.75;
-  const it={k:'f',c:color,a:0.55,lw:+lw.toFixed(1),poly:pts.flatMap(q=>[+q[0].toFixed(1),+q[1].toFixed(1)]),l:[]};items.push(it);
+  const it={k:'f',o:1,c:color,a:0.55,lw:+lw.toFixed(1),poly:pts.flatMap(q=>[+q[0].toFixed(1),+q[1].toFixed(1)]),l:[]};items.push(it);
   const span=(mxx-mnx)+(mxy-mny);let dir=1,k=0;
   for(let d=0;d<=span;d+=step){const a=[mnx+d,mny],b=[mnx,mny+d],p1=dir>0?a:b,p2=dir>0?b:a;
     it.l.push(+(p1[0]+(Math.random()-.5)*2).toFixed(1),+p1[1].toFixed(1),+p2[0].toFixed(1),+(p2[1]+(Math.random()-.5)*2).toFixed(1));
@@ -1129,7 +1231,7 @@ async function scribbleFill(pts,color){
   render();
 }
 async function drawSvg(svgText){
-  fitBoard();const g=geom(svgText);if(!g.items.length)return;
+  fitBoard();const g=geom(svgText);if(!g.items.length)return;snap();
   try{await document.fonts.load(hand(24))}catch(e){}
   const vb=g.vb;let sc,T;
   if(/data-place=["']view["']/i.test(svgText)&&shot){
@@ -1180,14 +1282,14 @@ async function newBoard(){
 function alert2(t){const s=$('bsay');s.hidden=false;s.textContent=t}
 async function openBoard(id){
   const{data,error}=await sb.from('boards').select('*').eq('id',id).single();if(error){alert2(error.message);return}
-  board=data;items=(data.data&&data.data.items)||[];setPaper((data.data&&data.data.paper)||'kariert');view=(data.data&&data.data.view)||{x:0,y:0,z:1};boardMsgs=(data.data&&data.data.chat)||[];penAt=null;
+  board=data;items=(data.data&&data.data.items)||[];setPaper((data.data&&data.data.paper)||'kariert');view=(data.data&&data.data.view)||{x:0,y:0,z:1};boardMsgs=(data.data&&data.data.chat)||[];tlog=(data.data&&data.data.tlog)||[];penAt=null;hist=[];fut=[];updUndo();
   $('bsay').hidden=true;panel('pBoard',board.title);fitBoard();
 }
 async function saveBoard(){
   if(!board||!sb)return;
-  await sb.from('boards').update({title:board.title,data:{items,view,paper,chat:boardMsgs.slice(-8).map(m=>({role:m.role,content:typeof m.content==='string'?m.content:''}))},updated_at:new Date().toISOString()}).eq('id',board.id);
+  await sb.from('boards').update({title:board.title,data:{items,view,paper,tlog,chat:boardMsgs.slice(-8).map(m=>({role:m.role,content:typeof m.content==='string'?m.content:''}))},updated_at:new Date().toISOString()}).eq('id',board.id);
 }
-$('renameBoard').addEventListener('click',()=>{if(!board)return;const f=$('rnField');f.value=board.title;$('rnBox').hidden=false;f.focus();f.select()});
+$('renameBoard').addEventListener('click',()=>{tmenu(false);if(!board)return;const f=$('rnField');f.value=board.title;$('rnBox').hidden=false;f.focus();f.select()});
 $('rnBox').addEventListener('submit',e=>{e.preventDefault();const v=$('rnField').value.trim();if(v&&board){board.title=v.slice(0,60);$('paneTitle').textContent=board.title;saveBoard()}$('rnBox').hidden=true});
 $('rnCancel').addEventListener('click',()=>$('rnBox').hidden=true);
 const PAPERS={kariert:'Kariert',liniert:'Liniert',punkte:'Punkte',blanko:'Blanko'};
@@ -1210,6 +1312,7 @@ function boardImage(){
   if(paper==='kariert')for(let x=(-view.x*view.z*k)%gs;x<w;x+=gs){g2.beginPath();g2.moveTo(x,0);g2.lineTo(x,h);g2.stroke()}
   if(paper==='kariert'||paper==='liniert')for(let y=(-view.y*view.z*k)%gs;y<h;y+=gs){g2.beginPath();g2.moveTo(0,y);g2.lineTo(w,y);g2.stroke()}
   g2.drawImage(cv,0,0,w,h);
+  g2.fillStyle='#9AA9C7';g2.font='bold 10px Arial';for(let x=100;x<w;x+=100){g2.fillText(String(x),x-9,10);g2.fillRect(x,12,1,5)}for(let y=100;y<h;y+=100){g2.fillText(String(y),2,y+4);g2.fillRect(22,y,5,1)}
   shot={w,h,view:{...view},cw:cssW(),ch:cssH()};
   return{data:c.toDataURL('image/jpeg',0.72).split(',')[1],w,h};
 }
@@ -1253,13 +1356,15 @@ const BOARD_SYS=SYS+'\n'+[
 'ZWEI ARTEN ZU ZEICHNEN:',
 'A) NEUE ZEICHNUNG: <svg viewBox="0 0 400 300"> ... Lumo sucht selbst einen freien Platz.',
 'B) AUF DAS VORHANDENE (verbessern, korrigieren, Pfeile auf etwas, Merksatz am Rand, Haken setzen, etwas ergänzen): <svg data-place="view" viewBox="0 0 BREITE HÖHE"> mit genau der Bildgröße, die oben angegeben ist. Die Koordinaten sind dann Pixel im Bild (0,0 = oben links). Zeichne genau neben oder über die Stelle, um die es geht. Nutze diese Art IMMER, wenn du etwas Vorhandenes verbesserst oder ergänzt.',
+'IN VORHANDENES HINEINZEICHNEN: Hat das Kind etwas gezeichnet (Koordinatensystem, Figur, Zahlenstrahl, Tabelle, Text) und du sollst etwas dazu eintragen oder ergänzen, dann zeichne mit Art B genau IN diese Zeichnung, nie daneben neu. Lies im Bild ab, wo Achsen, Ursprung und Teilstriche des Kindes liegen (am oberen und linken Rand stehen kleine graue Pixel-Zahlen als Lineal) und rechne damit die richtigen Pixel aus.',
+'RADIEREN: Ist eine deiner eigenen Zeichnungen falsch, misslungen oder im Weg, radiere sie: schreibe [[RADIEREN:x,y,breite,höhe]] mit dem Bereich in Bild-Pixeln, und zeichne es danach richtig neu. Was das Kind gezeichnet hat, radierst du nur, wenn es dich ausdrücklich darum bittet, dann so: [[RADIEREN:x,y,breite,höhe,alles]].',
 'KORRIGIEREN wie ein Lehrer: Fehler rot (#E5484D) durchstreichen oder einkreisen, daneben die richtige Version in Grün (#2BB673) zeichnen, Richtiges mit grünem Haken markieren. Ein kurzer Satz sagt, was falsch war.',
 'MERKSÄTZE: klein am Rand (font-size 16-18) in einem Kasten (rect rx=10, stroke #FFC23D, kein fill), z. B. rechts neben der Zeichnung.',
 'GUTE ZEICHNUNGEN: Nur zeichnen, was fachlich richtig ist. Wenige, klare Elemente. Beschriftungen direkt an das Teil, nichts überlappt. Überschrift oben (font-size 24-26). Linien (stroke) wie mit einem Stift.',
 'KOORDINATENSYSTEM (immer so): Ursprung (0|0) unten links, x-Achse waagerecht nach rechts, y-Achse senkrecht nach oben, beide mit Pfeilspitze (kleines Dreieck) am Ende und Beschriftung x bzw. y an der Pfeilspitze. Gleichmäßige Teilstriche (z. B. alle 30 Pixel) mit Zahlen 1, 2, 3 … darunter bzw. links daneben. Die 0 steht am Ursprung. Punkte als kleine gefüllte Kreise mit Beschriftung wie A(2|3). Geraden mit y = mx + b richtig berechnen. Keine Kästen ohne Bedeutung.',
 'BRÜCHE: Kreis oder Rechteck in gleich große Teile teilen, Anteil ausmalen. ZAHLENSTRAHL: Linie mit gleichmäßigen Strichen und Zahlen. GEOMETRIE: Ecken mit A, B, C beschriften, Winkel als kleinen Bogen.'
 ].join('\n');
-let boardMsgs=[],bbusy=false;
+let boardMsgs=[],bbusy=false,tlog=[];
 $('bform').addEventListener('submit',async e=>{
   e.preventDefault();const t=$('bask').value.trim();if(!t||bbusy)return;
   bbusy=true;$('bsend').disabled=true;$('bask').value='';
@@ -1269,10 +1374,10 @@ $('bform').addEventListener('submit',async e=>{
     const msgs=context(boardMsgs),img=boardImage();
     const wantDraw=/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig mir|aufmal|auf\s*mal/i.test(t);
     const lastM=msgs[msgs.length-1];let utext=lastM.content;
-    if(wantDraw)utext+='\n\n(Wichtig: Zeichne das jetzt als NEUE Zeichnung in einem ```svg``` Block, auch wenn schon etwas auf dem Whiteboard ist. Die alten Zeichnungen bleiben stehen, deine neue kommt darunter.)';
+    if(wantDraw)utext+='\n\n(Wichtig: Zeichne das jetzt in einem ```svg``` Block. Gehört es zu etwas, das schon an der Tafel steht (z. B. ein gezeichnetes Koordinatensystem oder eine Figur), dann zeichne mit Art B GENAU IN diese Zeichnung hinein, nicht daneben. Nur wenn es etwas ganz Neues ist, nimm Art A.)';
     if(img)utext='[Aktuelles Papier: '+PAPERS[paper]+'] [Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+utext;
     lastM.content=img?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img.data}},{type:'text',text:utext}]:utext;
-    const a=await askClaude(msgs,BOARD_SYS,2500);
+    const a=await askClaude(msgs,wantDraw?BOARD_SYS+DRAW_GUIDE:BOARD_SYS,wantDraw?4000:2500,wantDraw);
     const drew=!!extractSvg(a);
     boardMsgs.push({role:'assistant',content:(stripCode(a)||'')+(drew?'\n[Ich habe dazu eine Zeichnung aufs Whiteboard gemalt.]':'')});
     if(board&&/^Whiteboard \d+$/.test(board.title)){board.title=t.slice(0,40);$('paneTitle').textContent=board.title}changed();
@@ -1280,16 +1385,42 @@ $('bform').addEventListener('submit',async e=>{
     say.classList.remove('warn');
     if(/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(a.trim())){say.textContent=OFF_TXT;speak(OFF_TXT);bbusy=false;$('bsend').disabled=false;return}
     const pm=a.match(/\[\[PAPIER:(kariert|liniert|punkte|blanko)\]\]/i);if(pm&&pm[1].toLowerCase()!==paper){setPaper(pm[1].toLowerCase(),true);changed()}
+    for(const m of a.matchAll(/\[\[RADIEREN:\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*([,;]\s*alles)?\s*\]\]/gi))lumoErase(+m[1],+m[2],+m[3],+m[4],!!m[5]);
     const txt=stripCode(a);say.textContent=txt||'Schau mal aufs Whiteboard!';
     speak(txt);
+    {const s0=extractSvg(a),er=[...a.matchAll(/\[\[RADIEREN:([^\]]*)\]\]/gi)].map(m=>m[1]);
+      tlog.push({t:Date.now(),q:t,a,m:lastMeta,draw:s0?(svgSafe(s0)?'ja':'KAPUTT (SVG nicht lesbar)'):(/<svg|```svg/i.test(a)?'ABGESCHNITTEN':'nein'),art:s0?(/data-place=["']view/i.test(s0)?'B (ins Vorhandene)':'A (neu, freier Platz)'):'',n:s0?(s0.match(/<(path|line|polyline|polygon|rect|circle|ellipse|text)\b/gi)||[]).length:0,er,paper:pm?pm[1]:'',want:wantDraw});tlog=tlog.slice(-20);changed()}
     const sv=extractSvg(a);if(sv){const ok=svgSafe(sv);if(ok)lumoDraw(ok);else say.textContent=(txt?txt+' ':'')+'(Die Zeichnung war kaputt. Frag nochmal!)'}
     else if(/<svg|```svg/i.test(a))say.textContent=(txt?txt+' ':'')+'(Die Zeichnung war zu groß und wurde abgeschnitten. Frag nochmal!)';
     else if(wantDraw)say.textContent=(txt?txt+' ':'')+'(Ich habe diesmal nichts gezeichnet. Sag nochmal „Zeichne …“.)';
-  }catch(err){say.textContent=err.message}
+  }catch(err){say.textContent=err.message;tlog.push({t:Date.now(),q:t,err:err.message});tlog=tlog.slice(-20)}
   bbusy=false;$('bsend').disabled=false;
 });
 
 
+/* Transkript (nur Admin): genau, was Lumo bekommen, geantwortet und gezeichnet hat */
+const tfmt=t=>new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const mfmt=m=>m&&m.model?('Modell '+m.model+(m.stop==='max_tokens'?' · ABGESCHNITTEN (zu lang)':'')+(m.usd!=null?' · '+(m.usd*100).toFixed(2)+' US-Cent':'')):'Modell ?';
+function transcript(){
+  const L=['=== LUMO TRANSKRIPT ===','Version 0.9 · '+new Date().toLocaleString('de-DE')];
+  if($('pBoard').classList.contains('on')&&board){
+    L.push('Ort: Whiteboard „'+board.title+'“ · Papier: '+PAPERS[paper]+' · Striche auf der Tafel: '+items.length+' (davon von Lumo: '+items.filter(i=>i.o).length+')','');
+    if(!tlog.length)L.push('(Noch keine Nachrichten an diesem Whiteboard aufgezeichnet.)');
+    tlog.forEach((e,i)=>{L.push('--- #'+(i+1)+' · '+tfmt(e.t)+' ---','KIND: '+e.q);
+      if(e.err){L.push('FEHLER: '+e.err,'');return}
+      L.push(mfmt(e.m),'Zeichnung gewünscht: '+(e.want?'ja':'nein')+' · Gezeichnet: '+e.draw+(e.art?' · Art '+e.art+' · '+e.n+' Elemente':''),'Radiert: '+(e.er.length?e.er.join(' | '):'nein')+' · Papierwechsel: '+(e.paper||'nein'),'LUMO (genaue Antwort):',e.a,'')});
+  }else{
+    const c=chat;L.push('Ort: Chat „'+(c?c.title:'neu')+'“','');
+    if(!c||!c.msgs.length)L.push('(Leerer Chat.)');
+    else c.msgs.forEach((m,i)=>{if(m.role==='user')L.push('--- #'+(i+1)+' KIND ---',m.content,'');
+      else{const svg=/<svg/i.test(m.content);L.push('--- #'+(i+1)+' LUMO'+(m.meta&&m.meta.t?' · '+tfmt(m.meta.t):'')+' · '+mfmt(m.meta)+' · Zeichnung: '+(svg?(svgSafe(extractSvg(m.content)||'')?'ja':'KAPUTT/ABGESCHNITTEN'):'nein')+' ---',m.content,'')}});
+  }
+  return L.join('\n');
+}
+$('trBtn').addEventListener('click',()=>{$('trText').value=transcript();$('trBox').hidden=false;$('trCopy').textContent='Kopieren'});
+$('trClose').addEventListener('click',()=>$('trBox').hidden=true);
+$('trBox').addEventListener('click',e=>{if(e.target===$('trBox'))$('trBox').hidden=true});
+$('trCopy').addEventListener('click',async()=>{const t=$('trText');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}$('trCopy').textContent='Kopiert ✓'});
 $('restart').addEventListener('click',splash);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 layout();

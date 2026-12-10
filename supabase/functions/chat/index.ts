@@ -48,15 +48,16 @@ Deno.serve(async (req) => {
       ? `\n\nDAS KIND: ${prof.alter_jahre} Jahre, ${prof.klasse}. Klasse, ${prof.schulform}, Bundesland ${prof.bundesland}. Fächer: ${(prof.faecher || []).join(", ")}. Passe Sprache, Schwierigkeit und Stoff genau daran an (Lehrplan dieses Bundeslands).`
       : "";
     const messages = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
-    const m = MODELS[cfg.model] || MODELS.haiku;
+    const mk = body.draw && cfg.draw_sonnet ? "sonnet" : (MODELS[cfg.model] ? cfg.model : "haiku");
+    const m = MODELS[mk];
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": cfg.claude_key, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
         model: m.id,
-        thinking: { type: cfg.model === "sonnet" ? "between_tools" : "disabled" },
-        max_tokens: Math.min(Number(body.max_tokens) || 600, 2500),
-        system: (typeof body.system === "string" ? body.system.slice(0, 4000) : "") + who + RULE,
+        thinking: { type: mk === "sonnet" ? "between_tools" : "disabled" },
+        max_tokens: Math.min(Number(body.max_tokens) || 600, body.draw ? 4000 : 2500),
+        system: (typeof body.system === "string" ? body.system.slice(0, 12000) : "") + who + RULE,
         messages,
       }),
     });
@@ -64,7 +65,7 @@ Deno.serve(async (req) => {
     if (!r.ok) return json({ error: j?.error?.message || "Fehler bei Claude" }, 502);
     const usd = ((j.usage?.input_tokens || 0) * m.inp + (j.usage?.output_tokens || 0) * m.out) / 1e6;
     await admin.from("ai_usage").insert({
-      user_id: u.user.id, model: cfg.model,
+      user_id: u.user.id, model: mk,
       input_tokens: j.usage?.input_tokens || 0, output_tokens: j.usage?.output_tokens || 0, usd,
     });
     let text = (j.content || []).filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("");
@@ -77,7 +78,7 @@ Deno.serve(async (req) => {
       text = "WARNUNG: Lumo gibt keine geheimen oder sensiblen Daten heraus. Dein Konto steht ab jetzt unter Beobachtung. Bei weiteren Versuchen kannst du dauerhaft von Lumo gesperrt werden.";
     }
     else if (text.includes("[[KEIN_SCHULTHEMA]]")) text = "Das ist kein Schulthema. Frag mich etwas zur Schule, dann helfe ich dir gern!";
-    return json({ text });
+    return json({ text, model: mk, stop: j.stop_reason, usd });
   } catch (e) {
     return json({ error: String(e?.message || e) }, 500);
   }
