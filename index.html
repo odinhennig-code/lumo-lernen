@@ -721,6 +721,38 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .qa2:hover{background:#EEF3FB}.qa2.r{background:#E3F8EC;box-shadow:0 0 0 2px #2BB673}.qa2.r i{background:#2BB673;color:#fff}.qa2.w{background:#FFECEC;box-shadow:0 0 0 2px #E5484D}.qa2.w i{background:#E5484D;color:#fff}
 .qfb{margin:2px 0 0!important;font-weight:800;font-size:14px}.qfb.r{color:#1E8C57}.qfb.w{color:#C42B30}
 .draw.anim{position:relative}.replay{display:flex;align-items:center;gap:6px;border:0;background:#F2F6FC;border-radius:999px;padding:6px 12px;font:800 13px 'Nunito',sans-serif;color:var(--navy);cursor:pointer;margin-top:6px}
+
+/* Im Chat zeichnen */
+.sk{position:absolute;inset:0;z-index:38;background:rgba(6,14,34,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px}
+.sk[hidden]{display:none}
+.skcard{width:min(100%,760px);max-height:100%;background:#fff;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.skhead{display:flex;align-items:center}.skhead b{font:900 18px 'Nunito',sans-serif}
+.vpx.dk{background:#F2F6FC;color:var(--navy)}
+.sktools{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.sktools .tb.on{background:#EEF3FB;box-shadow:0 0 0 2px var(--navy)}
+#skCv{width:100%;aspect-ratio:4/3;max-height:55vh;border-radius:14px;box-shadow:0 0 0 1px #DCE6F5;touch-action:none;background:#fff;cursor:crosshair}
+.skfoot{display:flex;gap:8px}.skfoot input{flex:1;min-width:0;height:48px;border-radius:14px;border:1.5px solid var(--sky2);padding:0 14px;font:700 15px 'Nunito',sans-serif;color:var(--navy)}.skfoot .btn{width:auto;padding:0 18px;height:48px;font-size:15px}
+.b.u.hasimg{display:flex;flex-direction:column;gap:8px;max-width:min(70%,360px)}.uimg{width:100%;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #DCE6F5}
+/* Sprachmodus */
+.va{position:absolute;inset:0;z-index:45;background:radial-gradient(120% 90% at 50% 10%,#2A4A8E 0%,#0B1A3A 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.va[hidden]{display:none}
+.vaX{position:absolute;top:16px;right:16px}
+.vatop{position:absolute;top:22px;left:22px;font:900 13px 'Nunito',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#C9D6F0}
+.vaorb{position:relative;width:180px;height:180px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vaorb i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,194,61,.5);opacity:0}
+.vao{width:110px;height:110px;border-radius:50%;background:#0E1E4A;box-shadow:inset 0 0 0 26px #0E1E4A,inset 0 0 0 40px #FFC23D,0 0 50px rgba(255,194,61,.35);transition:transform .3s}
+.va[data-st=listen] .vaorb i{animation:ring 1.8s infinite}.va[data-st=listen] .vaorb i:nth-child(2){animation-delay:.6s}.va[data-st=listen] .vaorb i:nth-child(3){animation-delay:1.2s}
+.va[data-st=think] .vao{animation:spinp 1.2s linear infinite}
+.va[data-st=speak] .vao{animation:talk .45s ease-in-out infinite alternate}
+.va[data-st=pause] .vao,.va[data-st=err] .vao{opacity:.5}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+@keyframes spinp{0%{transform:rotate(0) scale(.95)}50%{transform:rotate(180deg) scale(1.02)}100%{transform:rotate(360deg) scale(.95)}}
+@keyframes talk{from{transform:scale(.94)}to{transform:scale(1.08)}}
+.vast{font:900 22px 'Nunito',sans-serif}
+.vayou{min-height:26px;font:700 18px 'Nunito',sans-serif;color:#FFC23D;max-width:560px}
+.valumo{font:700 17px/1.5 'Nunito',sans-serif;color:#E3EBFA;max-width:560px;max-height:30vh;overflow:auto}
+.vabtns{display:flex;gap:10px;width:min(360px,100%);margin-top:8px}
+.vab img{filter:brightness(0) saturate(100%) invert(10%) sepia(37%) saturate(2800%) hue-rotate(212deg)}
+
 </style>
 </head>
 <body>
@@ -815,6 +847,21 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
             <div class="fvmusic" id="fvMusic" hidden><button type="button" id="fvPlay" aria-label="Musik an oder aus"><img class="i8 w" src="https://img.icons8.com/fluency-systems-regular/96/pause.png" alt="" width="20" height="20"></button><span id="fvSt">Radio</span><input type="range" id="fvVol" min="0" max="100" value="30" aria-label="Lautstärke"></div>
             <div class="fvbtns"><button class="btn fvb" id="fvPause" type="button">Pause</button><button class="btn fvb end" id="fvStop" type="button">Beenden</button></div>
           </section>
+          <div class="sk" id="sk" hidden><div class="skcard">
+            <div class="skhead"><b>Zeichne für Lumo</b><span class="trsp"></span><button type="button" class="vpx dk" id="skClose" aria-label="Schließen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+            <div class="sktools"><button type="button" class="cdot on" data-sc="#0E1E4A"><i style="background:#0E1E4A"></i></button><button type="button" class="cdot" data-sc="#3D7BF7"><i style="background:#3D7BF7"></i></button><button type="button" class="cdot" data-sc="#E5484D"><i style="background:#E5484D"></i></button><button type="button" class="cdot" data-sc="#2BB673"><i style="background:#2BB673"></i></button><span class="tdv"></span><button type="button" class="tb" id="skErase" aria-label="Radierer"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/eraser.png" alt="" width="20" height="20"></button><button type="button" class="tb" id="skUndo" aria-label="Rückgängig"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/undo.png" alt="" width="20" height="20"></button><button type="button" class="tb" id="skClear" aria-label="Alles löschen"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/trash.png" alt="" width="20" height="20"></button></div>
+            <canvas id="skCv"></canvas>
+            <div class="skfoot"><input id="skText" autocomplete="off" placeholder="Was soll Lumo dazu sagen? (optional)"><button type="button" class="btn main" id="skSend">An Lumo senden</button></div>
+          </div></div>
+          <div class="va" id="va" hidden>
+            <button type="button" class="vpx vaX" id="vaClose" aria-label="Beenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            <div class="vatop">Sprachmodus</div>
+            <div class="vaorb" id="vaOrb"><i></i><i></i><i></i><span class="vao"></span></div>
+            <div class="vast" id="vaSt">Ich höre zu …</div>
+            <div class="vayou" id="vaYou"></div>
+            <div class="valumo" id="vaLumo"></div>
+            <div class="vabtns"><button type="button" class="btn fvb" id="vaMute">Pause</button><button type="button" class="btn fvb end" id="vaEnd">Beenden</button></div>
+          </div>
           <div class="vp" id="vp" hidden><div class="vpcard">
             <div class="vphead"><span class="vptag" id="vpTag">Mathe</span><b id="vpTitle"></b><button class="vpx" id="vpClose" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
             <div class="vpstage" id="vpStage"></div>
@@ -850,7 +897,9 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
                 <div class="msgs" id="msgs"></div>
                 <form class="composer" id="composer">
                   <button type="button" class="mic" id="micChat" aria-label="Sprechen"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/microphone.png" alt="" width="22" height="22"></button>
+                  <button type="button" class="mic" id="skBtn" aria-label="Zeichnen und Lumo schicken" title="Zeichnen"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/pencil.png" alt="" width="22" height="22"></button>
                   <textarea id="ask" rows="1" placeholder="Frag Lumo etwas …" aria-label="Nachricht an Lumo"></textarea>
+                  <button type="button" class="mic vab" id="vaBtn" aria-label="Mit Lumo sprechen" title="Mit Lumo sprechen"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/headphones.png" alt="" width="22" height="22"></button>
                   <button class="send" id="sendBtn" aria-label="Senden"><img class="i8 w" src="https://img.icons8.com/fluency-systems-regular/96/up.png" alt="" width="22" height="22"></button>
                 </form>
               </div>
@@ -1447,7 +1496,7 @@ async function saveChat(c){
   if(!c.id){const{data,error}=await sb.from('chats').insert({title:c.title,messages:c.msgs}).select('id').single();if(!error)c.id=data.id;return}
   await sb.from('chats').update({title:c.title,messages:c.msgs,updated_at:new Date().toISOString()}).eq('id',c.id);
 }
-function context(msgs){
+function context(msgs){msgs=msgs.map(m=>m.img?{...m,content:m.content+' [Zeichnung angehängt]'}:m);
   const out=[];for(const m of msgs.slice(-12)){const last=out[out.length-1];if(last&&last.role===m.role)last.content+='\n\n'+m.content;else out.push({role:m.role,content:m.content})}
   while(out.length&&out[0].role!=='user')out.shift();return out;
 }
@@ -1493,11 +1542,11 @@ function svgSafe(src){
   svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.removeAttribute('width');svg.removeAttribute('height');
   return new XMLSerializer().serializeToString(svg);
 }
-function bubble(role,text,cls){
+function bubble(role,text,cls,img){
   const d=document.createElement('div');d.className='b '+(role==='user'?'u':'a')+(cls?' '+cls:'');
   if(role!=='user'&&!cls&&/\[\[SICHERHEIT\]\]|^WARNUNG: Lumo gibt keine/.test(text.trim())){d.classList.add('warn');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';const w=document.createElement('div');const h=document.createElement('b');h.textContent='Warnung';const p1=document.createElement('span');p1.textContent=text.replace(/^WARNUNG:\s*/,'').replace('[[SICHERHEIT]]','Lumo gibt keine geheimen oder sensiblen Daten heraus.');w.append(h,p1);d.appendChild(w)}
   else if(role!=='user'&&!cls&&/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(text.trim())){d.classList.add('off');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';const sp=document.createElement('span');sp.textContent=OFF_TXT;d.appendChild(sp)}
-  else if(role==='user'||cls){d.textContent=text;if(role==='user'&&!cls)setTimeout(()=>{const e=document.createElement('button');e.type='button';e.className='uedit';e.setAttribute('aria-label','Nachricht bearbeiten');e.innerHTML='<img class="i8" src="'+I8+'pencil.png" alt="" width="15" height="15">';e.addEventListener('click',()=>editMsg(d,text));d.appendChild(e)},0)}else{
+  else if(role==='user'||cls){d.textContent=text;if(img){const im=document.createElement('img');im.className='uimg';im.alt='Deine Zeichnung';im.src=img;d.classList.add('hasimg');d.prepend(im)}if(role==='user'&&!cls)setTimeout(()=>{const e=document.createElement('button');e.type='button';e.className='uedit';e.setAttribute('aria-label','Nachricht bearbeiten');e.innerHTML='<img class="i8" src="'+I8+'pencil.png" alt="" width="15" height="15">';e.addEventListener('click',()=>editMsg(d,text));d.appendChild(e)},0)}else{
     let plan=null;const pmt=text.match(/\[\[PLAN:([^\]]+)\]\]/);if(pmt){plan=pmt[1].split('|').map(x=>x.trim()).filter(Boolean);text=text.replace(pmt[0],'').trim()}
     const vids=[...text.matchAll(/\[\[VIDEO:([\w-]+)\]\]/g)].map(m=>m[1]).filter(k=>(window.LUMO_VIDEOS||{})[k]);text=text.replace(/\[\[VIDEO:[\w-]+\]\]/g,'').trim();
     const quizzes=[...text.matchAll(/\[\[QUIZ:([^\]]+)\]\]/g)].map(m=>m[1].split('|').map(x=>x.trim()));text=text.replace(/\[\[QUIZ:[^\]]+\]\]/g,'').trim();
@@ -1529,7 +1578,7 @@ function renderMsgs(){
     const SG=[['calculator','Erklär mir Brüche','Mathe'],['language','Hilf mir mit englischen Vokabeln','Englisch'],['leaf','Wie ist eine Pflanzenzelle aufgebaut?','Biologie'],['literature','Wie schreibe ich eine gute Erörterung?','Deutsch']];
     for(const[i,t,f]of SG){const b=document.createElement('button');b.type='button';b.className='sg';b.innerHTML='<img class="i8" src="'+I8+i+'.png" alt="" width="20" height="20">';const sp=document.createElement('span');const bb=document.createElement('b');bb.textContent=t;const sm=document.createElement('small');sm.textContent=f;sp.append(bb,sm);b.appendChild(sp);b.addEventListener('click',()=>sendChat(t));M.querySelector('.sugg').appendChild(b)}
     return}
-  for(const m of chat.msgs)bubble(m.role,m.content);chips();
+  for(const m of chat.msgs)bubble(m.role,m.content,null,m.img);chips();
 }
 const I8='https://img.icons8.com/fluency-systems-regular/96/';
 let userName='',me={xp:0,streak:0,best:0,last:null};
@@ -1592,20 +1641,22 @@ async function sendChat(t,o={}){
   if(busy)return;
   if(!chat){chat={id:null,title:t.slice(0,40),at:new Date().toISOString(),msgs:[]};chats.unshift(chat);$('msgs').textContent='';}
   document.querySelectorAll('.chips').forEach(x=>x.remove());
-  chat.msgs.push({role:'user',content:t});bubble('user',t);renderList();$('paneTitle').textContent=chat.title;
+  chat.msgs.push(o.img?{role:'user',content:t,img:o.img}:{role:'user',content:t});bubble('user',t,null,o.img);renderList();$('paneTitle').textContent=chat.title;
   busy=true;$('sendBtn').disabled=true;
   const c=chat;await saveChat(c);
   const dots=document.createElement('div');dots.className='b a dots';dots.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(dots);$('msgs').scrollTop=1e9;
   try{
     const want=!o.sys&&/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig|tafel|animier|animation|beweg|ablauf/i.test(t);
     let sys=o.sys?SYS+o.sys:want?SYS+DRAW_GUIDE:SYS,msgs=context(c.msgs);
+    if(o.img){const lm=msgs[msgs.length-1];lm.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:o.img.split(',')[1]}},{type:'text',text:'[Das Kind hat dir diese Zeichnung geschickt. Schau sie dir genau an und hilf passend dazu.]\n'+t}]}
     if(split&&!o.sys){const img=boardImage();sys=BOARD_SYS+(want?DRAW_GUIDE:'')+'\nIM CHAT NEBEN DER TAFEL: Du darfst hier normal im Chat erklären (bis 80 Wörter). Zeichnungen landen automatisch auf der Tafel daneben.';
       const lm=msgs[msgs.length-1];if(img&&lm&&lm.role==='user')lm.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img.data}},{type:'text',text:lastInfo()+'[Aktuelles Papier: '+PAPERS[paper]+'] [Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+lm.content+(want?'\n\n(Zeichne das in einem ```svg``` Block auf die Tafel.)':'')}]}
-    const a=(await askClaude(msgs,sys,o.max||(want?4000:1400),want))||'Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!';
+    if(o.voice)sys=SYS+VOICE_SYS;
+    const a=(await askClaude(msgs,sys,o.max||(want?4000:1400),want&&!o.voice))||'Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!';
     dots.remove();c.msgs.push({role:'assistant',content:a,meta:{...lastMeta,t:Date.now()}});if(chat===c){bubble('assistant',a);chips()}await saveChat(c);if(!/^(WARNUNG|Das ist kein)/.test(a.trim())){gainXP(3);if(split&&!o.sys)applyBoardAnswer(a,t)}
     const pm=a.match(/\[\[PLAN:([^\]]+)\]\]/);if(pm)makePlan(pm[1].split('|').map(x=>x.trim()).filter(Boolean),c);
-  }catch(err){dots.remove();if(chat===c)bubble('assistant',err.message,'err')}
-  busy=false;$('sendBtn').disabled=false;
+    busy=false;$('sendBtn').disabled=false;return a;
+  }catch(err){dots.remove();if(chat===c)bubble('assistant',err.message,'err');busy=false;$('sendBtn').disabled=false;if(o.voice)throw err;return''}
 }
 /* ================= Whiteboard: unendliche Tafel (verschieben, zoomen, Stift mit Druck) ================= */
 const cv=$('board'),cx=cv.getContext('2d'),R=2;
@@ -2323,6 +2374,47 @@ function openVideos(){panel('pVideos','Lernvideos');const T=$('vTabs');T.textCon
   const G2=$('vGrid');G2.textContent='';const list=Object.keys(LUMO_VIDEOS).filter(k=>LUMO_VIDEOS[k].fach===vFach);
   if(!list.length){G2.innerHTML='<p class="lempty">Videos für '+vFach+' kommen bald.</p>';return}for(const k of list)G2.appendChild(videoCard(k))}
 $('goVideos').addEventListener('click',openVideos);
+
+/* ================= Im Chat zeichnen ================= */
+const skCv=$('skCv'),skx=skCv.getContext('2d');let skStrokes=[],skCol='#0E1E4A',skEr=false,skCur=null;
+function skFit(){const r=skCv.getBoundingClientRect(),k=scaleK();skCv.width=Math.round(r.width/k)*2;skCv.height=Math.round(r.height/k)*2;skDraw()}
+function skDraw(){skx.setTransform(1,0,0,1,0,0);skx.fillStyle='#fff';skx.fillRect(0,0,skCv.width,skCv.height);skx.lineCap=skx.lineJoin='round';
+  for(const st of skStrokes){skx.strokeStyle=st.er?'#fff':st.c;skx.lineWidth=(st.er?28:5)*skCv.width/1000*2;skx.beginPath();st.p.forEach(([x,y],i)=>{const X=x*skCv.width,Y=y*skCv.height;i?skx.lineTo(X,Y):skx.moveTo(X,Y)});if(st.p.length===1)skx.lineTo(st.p[0][0]*skCv.width+.1,st.p[0][1]*skCv.height);skx.stroke()}}
+function skPt(e){const r=skCv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+skCv.addEventListener('pointerdown',e=>{skCv.setPointerCapture(e.pointerId);skCur={c:skCol,er:skEr,p:[skPt(e)]};skStrokes.push(skCur);skDraw()});
+skCv.addEventListener('pointermove',e=>{if(!skCur)return;skCur.p.push(skPt(e));skDraw()});
+const skUp=()=>{skCur=null};skCv.addEventListener('pointerup',skUp);skCv.addEventListener('pointercancel',skUp);
+document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{skCol=b.dataset.sc;skEr=false;$('skErase').classList.remove('on');document.querySelectorAll('[data-sc]').forEach(x=>x.classList.toggle('on',x===b))}));
+$('skErase').addEventListener('click',()=>{skEr=!skEr;$('skErase').classList.toggle('on',skEr)});
+$('skUndo').addEventListener('click',()=>{skStrokes.pop();skDraw()});$('skClear').addEventListener('click',()=>{skStrokes=[];skDraw()});
+$('skBtn').addEventListener('click',()=>{$('sk').hidden=false;skStrokes=[];$('skText').value=ta.value.trim();setTimeout(skFit,30)});
+$('skClose').addEventListener('click',()=>$('sk').hidden=true);
+$('skSend').addEventListener('click',()=>{if(!skStrokes.length||busy)return;const c=document.createElement('canvas'),w=640,h=Math.round(640*skCv.height/skCv.width);c.width=w;c.height=h;c.getContext('2d').drawImage(skCv,0,0,w,h);
+  const img=c.toDataURL('image/jpeg',0.75),t=$('skText').value.trim()||'Schau mal, was ich gezeichnet habe.';$('sk').hidden=true;ta.value='';ta.style.height='auto';sendChat(t,{img})});
+new ResizeObserver(()=>{if(!$('sk').hidden)skFit()}).observe(skCv);
+
+/* ================= Sprachmodus: mit Lumo reden ================= */
+const VOICE_SYS='\nSPRACHMODUS (geht allem anderen vor): Du sprichst gerade mit dem Kind wie ein Sprachassistent. Antworte natürlich und kurz in 1 bis 3 Sätzen, ohne Listen, ohne Zeichnungen, ohne Tags in eckigen Klammern und ohne Sonderzeichen, weil alles vorgelesen wird. Stelle am Ende meist eine kurze Rückfrage, damit das Gespräch weitergeht.';
+let va={on:false,rec:null,paused:false};
+function vaState(st,txt){$('va').dataset.st=st;$('vaSt').textContent=txt}
+function vaListen(){if(!va.on||va.paused)return;if(!SR){vaState('err','Dein Browser kann leider keine Sprache erkennen. Nimm Chrome, Edge oder Safari.');return}
+  const r=new SR();va.rec=r;r.lang='de-DE';r.interimResults=true;r.continuous=false;let fin='';vaState('listen','Ich höre zu …');$('vaYou').textContent='';
+  r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;$('vaYou').textContent=t;fin=t};
+  r.onerror=e=>{va.rec=null;if(e.error==='not-allowed'){vaState('err','Bitte erlaube das Mikrofon.');return}};
+  r.onend=()=>{va.rec=null;if(!va.on||va.paused)return;if(fin.trim())vaAsk(fin.trim());else setTimeout(vaListen,250)};
+  try{r.start()}catch(e){}}
+async function vaAsk(t){vaState('think','Lumo denkt nach …');let a='';
+  try{a=await sendChat(t,{voice:true,max:500})}catch(e){a=e.message}
+  if(!va.on)return;const clean=stripCode(String(a||'')).replace(/\[\[[^\]]+\]\]/g,'').replace(/^\s*[-•]\s+/gm,'').trim();$('vaLumo').textContent=clean;
+  vaState('speak','Lumo spricht …');stopSpeak();
+  if(!('speechSynthesis' in window)||!clean){vaListen();return}
+  const u=new SpeechSynthesisUtterance(clean);u.lang='de-DE';if(voice)u.voice=voice;u.rate=1.03;let done=false;const next=()=>{if(done)return;done=true;if(va.on)setTimeout(vaListen,300)};u.onend=next;u.onerror=next;speechSynthesis.speak(u);
+  setTimeout(next,Math.max(6000,clean.length*95))}
+function vaOpen(){if(split)setSplit(false);va.on=true;va.paused=false;$('va').hidden=false;$('vaLumo').textContent='Hallo! Was möchtest du lernen?';$('vaMute').textContent='Pause';vaListen()}
+function vaClose(){va.on=false;try{va.rec&&va.rec.abort()}catch(e){}stopSpeak();$('va').hidden=true}
+$('vaBtn').addEventListener('click',vaOpen);$('vaClose').addEventListener('click',vaClose);$('vaEnd').addEventListener('click',vaClose);
+$('vaMute').addEventListener('click',()=>{va.paused=!va.paused;$('vaMute').textContent=va.paused?'Weiter':'Pause';if(va.paused){try{va.rec&&va.rec.abort()}catch(e){}stopSpeak();vaState('pause','Pausiert')}else vaListen()});
+$('vaOrb').addEventListener('click',()=>{if($('va').dataset.st==='speak'){stopSpeak()}});
 
 /* Transkript (nur Admin): genau, was Lumo bekommen, geantwortet und gezeichnet hat */
 const tfmt=t=>new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
