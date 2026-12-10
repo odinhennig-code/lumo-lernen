@@ -212,7 +212,11 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .spk:not(.on) .w{display:none}.spk:not(.on){opacity:.55}
 .composer .mic{margin-left:-8px}
 /* Tafel mit Punkten */
-.bwrap{position:relative;flex:1;min-height:0;background-color:#FFFFFF;background-image:linear-gradient(#D9E4F4 1px,transparent 1px),linear-gradient(90deg,#D9E4F4 1px,transparent 1px);background-size:24px 24px;overflow:hidden}
+.bwrap{position:relative;flex:1;min-height:0;background-color:#FFFFFF;background-image:linear-gradient(#D9E4F4 1px,transparent 1px),linear-gradient(90deg,#D9E4F4 1px,transparent 1px);background-size:24px 24px;overflow:hidden;transition:background-color .4s}
+.bwrap.p-liniert{background-image:linear-gradient(transparent calc(100% - 1.5px),#C9D8EF calc(100% - 1.5px))}
+.bwrap.p-punkte{background-image:radial-gradient(circle,#C5D3EC 1.3px,transparent 1.6px)}
+.bwrap.p-blanko{background-image:none}
+.ptoast{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:14px;background:var(--navy);color:#fff;font:800 13px 'Nunito',sans-serif;padding:6px 14px;border-radius:999px;z-index:4;animation:rise .35s both;pointer-events:none}
 .bwrap canvas{position:absolute;inset:0;width:100%;height:100%}
 .lpen{position:absolute;left:0;top:0;width:34px;height:34px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:3;will-change:transform}
 .lpen.on{opacity:1}
@@ -446,6 +450,7 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
                   <button class="tool" data-t="pen" data-c="#E5484D" aria-label="Stift rot"><i style="background:#E5484D"></i></button>
                   <button class="tool" data-t="erase" aria-label="Radierer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4-4L14 6l6 6-9 9H7z"/><path d="M21 21H7"/></svg></button>
                   <button class="tool" data-t="hand" aria-label="Verschieben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-3a2 2 0 0 0-4 0"/></svg></button>
+                  <button class="tool" id="paperBtn" aria-label="Papier wechseln" title="Papier: Kariert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg></button>
                   <span class="tsp"></span>
                   <button class="tool" id="zOut" aria-label="Verkleinern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
                   <span class="zl" id="zoomLbl">100%</span>
@@ -880,7 +885,7 @@ async function loadProfile(){if(!sb)return null;const{data}=await sb.from('profi
 
 /* ---------- Hauptbildschirm: Menü, Chats, Whiteboard ---------- */
 const extractSvg=a=>{const m=a.match(/<svg[\s\S]*?<\/svg>/i);return m?m[0]:null};
-const stripCode=a=>a.replace(/```svg[\s\S]*?(```|$)/gi,'').replace(/<svg[\s\S]*?(<\/svg>|$)/gi,'').replace(/```\w*/g,'').replace(/\*\*/g,'').trim();
+const stripCode=a=>a.replace(/\[\[PAPIER:\w+\]\]/gi,'').replace(/```svg[\s\S]*?(```|$)/gi,'').replace(/<svg[\s\S]*?(<\/svg>|$)/gi,'').replace(/```\w*/g,'').replace(/\*\*/g,'').trim();
 const OFF_TXT='Das ist kein Schulthema. Frag mich etwas zur Schule, dann helfe ich dir gern!';
 const SYS=['Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Schüler der 1. bis 10. Klasse in Deutschland. Antworte immer auf Deutsch.',
 'ROLLE: Du bist ein geduldiger Lehrer und ein Coach zugleich: ruhig, freundlich und klar. Du lässt das Kind möglichst selbst draufkommen: Stelle eine gute Leitfrage oder gib einen kleinen Tipp, statt sofort die Lösung zu verraten. Wenn das Kind feststeckt oder ausdrücklich nach der Lösung fragt, erkläre den Weg Schritt für Schritt. Lobe echte Fortschritte konkret (nicht übertrieben). Fehler sind okay: zeige freundlich, wo es hakt.',
@@ -984,7 +989,7 @@ $('composer').addEventListener('submit',async e=>{
 });
 /* ================= Whiteboard: unendliche Tafel (verschieben, zoomen, Stift mit Druck) ================= */
 const cv=$('board'),cx=cv.getContext('2d'),R=2;
-let view={x:0,y:0,z:1},items=[],tool='pen',pen='#0E1E4A',board=null,boards=[],saveT=0;
+let paper='kariert',view={x:0,y:0,z:1},items=[],tool='pen',pen='#0E1E4A',board=null,boards=[],saveT=0;
 const scaleK=()=>app.getBoundingClientRect().width/app.clientWidth||1;
 const cssW=()=>cv.width/R,cssH=()=>cv.height/R;
 const toWorld=(sx,sy)=>[view.x+sx/view.z,view.y+sy/view.z];
@@ -1000,7 +1005,7 @@ function drawItem(it){
 }
 function render(){
   cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);setT();for(const it of items)drawItem(it);
-  const g=24*view.z,bw=$('bwrap');bw.style.backgroundSize=g+'px '+g+'px';bw.style.backgroundPosition=(-view.x*view.z)+'px '+(-view.y*view.z)+'px';
+  const g=(paper==='liniert'?32:24)*view.z,bw=$('bwrap');bw.style.backgroundSize=g+'px '+g+'px';bw.style.backgroundPosition=(-view.x*view.z)+'px '+(-view.y*view.z)+'px';
   if(penAt){const s=toScreen(penAt[0],penAt[1]);lpen.style.transform='translate('+s[0]+'px,'+s[1]+'px)'}
   $('zoomLbl').textContent=Math.round(view.z*100)+'%';
 }
@@ -1042,6 +1047,7 @@ function zoomBy(f){const c=[cssW()/2,cssH()/2],w=toWorld(c[0],c[1]),z=Math.max(0
 $('zIn').addEventListener('click',()=>zoomBy(1.25));$('zOut').addEventListener('click',()=>zoomBy(0.8));
 $('zFit').addEventListener('click',()=>{const b=bounds();if(!b){view={x:0,y:0,z:1};render();return}animateView(b,0.85)});
 document.querySelectorAll('.tool[data-t]').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.t;if(b.dataset.c)pen=b.dataset.c;document.querySelectorAll('.tool[data-t]').forEach(x=>x.classList.toggle('on',x===b))}));
+$('paperBtn').addEventListener('click',()=>{const ks=Object.keys(PAPERS);setPaper(ks[(ks.indexOf(paper)+1)%ks.length],true);changed()});
 $('clearBoard').addEventListener('click',()=>{if(!items.length)return;items=[];render();changed()});
 new ResizeObserver(()=>{if($('pBoard').classList.contains('on'))fitBoard()}).observe($('bwrap'));
 
@@ -1174,16 +1180,22 @@ async function newBoard(){
 function alert2(t){const s=$('bsay');s.hidden=false;s.textContent=t}
 async function openBoard(id){
   const{data,error}=await sb.from('boards').select('*').eq('id',id).single();if(error){alert2(error.message);return}
-  board=data;items=(data.data&&data.data.items)||[];view=(data.data&&data.data.view)||{x:0,y:0,z:1};boardMsgs=(data.data&&data.data.chat)||[];penAt=null;
+  board=data;items=(data.data&&data.data.items)||[];setPaper((data.data&&data.data.paper)||'kariert');view=(data.data&&data.data.view)||{x:0,y:0,z:1};boardMsgs=(data.data&&data.data.chat)||[];penAt=null;
   $('bsay').hidden=true;panel('pBoard',board.title);fitBoard();
 }
 async function saveBoard(){
   if(!board||!sb)return;
-  await sb.from('boards').update({title:board.title,data:{items,view,chat:boardMsgs.slice(-8).map(m=>({role:m.role,content:typeof m.content==='string'?m.content:''}))},updated_at:new Date().toISOString()}).eq('id',board.id);
+  await sb.from('boards').update({title:board.title,data:{items,view,paper,chat:boardMsgs.slice(-8).map(m=>({role:m.role,content:typeof m.content==='string'?m.content:''}))},updated_at:new Date().toISOString()}).eq('id',board.id);
 }
 $('renameBoard').addEventListener('click',()=>{if(!board)return;const f=$('rnField');f.value=board.title;$('rnBox').hidden=false;f.focus();f.select()});
 $('rnBox').addEventListener('submit',e=>{e.preventDefault();const v=$('rnField').value.trim();if(v&&board){board.title=v.slice(0,60);$('paneTitle').textContent=board.title;saveBoard()}$('rnBox').hidden=true});
 $('rnCancel').addEventListener('click',()=>$('rnBox').hidden=true);
+const PAPERS={kariert:'Kariert',liniert:'Liniert',punkte:'Punkte',blanko:'Blanko'};
+function setPaper(p,announce){
+  if(!PAPERS[p])return;paper=p;const bw=$('bwrap');for(const k in PAPERS)bw.classList.toggle('p-'+k,k===p&&k!=='kariert');
+  $('paperBtn').title='Papier: '+PAPERS[p];render();
+  if(announce){const t=document.createElement('div');t.className='ptoast';t.textContent='Lumo wechselt zu: '+PAPERS[p];bw.appendChild(t);setTimeout(()=>t.remove(),2200)}
+}
 function inkIn(x,y,w,h){
   x=Math.max(0,Math.floor(x));y=Math.max(0,Math.floor(y));w=Math.min(cv.width-x,Math.floor(w));h=Math.min(cv.height-y,Math.floor(h));
   if(w<8||h<8)return 1;const d=cx.getImageData(x,y,w,h).data;let ink=0,n=0;for(let i=3;i<d.length;i+=4*3){n++;if(d[i]>20)ink++}return ink/n;
@@ -1194,9 +1206,9 @@ function boardImage(){
   const w=Math.min(900,cv.width),h=Math.round(cv.height*w/cv.width),c=document.createElement('canvas');c.width=w;c.height=h;
   const g2=c.getContext('2d');g2.fillStyle='#fff';g2.fillRect(0,0,w,h);
   /* Kästchen mit ins Bild, damit Lumo Positionen besser abschätzen kann */
-  const k=w/cssW(),gs=24*view.z*k;g2.strokeStyle='#E3EBF7';g2.lineWidth=1;
-  for(let x=(-view.x*view.z*k)%gs;x<w;x+=gs){g2.beginPath();g2.moveTo(x,0);g2.lineTo(x,h);g2.stroke()}
-  for(let y=(-view.y*view.z*k)%gs;y<h;y+=gs){g2.beginPath();g2.moveTo(0,y);g2.lineTo(w,y);g2.stroke()}
+  const k=w/cssW(),gs=(paper==='liniert'?32:24)*view.z*k;g2.strokeStyle='#E3EBF7';g2.lineWidth=1;
+  if(paper==='kariert')for(let x=(-view.x*view.z*k)%gs;x<w;x+=gs){g2.beginPath();g2.moveTo(x,0);g2.lineTo(x,h);g2.stroke()}
+  if(paper==='kariert'||paper==='liniert')for(let y=(-view.y*view.z*k)%gs;y<h;y+=gs){g2.beginPath();g2.moveTo(0,y);g2.lineTo(w,y);g2.stroke()}
   g2.drawImage(cv,0,0,w,h);
   shot={w,h,view:{...view},cw:cssW(),ch:cssH()};
   return{data:c.toDataURL('image/jpeg',0.72).split(',')[1],w,h};
@@ -1235,7 +1247,8 @@ $('lookBtn').addEventListener('click',()=>{$('bask').value='Schau dir an, was ic
 
 /* Mini-Chat am Whiteboard: Lumo antwortet kurz, spricht und zeichnet mit */
 const BOARD_SYS=SYS+'\n'+[
-'WHITEBOARD: Du stehst am Whiteboard (kariertes Papier, 1 Kästchen = 24 Pixel im Bild) und bekommst ein Bild davon, was gerade darauf steht, auch was das Kind selbst gezeichnet oder geschrieben hat. Beziehe dich genau darauf.',
+'PAPIER: Wähle selbst das passende Papier zum Thema und schreibe dafür einmal [[PAPIER:kariert]], [[PAPIER:liniert]], [[PAPIER:punkte]] oder [[PAPIER:blanko]] in deine Antwort, aber nur wenn es gewechselt werden soll. Mathe, Geometrie, Koordinaten, Rechnen = kariert. Deutsch, Englisch, Sprachen, Texte, Schönschrift = liniert. Kunst, Bio-Skizzen, Mindmaps, freies Zeichnen = blanko. Sonst punkte.',
+'WHITEBOARD: Du stehst am Whiteboard (das aktuelle Papier ist im Bild zu sehen, 1 Kästchen = 24 Pixel) und bekommst ein Bild davon, was gerade darauf steht, auch was das Kind selbst gezeichnet oder geschrieben hat. Beziehe dich genau darauf.',
 'Antworte in höchstens 2 kurzen Sätzen (wird evtl. vorgelesen). Wenn eine Zeichnung hilft oder gewünscht ist, füge IMMER einen neuen ```svg``` Block hinzu, den du selbst mit deinem Stift zeichnest.',
 'ZWEI ARTEN ZU ZEICHNEN:',
 'A) NEUE ZEICHNUNG: <svg viewBox="0 0 400 300"> ... Lumo sucht selbst einen freien Platz.',
@@ -1257,7 +1270,7 @@ $('bform').addEventListener('submit',async e=>{
     const wantDraw=/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich|zeig mir|aufmal|auf\s*mal/i.test(t);
     const lastM=msgs[msgs.length-1];let utext=lastM.content;
     if(wantDraw)utext+='\n\n(Wichtig: Zeichne das jetzt als NEUE Zeichnung in einem ```svg``` Block, auch wenn schon etwas auf dem Whiteboard ist. Die alten Zeichnungen bleiben stehen, deine neue kommt darunter.)';
-    if(img)utext='[Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+utext;
+    if(img)utext='[Aktuelles Papier: '+PAPERS[paper]+'] [Whiteboard-Bild: '+img.w+' x '+img.h+' Pixel. Für Zeichnungen an einer bestimmten Stelle im Bild: <svg data-place="view" viewBox="0 0 '+img.w+' '+img.h+'">]\n'+utext;
     lastM.content=img?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img.data}},{type:'text',text:utext}]:utext;
     const a=await askClaude(msgs,BOARD_SYS,2500);
     const drew=!!extractSvg(a);
@@ -1266,6 +1279,7 @@ $('bform').addEventListener('submit',async e=>{
     if(/^WARNUNG: Lumo gibt keine/.test(a.trim())){say.textContent=a.trim();say.classList.add('warn');speak(a);bbusy=false;$('bsend').disabled=false;return}
     say.classList.remove('warn');
     if(/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(a.trim())){say.textContent=OFF_TXT;speak(OFF_TXT);bbusy=false;$('bsend').disabled=false;return}
+    const pm=a.match(/\[\[PAPIER:(kariert|liniert|punkte|blanko)\]\]/i);if(pm&&pm[1].toLowerCase()!==paper){setPaper(pm[1].toLowerCase(),true);changed()}
     const txt=stripCode(a);say.textContent=txt||'Schau mal aufs Whiteboard!';
     speak(txt);
     const sv=extractSvg(a);if(sv){const ok=svgSafe(sv);if(ok)lumoDraw(ok);else say.textContent=(txt?txt+' ':'')+'(Die Zeichnung war kaputt. Frag nochmal!)'}
