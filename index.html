@@ -2317,7 +2317,7 @@ $('vpPlay').addEventListener('click',()=>{if(vpS.i>=LUMO_VIDEOS[vpS.k].scenes.le
 $('vpPrev').addEventListener('click',()=>vpGo(vpS.i-1,true));$('vpNext').addEventListener('click',()=>vpGo(vpS.i+1,true));
 $('vpSnd').addEventListener('click',()=>{vpS.snd=!vpS.snd;try{localStorage.setItem('lumo-vsnd',vpS.snd?'1':'0')}catch(e){}if(!vpS.snd)stopSpeak();vpBtns()});
 document.addEventListener('keydown',e=>{if($('vp').hidden)return;if(e.key==='Escape')closeVideo();else if(e.key==='ArrowRight')vpGo(vpS.i+1,true);else if(e.key==='ArrowLeft')vpGo(vpS.i-1,true);else if(e.key===' '){e.preventDefault();$('vpPlay').click()}});
-const FAECHER=['Mathe','Deutsch','Englisch','Physik'];let vFach='Mathe';
+const FAECHER=['Mathe','Deutsch','Englisch','Biologie','Physik'];let vFach='Mathe';
 function openVideos(){panel('pVideos','Lernvideos');const T=$('vTabs');T.textContent='';
   for(const f of FAECHER){const b=document.createElement('button');b.type='button';b.textContent=f;b.setAttribute('aria-pressed',f===vFach);b.addEventListener('click',()=>{vFach=f;openVideos()});T.appendChild(b)}
   const G2=$('vGrid');G2.textContent='';const list=Object.keys(LUMO_VIDEOS).filter(k=>LUMO_VIDEOS[k].fach===vFach);
