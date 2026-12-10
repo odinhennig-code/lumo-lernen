@@ -371,6 +371,114 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
 .trhead{display:flex;align-items:center;gap:8px}.trhead b{font-size:18px}.trsp{flex:1}.trhead .btn{width:auto;height:40px;padding:0 16px;font-size:15px;margin:0}
 .trhint{margin:0;font-size:13px;color:#6A7BA6}
 .trcard textarea{flex:1;border:1px solid #E6EDF7;border-radius:12px;padding:12px;font:500 12px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--navy);resize:none;white-space:pre-wrap}
+
+/* Lernen: Übersicht, Karteikarten, Lernpläne, Testklassenarbeit */
+.form1{flex:1;overflow-y:auto;padding:20px 18px 28px;display:flex;flex-direction:column;gap:14px;width:100%;max-width:680px;margin:0 auto}
+.form1 img,.chips img,.exhead img,.sbtns img,.lcard img{filter:brightness(0) saturate(100%) invert(10%) sepia(37%) saturate(2800%) hue-rotate(212deg)}
+.htiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.htile{border:0;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line,#E6EDF7),0 6px 18px rgba(11,26,58,.05);padding:18px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;color:var(--navy);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.htile:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #D6E3F6,0 10px 24px rgba(11,26,58,.08)}
+.htile img{width:30px;height:30px;padding:8px;box-sizing:content-box;background:var(--sky);border-radius:14px;margin-bottom:4px}
+.htile b{font:900 17px 'Nunito',sans-serif}.htile small{font:700 13px 'Nunito',sans-serif;color:#6A7BA6}
+.hh{margin:10px 0 0;font:900 15px 'Nunito',sans-serif;color:#6A7BA6;text-transform:uppercase;letter-spacing:.06em}
+.llist{display:flex;flex-direction:column;gap:10px}
+.lcard{border:0;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line,#E6EDF7);padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:left;color:var(--navy);width:100%;font-family:'Nunito',sans-serif;cursor:pointer}
+.lcard .lt{flex:1;min-width:0}.lcard b{display:block;font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lcard small{color:#6A7BA6;font-weight:700;font-size:13px}
+.lcard img{width:22px;height:22px;flex:none}
+.note{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:900 20px 'Nunito',sans-serif;color:#fff;flex:none}
+.n1,.n2{background:#2BB673}.n3{background:#3D7BF7}.n4{background:#E8A400}.n5,.n6{background:#E5484D}
+.lempty{color:#6A7BA6;font-weight:700;font-size:15px;padding:6px 2px}
+.lhead{display:flex;gap:14px;align-items:flex-start}.lhead img{width:34px;height:34px;padding:10px;box-sizing:content-box;background:var(--sky);border-radius:16px;flex:none}
+.lhead h2{margin:2px 0 4px;font:900 22px 'Nunito',sans-serif}.lhead p{margin:0;color:#4E5F8A;font-weight:600;font-size:15px;line-height:1.45}
+.flabel{font-weight:800;font-size:14px;margin-bottom:-6px}
+.lvl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lvl button{border:0;border-radius:16px;background:var(--sky);padding:14px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;color:var(--navy);text-align:left;font-family:'Nunito',sans-serif;cursor:pointer}
+.lvl b{font-weight:900;font-size:16px}.lvl span{font-weight:800;font-size:14px}.lvl small{font-weight:700;font-size:12px;color:#6A7BA6}
+.lvl button[aria-pressed=true]{background:var(--navy);color:#fff}.lvl button[aria-pressed=true] small{color:var(--sky2)}
+.newrow{display:flex;gap:8px}.newrow input{flex:1;min-width:0;height:50px;border-radius:14px;border:1.5px solid var(--sky2);padding:0 14px;font:700 16px 'Nunito',sans-serif;color:var(--navy)}
+.newrow .btn{width:auto;flex:none;padding:0 18px;height:50px;font-size:15px}
+.btn.busy{opacity:.7;pointer-events:none}
+.center{text-align:center}
+/* Plan */
+.plan{background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line,#E6EDF7);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.plan .ph{display:flex;align-items:center;gap:10px}.plan .ph b{flex:1;font:900 17px 'Nunito',sans-serif}
+.plan .pp{height:8px;border-radius:99px;background:var(--sky);overflow:hidden}.plan .pp i{display:block;height:100%;background:#2BB673;border-radius:99px;transition:width .4s}
+.plan label{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:15px;cursor:pointer;padding:4px 0}
+.plan input{width:20px;height:20px;accent-color:#2BB673;flex:none;margin-top:1px}
+.plan label.dn span{text-decoration:line-through;color:#8FA0C2}
+.plan .pa{display:flex;gap:8px;flex-wrap:wrap}.plan .pa .btn{height:40px;font-size:14px;width:auto;padding:0 14px;flex:1 1 auto}
+.plancard{margin-top:10px;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 0 0 1px #DCE6F5}
+.plancard b{display:flex;gap:6px;align-items:center;font-size:14px}.plancard ol{margin:6px 0 4px;padding-left:20px;font-size:14px}
+.plancard button{border:0;background:none;color:var(--blue);font:800 14px 'Nunito',sans-serif;padding:0;cursor:pointer}
+/* Chips unter Lumos Antwort */
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-self:flex-start;max-width:min(92%,660px);margin-top:-4px;animation:rise .35s .1s both}
+.chip{border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #DCE6F5;padding:6px 12px 6px 9px;display:flex;align-items:center;gap:6px;font:800 13px 'Nunito',sans-serif;color:var(--navy);cursor:pointer;white-space:nowrap}
+.chip:hover{background:#F3F7FD}.chip img{width:16px;height:16px}
+.ages{display:flex;align-items:center;border-radius:999px;box-shadow:0 0 0 1px #DCE6F5;background:#fff;overflow:hidden;font:800 13px 'Nunito',sans-serif}
+.ages span{padding:0 6px 0 11px;color:#6A7BA6}.ages button{border:0;background:none;padding:6px 9px;font:900 13px 'Nunito',sans-serif;color:var(--navy);cursor:pointer;border-left:1px solid #E6EDF7}.ages button:hover{background:#F3F7FD}
+.b.a.wide{max-width:min(94%,700px)}
+.b.a h4{margin:12px 0 4px;font:900 16px 'Nunito',sans-serif;color:var(--navy)}.b.a h4:first-child{margin-top:0}
+/* Karteikarten lernen */
+.study{flex:1;display:flex;flex-direction:column;padding:12px 18px 22px;gap:14px;min-height:0;max-width:640px;width:100%;margin:0 auto}
+.study[hidden]{display:none}
+.shead{display:flex;align-items:center;gap:8px}.shead b{flex:1;font:900 17px 'Nunito',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scount{font:800 14px 'Nunito',sans-serif;color:#6A7BA6}
+.sbar2{height:6px;background:var(--sky);border-radius:99px;overflow:hidden}.sbar2 i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.fwrap{flex:1;min-height:220px;perspective:1200px;display:flex}
+.fcard{flex:1;position:relative;border:0;background:none;padding:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1);cursor:pointer;font-family:'Nunito',sans-serif}
+.fcard.flip{transform:rotateY(180deg)}
+.fside{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font-weight:800;font-size:22px;line-height:1.35;color:var(--navy);background:#fff;box-shadow:0 0 0 1px #DCE6F5,0 14px 34px rgba(11,26,58,.08)}
+.fside small{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#6A7BA6}
+.fb{transform:rotateY(180deg);background:#F2FBF6;box-shadow:0 0 0 1.5px #BFE8D2,0 14px 34px rgba(11,26,58,.08)}
+.sbtns{display:flex;gap:10px}.sbtns .btn{flex:1;height:52px}.sbtns .btn.main{background:#2BB673}.sbtns .btn.main img{filter:brightness(0) invert(1)}
+.sbtns.off{visibility:hidden}
+.sdone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.sdone b{font:900 26px 'Nunito',sans-serif}.sdone p{margin:0;color:#4E5F8A;font-weight:700}
+/* Testklassenarbeit: die ganze App verwandelt sich */
+#exam{background:#F6F3EA;justify-content:flex-start;container-type:inline-size}
+@container (max-width:520px){.exbl{display:none}.exbadge{padding:6px}.exhead{gap:8px;padding:10px}}
+.exhead{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0B1A3A;color:#fff;border-bottom:4px solid #E5484D;flex:none}
+.exbadge{display:flex;align-items:center;gap:6px;background:#E5484D;border-radius:999px;padding:5px 11px 5px 8px;font:900 12px 'Nunito',sans-serif;text-transform:uppercase;letter-spacing:.06em;flex:none}
+.exhead img{filter:brightness(0) invert(1)!important}
+.exttl{flex:1;min-width:0;font:800 15px 'Nunito',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.extime{display:flex;align-items:center;gap:5px;font:900 16px 'Nunito',sans-serif;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);padding:5px 10px;border-radius:10px;flex:none}
+.extime.low{background:#E5484D;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.exquit{border:0;background:transparent;color:#C9D6F0;font:800 13px 'Nunito',sans-serif;padding:6px 4px;cursor:pointer;flex:none}
+.exbody{flex:1;width:100%;overflow-y:auto;padding:18px 14px 28px}
+.sheet{max-width:720px;margin:0 auto;background:#fff;border-radius:6px;box-shadow:0 1px 0 #E8E2D2,0 12px 36px rgba(60,50,20,.1);padding:22px 22px 26px 46px;position:relative;background-image:linear-gradient(90deg,transparent 30px,#F3B5B7 30px,#F3B5B7 32px,transparent 32px)}
+.sheet h1{margin:0 0 4px;font:900 22px 'Nunito',sans-serif;color:#0B1A3A}
+.shmeta{display:flex;flex-wrap:wrap;gap:6px 18px;font:700 13px 'Nunito',sans-serif;color:#6A7BA6;padding-bottom:12px;border-bottom:1.5px solid #EEE8DA;margin-bottom:6px}
+.task{padding:16px 0;border-bottom:1.5px dashed #EEE8DA}.task:last-child{border-bottom:0}
+.tq{display:flex;gap:10px;font:800 16px/1.45 'Nunito',sans-serif;color:#0B1A3A}.tq .tn{flex:none;width:26px;height:26px;border-radius:8px;background:#0B1A3A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.tq .tp{margin-left:auto;flex:none;font-size:12px;color:#8A93A8;font-weight:800;padding-top:3px}
+.task textarea{margin-top:10px;width:100%;min-height:76px;border:1.5px solid #E6E0D0;border-radius:12px;padding:10px 12px;font:600 16px/32px 'Nunito',sans-serif;color:#0E1E4A;resize:vertical;background:#fff linear-gradient(transparent 31px,#EEF3FB 31px) 0 9px/100% 32px;box-sizing:border-box}
+.task textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{border:0;border-radius:12px;background:#F7F4EC;padding:11px 14px;text-align:left;font:700 15px 'Nunito',sans-serif;color:#0B1A3A;cursor:pointer;display:flex;gap:10px;align-items:center}
+.opts button i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px #B8B09A;flex:none}
+.opts button[aria-pressed=true]{background:#E8F0FF;box-shadow:0 0 0 2px var(--blue)}.opts button[aria-pressed=true] i{box-shadow:inset 0 0 0 6px var(--blue)}
+.exfoot{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E8E2D2;flex:none}
+.exfoot span{flex:1;font:800 14px 'Nunito',sans-serif;color:#6A7BA6}.exfoot .btn{width:auto;padding:0 26px;height:48px}
+.exfoot .btn.warn{background:#E5484D}
+.exload{display:flex;flex-direction:column;align-items:center;gap:14px;padding:60px 10px;text-align:center;font:800 17px 'Nunito',sans-serif;color:#0B1A3A}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid #E6E0D0;border-top-color:#0B1A3A;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grade{display:flex;align-items:center;gap:18px;padding:6px 0 16px;border-bottom:1.5px solid #EEE8DA}
+.gnote{width:84px;height:84px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:900 40px/1 'Nunito',sans-serif;flex:none;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.gnote small{font-size:11px;font-weight:800;opacity:.9;margin-top:2px}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.grade b{font:900 20px 'Nunito',sans-serif;color:#0B1A3A;display:block}.grade p{margin:4px 0 0;font-weight:700;color:#4E5F8A}
+.task.r-ja{box-shadow:inset 4px 0 0 #2BB673;padding-left:12px}.task.r-teilweise{box-shadow:inset 4px 0 0 #E8A400;padding-left:12px}.task.r-nein{box-shadow:inset 4px 0 0 #E5484D;padding-left:12px}
+.ans{margin-top:8px;font:600 15px 'Nunito',sans-serif;color:#4E5F8A;white-space:pre-wrap}.ans em{font-style:normal;font-weight:800;color:#0B1A3A}
+.fb2{margin-top:8px;background:#F7F4EC;border-radius:12px;padding:10px 12px;font:700 14px/1.45 'Nunito',sans-serif;color:#0B1A3A}.fb2 .sol{display:block;margin-top:4px;color:#1E8C57}
+.tipbox{margin-top:16px;background:#EEF6FF;border-radius:14px;padding:12px 14px;font:700 15px/1.45 'Nunito',sans-serif;color:#0B1A3A}
+.rbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.rbtns .btn{flex:1 1 180px;height:50px;font-size:15px}
+.wipe{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;pointer-events:all;overflow:hidden}
+.wipe[hidden]{display:none}
+.wipe .wc{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#0B1A3A;animation:wgrow 1.9s cubic-bezier(.7,0,.2,1) both}
+.wipe .wt{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-align:center;padding:24px;animation:wtext 1.9s both}
+.wipe .wt b{font:900 30px 'Nunito',sans-serif;border-bottom:4px solid #E5484D;padding-bottom:4px}.wipe .wt span{font:700 16px 'Nunito',sans-serif;color:#C9D6F0}
+@keyframes wgrow{0%{transform:scale(0)}35%,70%{transform:scale(60)}100%{transform:scale(60);opacity:0}}
+@keyframes wtext{0%,25%{opacity:0;transform:translateY(14px)}38%,68%{opacity:1;transform:none}85%,100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -453,6 +561,12 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
               <div class="obnav"><button type="button" class="btn google" id="obBack">Zurück</button><button type="button" class="btn main" id="obNext" hidden>Los geht's</button></div>
             </div>
           </section>
+          <section class="view" id="exam">
+            <header class="exhead"><span class="exbadge"><img src="https://img.icons8.com/fluency-systems-regular/96/exam.png" alt="" width="18" height="18"><span class="exbl">Testklassenarbeit</span></span><div class="exttl" id="exTitle"></div><span class="extime" id="exTime"><img src="https://img.icons8.com/fluency-systems-regular/96/stopwatch.png" alt="" width="18" height="18"><span id="exClock">30:00</span></span><button class="exquit" id="exQuit" type="button">Abbrechen</button></header>
+            <div class="exbody" id="exBody"></div>
+            <footer class="exfoot" id="exFoot"><span id="exProg"></span><button class="btn main" id="exSubmit" type="button">Abgeben</button></footer>
+          </section>
+          <div class="wipe" id="wipe" hidden><div class="wc"></div><div class="wt"><b id="wipeT">Testklassenarbeit</b><span id="wipeS">Du bist jetzt in der Testklassenarbeit. Viel Erfolg!</span></div></div>
           <section class="view" id="main">
             <aside class="drawer" id="drawer" aria-label="Menü">
               <div class="dhead"><div class="logo mini" aria-label="Lumo"><div class="word">lum<span class="o"></span></div></div><button class="ib" id="closeDrawer" aria-label="Menü schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -530,7 +644,47 @@ body.solo .view{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(sa
                 </div>
               </div>
               <div class="panel" id="pBoards"><div class="blist" id="boardList"></div></div>
-              <div class="panel" id="pMore"><div class="empty"><p>Hier ist noch nichts.</p></div></div>
+              <div class="panel" id="pMore"><div class="form1">
+                <div class="htiles">
+                  <button class="htile" id="hTest"><img src="https://img.icons8.com/fluency-systems-regular/96/exam.png" alt="" width="30" height="30"><b>Testklassenarbeit</b><small>Probe-Arbeit mit Note</small></button>
+                  <button class="htile" id="hCards"><img src="https://img.icons8.com/fluency-systems-regular/96/note.png" alt="" width="30" height="30"><b>Karteikarten</b><small>Lumo fragt dich ab</small></button>
+                  <button class="htile" id="hPlans"><img src="https://img.icons8.com/fluency-systems-regular/96/todo-list.png" alt="" width="30" height="30"><b>Lernpläne</b><small>Schritt für Schritt</small></button>
+                </div>
+                <h3 class="hh">Zuletzt</h3>
+                <div class="llist" id="hList"></div>
+              </div></div>
+              <div class="panel" id="pTest"><div class="form1">
+                <div class="lhead"><img src="https://img.icons8.com/fluency-systems-regular/96/exam.png" alt="" width="34" height="34"><div><h2>Testklassenarbeit</h2><p>Lumo stellt dir eine Probe-Arbeit wie in der Schule: mit Zeit, ohne Hilfe und am Ende mit Note.</p></div></div>
+                <label class="field"><span>Thema</span><input id="tTopic" autocomplete="off" placeholder="z. B. Brüche addieren"></label>
+                <p class="hint" id="tCtxHint" hidden>Leer lassen, dann nimmt Lumo das Thema aus deinem Chat.</p>
+                <span class="flabel">Stufe</span>
+                <div class="lvl" id="tLvl">
+                  <button type="button" data-l="1"><b>Stufe 1</b><span>Aufwärmen</span><small>5 Aufgaben · 15 Min</small></button>
+                  <button type="button" data-l="2" aria-pressed="true"><b>Stufe 2</b><span>Klassenarbeit</span><small>6 Aufgaben · 30 Min</small></button>
+                  <button type="button" data-l="3"><b>Stufe 3</b><span>Profi</span><small>7 Aufgaben · 45 Min</small></button>
+                </div>
+                <p class="msg bad" id="tMsg" role="alert"></p>
+                <button class="btn main" id="tStart" type="button">Arbeit starten</button>
+              </div></div>
+              <div class="panel" id="pCards"><div class="form1" id="cHome">
+                <div class="lhead"><img src="https://img.icons8.com/fluency-systems-regular/96/note.png" alt="" width="34" height="34"><div><h2>Karteikarten</h2><p>Lumo macht dir Karteikarten mit Fragen und fragt dich ab, bis du alles weißt.</p></div></div>
+                <div class="newrow"><input id="cTopic" autocomplete="off" placeholder="Thema, z. B. Englisch Vokabeln Tiere"><button class="btn main" id="cNew" type="button">Erstellen</button></div>
+                <p class="msg bad" id="cMsg" role="alert"></p>
+                <div class="llist" id="deckList"></div>
+              </div>
+              <div class="study" id="study" hidden>
+                <div class="shead"><button class="tb" id="sClose" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><b id="sTitle"></b><span class="scount" id="sCount"></span></div>
+                <div class="sbar2"><i id="sProg"></i></div>
+                <div class="fwrap"><button class="fcard" id="fcard" type="button"><span class="fside ff"><small>Frage</small><span id="fFront"></span></span><span class="fside fb"><small>Antwort</small><span id="fBack"></span></span></button></div>
+                <div class="sbtns" id="sBtns"><button class="btn soft" id="sAgain" type="button"><img src="https://img.icons8.com/fluency-systems-regular/96/repeat.png" alt="" width="20" height="20">Nochmal</button><button class="btn main" id="sKnow" type="button"><img src="https://img.icons8.com/fluency-systems-regular/96/checked.png" alt="" width="20" height="20">Gewusst</button></div>
+                <p class="hint center" id="sHint">Überleg dir die Antwort, dann tipp auf die Karte.</p>
+              </div></div>
+              <div class="panel" id="pPlans"><div class="form1">
+                <div class="lhead"><img src="https://img.icons8.com/fluency-systems-regular/96/todo-list.png" alt="" width="34" height="34"><div><h2>Lernpläne</h2><p>Lumo legt dir kleine Lernpläne an, wenn du ein neues Thema anfängst. Hake ab, was du geschafft hast.</p></div></div>
+                <div class="newrow"><input id="pTopic" autocomplete="off" placeholder="Neuer Lernplan, z. B. Satzglieder"><button class="btn main" id="pNew" type="button">Erstellen</button></div>
+                <p class="msg bad" id="pMsg" role="alert"></p>
+                <div class="llist" id="planList"></div>
+              </div></div>
             </div>
           </section>
           <section class="view" id="settings">
@@ -651,7 +805,7 @@ const ro=new ResizeObserver(layout);ro.observe(stage);
 window.addEventListener('resize',layout);
 
 /* ---------- App-Ablauf ---------- */
-const views=['splash','signup','loading','done','onboard','main','settings'];
+const views=['splash','signup','loading','done','onboard','main','settings','exam'];
 function show(v){for(const id of views)$(id).classList.toggle('on',id===v)}
 let timers=[],raf=0;
 const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
@@ -948,6 +1102,8 @@ const SYS=['Du bist Lumo, ein freundlicher Lernhelfer für Schülerinnen und Sch
 'ROLLE: Du bist ein geduldiger Lehrer und ein Coach zugleich: ruhig, freundlich und klar. Du lässt das Kind möglichst selbst draufkommen: Stelle eine gute Leitfrage oder gib einen kleinen Tipp, statt sofort die Lösung zu verraten. Wenn das Kind feststeckt oder ausdrücklich nach der Lösung fragt, erkläre den Weg Schritt für Schritt. Lobe echte Fortschritte konkret (nicht übertrieben). Fehler sind okay: zeige freundlich, wo es hakt.',
 'STIL: Sehr kurz und übersichtlich. HÖCHSTENS 60 WÖRTER pro Antwort (ohne Zeichnung). Lieber eine kurze Liste mit "- " als lange Absätze. Begrüßung nur ein kurzer Satz. Einfache Wörter, passend zum Alter. Keine langen Einleitungen, keine Wiederholungen. Erkläre Schritt für Schritt und stelle am Ende höchstens eine kurze Rückfrage, damit das Kind mitdenkt. Löse Hausaufgaben nicht einfach komplett, sondern hilf beim Lösen.',
 'FORMAT: Kein Markdown außer "- " für Listen und **fett** für ein wichtiges Wort.',
+'LERNPLAN: Wenn das Kind mit einem NEUEN Lernthema anfängt (z. B. "Ich will Brüche lernen" oder "Wir schreiben bald eine Arbeit über …"), hänge ganz am Ende einmal an: [[PLAN:Thema|Schritt 1|Schritt 2|Schritt 3|Schritt 4]] mit 3 bis 6 kurzen Lernschritten. Nur bei einem neuen Thema, nicht bei jeder Nachricht.',
+'KNÖPFE: Unter deinen Antworten hat das Kind Knöpfe für: ganzes Thema erklären, Erklärung wie für 5/10/20 Jahre, Karteikarten und Testklassenarbeit. Schlage sie kurz vor, wenn es passt (z. B. nach dem Üben: "Willst du eine Testklassenarbeit probieren?").',
 'ZEICHNEN: Wenn jemand dich bittet, etwas zu zeichnen, zu malen, zu skizzieren oder zu veranschaulichen (oder eine Zeichnung beim Erklären wirklich hilft), dann zeichne es als SVG. Schreibe erst einen kurzen Satz, dann genau einen Block: ```svg ... ```. Regeln für das SVG: viewBox="0 0 400 300", keine width/height, weißer Hintergrund, klare Formen, kräftige Farben (Dunkelblau #0E1E4A, Blau #3D7BF7, Gelb #FFC23D, Grün #2BB673, Rot #E5484D), Beschriftungen mit font-family="Nunito, Arial" und font-size mindestens 16. Kein Script, keine Bilder von außen, keine Links. Aufbau wie ein guter Lehrer an der Tafel: ganz oben eine kurze Überschrift (font-size 26), darunter die Zeichnung mit Abstand zum Rand; wichtige Teile mit einem Rahmen (rect mit rx=12, nur stroke, kein fill) eingrenzen; Beschriftungen mit kleinen Pfeilen (line) an die Teile führen; Formen lieber mit Linien (stroke) als mit großen Flächen. Nichts darf sich überlappen. Halte die Zeichnung einfach (höchstens 30 Elemente) und schließe sie immer mit </svg> und ``` ab.'].join('\n');
 
 const DRAW_GUIDE='\n'+['PROFI-ZEICHNUNG wie in einem guten Schulbuch (diese Regeln gehen den anderen Zeichenregeln vor):',
@@ -978,11 +1134,11 @@ function drawer(o){$('drawer').classList.toggle('open',o);$('scrim').classList.t
 $('openDrawer').addEventListener('click',()=>drawer(true));
 $('closeDrawer').addEventListener('click',()=>drawer(false));
 $('scrim').addEventListener('click',()=>drawer(false));
-function panel(id,title){for(const p of['pChat','pBoard','pBoards','pMore'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
-  $('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goMore').setAttribute('aria-current',id==='pMore');
+function panel(id,title){for(const p of['pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
+  $('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goMore').setAttribute('aria-current',['pMore','pTest','pCards','pPlans'].includes(id));
   if(id==='pBoard')setTimeout(fitBoard,30);renderList();drawer(false)}
 $('goBoard').addEventListener('click',()=>{panel('pBoards','Whiteboards');listBoards()});
-$('goMore').addEventListener('click',()=>panel('pMore','Weitere Optionen'));
+$('goMore').addEventListener('click',openHub);
 $('newChat').addEventListener('click',()=>{chat=null;renderMsgs();panel('pChat','Neuer Chat');$('ask').focus()});
 function renderList(){
   const L=$('chatList');L.textContent='';
@@ -1010,6 +1166,8 @@ function bubble(role,text,cls){
   if(role!=='user'&&!cls&&/\[\[SICHERHEIT\]\]|^WARNUNG: Lumo gibt keine/.test(text.trim())){d.classList.add('warn');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';const w=document.createElement('div');const h=document.createElement('b');h.textContent='Warnung';const p1=document.createElement('span');p1.textContent=text.replace(/^WARNUNG:\s*/,'').replace('[[SICHERHEIT]]','Lumo gibt keine geheimen oder sensiblen Daten heraus.');w.append(h,p1);d.appendChild(w)}
   else if(role!=='user'&&!cls&&/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(text.trim())){d.classList.add('off');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';const sp=document.createElement('span');sp.textContent=OFF_TXT;d.appendChild(sp)}
   else if(role==='user'||cls){d.textContent=text}else{
+    let plan=null;const pmt=text.match(/\[\[PLAN:([^\]]+)\]\]/);if(pmt){plan=pmt[1].split('|').map(x=>x.trim()).filter(Boolean);text=text.replace(pmt[0],'').trim()}
+    if(/(^|\n)## /.test(text))d.classList.add('wide');
     const norm=text.replace(/```svg\s*/gi,'').replace(/```\w*/g,'').replace(/<svg(?![\s\S]*<\/svg>)[\s\S]*$/i,'');
     const segs=norm.split(/(<svg[\s\S]*?<\/svg>)/i);
     segs.forEach((seg,i)=>{
@@ -1022,14 +1180,16 @@ function bubble(role,text,cls){
       for(const ln of lines){
         if(/^\s*[-•]\s+/.test(ln)){if(!ul){ul=document.createElement('ul');d.appendChild(ul)}const li=document.createElement('li');inlineFmt(li,ln.replace(/^\s*[-•]\s+/,''));ul.appendChild(li);continue}
         ul=null;if(!ln.trim()){continue}
+        if(/^#{2,4}\s+/.test(ln)){const h=document.createElement('h4');inlineFmt(h,ln.replace(/^#+\s+/,''));d.appendChild(h);continue}
         const p=document.createElement('p');inlineFmt(p,ln);d.appendChild(p)}
     });
+    if(plan&&plan.length>1){const pc=document.createElement('div');pc.className='plancard';const h=document.createElement('b');h.innerHTML='<img src="https://img.icons8.com/fluency-systems-regular/96/todo-list.png" alt="" width="16" height="16">';h.append('Lernplan: '+plan[0]);const ol=document.createElement('ol');for(const st of plan.slice(1)){const li=document.createElement('li');li.textContent=st;ol.appendChild(li)}const ob=document.createElement('button');ob.type='button';ob.textContent='Zu meinen Lernplänen →';ob.addEventListener('click',openPlans);pc.append(h,ol,ob);d.appendChild(pc)}
   }
   $('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
 function renderMsgs(){
   const M=$('msgs');M.textContent='';
   if(!chat||!chat.msgs.length){M.innerHTML='<div class="hi"><div class="logo"><div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div></div>Was möchtest du heute lernen?</div>';return}
-  for(const m of chat.msgs)bubble(m.role,m.content);
+  for(const m of chat.msgs)bubble(m.role,m.content);chips();
 }
 function startMain(user){
   uid=user&&user.id?user.id:'gast';$('devGroup').hidden=true;checkAdmin(uid);chat=null;renderMsgs();loadChats();panel('pChat','Chat');show('main');
@@ -1037,20 +1197,24 @@ function startMain(user){
 const ta=$('ask');
 ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px'});
 ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('composer').requestSubmit()}});
-$('composer').addEventListener('submit',async e=>{
-  e.preventDefault();const t=ta.value.trim();if(!t||busy)return;
+$('composer').addEventListener('submit',e=>{e.preventDefault();const t=ta.value.trim();if(!t||busy)return;ta.value='';ta.style.height='auto';sendChat(t)});
+async function sendChat(t,o={}){
+  if(busy)return;
   if(!chat){chat={id:null,title:t.slice(0,40),msgs:[]};chats.unshift(chat);$('msgs').textContent='';}
-  chat.msgs.push({role:'user',content:t});bubble('user',t);ta.value='';ta.style.height='auto';renderList();$('paneTitle').textContent=chat.title;
+  document.querySelectorAll('.chips').forEach(x=>x.remove());
+  chat.msgs.push({role:'user',content:t});bubble('user',t);renderList();$('paneTitle').textContent=chat.title;
   busy=true;$('sendBtn').disabled=true;
   const c=chat;await saveChat(c);
   const dots=document.createElement('div');dots.className='b a dots';dots.innerHTML='<i></i><i></i><i></i>';$('msgs').appendChild(dots);$('msgs').scrollTop=1e9;
   try{
-    const want=/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich/i.test(t);
-    const a=(await askClaude(context(c.msgs),want?SYS+DRAW_GUIDE:SYS,want?4000:1000,want))||'Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!';
-    dots.remove();c.msgs.push({role:'assistant',content:a,meta:{...lastMeta,t:Date.now()}});if(chat===c)bubble('assistant',a);await saveChat(c);
+    const want=!o.sys&&/zeichn|mal |male|malen|skizz|bild|grafik|diagramm|veranschaulich/i.test(t);
+    const sys=o.sys?SYS+o.sys:want?SYS+DRAW_GUIDE:SYS;
+    const a=(await askClaude(context(c.msgs),sys,o.max||(want?4000:1000),want))||'Hmm, da ist mir gerade nichts eingefallen. Frag mich bitte nochmal!';
+    dots.remove();c.msgs.push({role:'assistant',content:a,meta:{...lastMeta,t:Date.now()}});if(chat===c){bubble('assistant',a);chips()}await saveChat(c);
+    const pm=a.match(/\[\[PLAN:([^\]]+)\]\]/);if(pm)makePlan(pm[1].split('|').map(x=>x.trim()).filter(Boolean),c);
   }catch(err){dots.remove();if(chat===c)bubble('assistant',err.message,'err')}
   busy=false;$('sendBtn').disabled=false;
-});
+}
 /* ================= Whiteboard: unendliche Tafel (verschieben, zoomen, Stift mit Druck) ================= */
 const cv=$('board'),cx=cv.getContext('2d'),R=2;
 let paper='kariert',view={x:0,y:0,z:1},items=[],tool='pen',pen='#0E1E4A',wi=1,hist=[],fut=[],board=null,boards=[],saveT=0;
@@ -1397,6 +1561,183 @@ $('bform').addEventListener('submit',async e=>{
   bbusy=false;$('bsend').disabled=false;
 });
 
+
+/* ================= Lernen: Chips, Lernpläne, Karteikarten, Testklassenarbeit ================= */
+const IC8=n=>'<img src="https://img.icons8.com/fluency-systems-regular/96/'+n+'.png" alt="" width="16" height="16">';
+const OVERVIEW='\nAUSNAHME FÜR DIESE ANTWORT (geht der Längenregel vor): Erkläre das GANZE aktuelle Thema als große, gut gegliederte Übersicht mit bis zu 350 Wörtern. Überschriften als eigene Zeile mit "## ", darunter kurze Stichpunkte mit "- ", wichtige Fachbegriffe **fett**, auch kleine Sachen ganz einfach erklärt, mindestens ein Beispiel, am Ende "## Merke" mit 2 bis 3 Merksätzen. Keine Zeichnung, keine Rückfrage.';
+const AGE=n=>'\nAUSNAHME FÜR DIESE ANTWORT (geht dem Profil des Kindes vor): Erkläre das aktuelle Thema nochmal genau so, als wäre das Kind '+n+' Jahre alt. '+(n<=5?'Ganz einfache, kurze Wörter, ein Vergleich aus dem Alltag oder mit Spielzeug/Tieren, keine Fachwörter.':n<=10?'Einfache Sprache wie in der Grundschule, ein anschauliches Beispiel, höchstens ein Fachwort, das du erklärst.':'Wie für einen Erwachsenen: fachlich genau, mit den richtigen Fachbegriffen und Zusammenhängen.')+' Höchstens 120 Wörter.';
+function chips(){
+  document.querySelectorAll('.chips').forEach(x=>x.remove());
+  if(!chat||!chat.msgs.length)return;const last=chat.msgs[chat.msgs.length-1];
+  if(last.role!=='assistant'||/^(WARNUNG: Lumo gibt keine|Das ist kein (Thema zur Schule|Schulthema))/.test(last.content.trim())||last.content.includes('[[KEIN_SCHULTHEMA]]'))return;
+  const w=document.createElement('div');w.className='chips';
+  const mk=(icon,label,fn)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=IC8(icon);b.append(label);b.addEventListener('click',fn);w.appendChild(b)};
+  mk('literature','Ganzes Thema erklären',()=>sendChat('Erklär mir bitte das ganze Thema.',{sys:OVERVIEW,max:2200}));
+  const ag=document.createElement('div');ag.className='ages';const sp=document.createElement('span');sp.textContent='Erklär’s wie für';ag.appendChild(sp);
+  for(const n of[5,10,20]){const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-label','Wie für '+n+'-Jährige');b.addEventListener('click',()=>sendChat('Erklär mir das nochmal, als wäre ich '+n+' Jahre alt.',{sys:AGE(n),max:900}));ag.appendChild(b)}
+  w.appendChild(ag);
+  mk('note','Karteikarten',()=>cardsFromChat());
+  mk('exam','Testklassenarbeit',()=>openTest(true));
+  $('msgs').appendChild(w);$('msgs').scrollTop=1e9;
+}
+function ctxPlus(msgs,text){const c=context(msgs);if(c.length&&c[c.length-1].role==='user')c[c.length-1].content+='\n\n'+text;else c.push({role:'user',content:text});return c}
+function pj(a){const t=a.trim();if(/^(Das ist kein|WARNUNG)/.test(t))throw new Error(t);const i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<i)throw new Error('Lumo hat keine richtige Antwort geschickt. Versuch es bitte nochmal.');
+  try{return JSON.parse(t.slice(i,j+1))}catch(e){throw new Error('Lumos Antwort war unvollständig. Versuch es bitte nochmal.')}}
+const JSON_ONLY=' Antworte NUR mit gültigem JSON, ohne Text davor oder danach und ohne ```. Benutze in Texten keine doppelten Anführungszeichen, sondern einfache.';
+async function learnList(kind){if(!sb)return[];let q=sb.from('learn').select('id,kind,title,data,updated_at').order('updated_at',{ascending:false}).limit(40);if(kind)q=q.eq('kind',kind);const{data}=await q;return data||[]}
+async function learnSave(it){if(!sb)return it;
+  if(it.id){await sb.from('learn').update({title:it.title,data:it.data,updated_at:new Date().toISOString()}).eq('id',it.id);return it}
+  const{data,error}=await sb.from('learn').insert({kind:it.kind,title:it.title,data:it.data}).select('id').single();if(error)throw new Error(error.message);it.id=data.id;return it}
+function busyBtn(b,on,label){if(on){b.dataset.t=b.textContent;b.textContent=label;b.classList.add('busy')}else{b.textContent=b.dataset.t||b.textContent;b.classList.remove('busy')}}
+const ago=d=>new Date(d).toLocaleDateString('de-DE',{day:'numeric',month:'short'});
+function lcard(icon,title,sub,fn,noteVal){const c=document.createElement('button');c.type='button';c.className='lcard';
+  if(noteVal){const n=document.createElement('span');n.className='note n'+noteVal;n.textContent=noteVal;c.appendChild(n)}else c.insertAdjacentHTML('beforeend',IC8(icon).replace(/16/g,'22'));
+  const t=document.createElement('span');t.className='lt';const b=document.createElement('b');b.textContent=title;const sm=document.createElement('small');sm.textContent=sub;t.append(b,sm);c.appendChild(t);c.addEventListener('click',fn);return c}
+async function openHub(){panel('pMore','Weitere Optionen');const L=$('hList');L.innerHTML='<p class="lempty">Lädt …</p>';
+  const all=await learnList();L.textContent='';
+  if(!all.length){L.innerHTML='<p class="lempty">Noch nichts da. Starte eine Testklassenarbeit oder lass dir Karteikarten machen!</p>';return}
+  for(const it of all.slice(0,12)){
+    if(it.kind==='test'){const r=it.data.result;L.appendChild(lcard('exam',it.title,r?('Note '+r.note+' · '+r.points+' von '+r.max+' Punkten · '+ago(it.updated_at)):'Nicht abgegeben · '+ago(it.updated_at),()=>showTestResult(it),r&&r.note))}
+    else if(it.kind==='deck')L.appendChild(lcard('note',it.title,(it.data.cards||[]).length+' Karteikarten · '+ago(it.updated_at),()=>study(it)));
+    else L.appendChild(lcard('todo-list',it.title,planDone(it)+' von '+(it.data.steps||[]).length+' Schritten · '+ago(it.updated_at),openPlans));
+  }}
+$('hTest').addEventListener('click',()=>openTest(false));$('hCards').addEventListener('click',openCards);$('hPlans').addEventListener('click',openPlans);
+
+/* --- Lernpläne --- */
+const planDone=it=>(it.data.steps||[]).filter(x=>x.done).length;
+async function makePlan(arr,c){
+  if(!arr||arr.length<2)return;const title=arr[0].slice(0,60);
+  try{const ex=await learnList('plan');if(ex.some(p=>p.title.toLowerCase()===title.toLowerCase()))return;
+    await learnSave({kind:'plan',title,data:{steps:arr.slice(1,8).map(t=>({t:t.slice(0,120),done:false})),chat:c&&c.id||null}})}catch(e){console.error(e)}
+}
+async function openPlans(){panel('pPlans','Lernpläne');const L=$('planList');L.innerHTML='<p class="lempty">Lädt …</p>';const ps=await learnList('plan');L.textContent='';
+  if(!ps.length){L.innerHTML='<p class="lempty">Noch keine Lernpläne. Erzähl Lumo im Chat, was du lernen willst, oder erstelle oben einen.</p>';return}
+  for(const it of ps){const box=document.createElement('div');box.className='plan';
+    const h=document.createElement('div');h.className='ph';h.insertAdjacentHTML('beforeend',IC8('todo-list').replace(/16/g,'22'));const b=document.createElement('b');b.textContent=it.title;const cnt=document.createElement('small');h.append(b,cnt);
+    const bar=document.createElement('div');bar.className='pp';const bi=document.createElement('i');bar.appendChild(bi);
+    const upd=()=>{const d=planDone(it),n=it.data.steps.length;cnt.textContent=d+'/'+n;bi.style.width=(n?d/n*100:0)+'%'};
+    box.append(h,bar);
+    it.data.steps.forEach(st=>{const l=document.createElement('label');l.className=st.done?'dn':'';const cb=document.createElement('input');cb.type='checkbox';cb.checked=st.done;const sp=document.createElement('span');sp.textContent=st.t;
+      cb.addEventListener('change',()=>{st.done=cb.checked;l.className=st.done?'dn':'';upd();learnSave(it)});l.append(cb,sp);box.appendChild(l)});
+    const pa=document.createElement('div');pa.className='pa';
+    const b1=document.createElement('button');b1.className='btn main';b1.type='button';b1.textContent='Mit Lumo üben';
+    b1.addEventListener('click',()=>{const nx=it.data.steps.find(x=>!x.done);chat=null;renderMsgs();panel('pChat',it.title);sendChat('Lass uns mit meinem Lernplan „'+it.title+'“ weitermachen. '+(nx?'Nächster Schritt: '+nx.t:'Ich habe alle Schritte geschafft, frag mich ab!'))});
+    const b2=document.createElement('button');b2.className='btn soft';b2.type='button';b2.textContent='Testklassenarbeit';b2.addEventListener('click',()=>{openTest(false);$('tTopic').value=it.title});
+    pa.append(b1,b2);box.appendChild(pa);upd();L.appendChild(box)}
+}
+const PLAN_SYS='Du bist Lumo und erstellst einen kleinen Lernplan für ein Schulkind in Deutschland.'+JSON_ONLY+' Format: {"titel":"kurzes Thema","schritte":["…","…"]} mit 4 bis 6 kurzen, konkreten Lernschritten in sinnvoller Reihenfolge (vom Grundwissen bis zum Üben für die Arbeit).';
+$('pNew').addEventListener('click',async()=>{const t=$('pTopic').value.trim();if(!t){$('pMsg').textContent='Schreib erst ein Thema hinein.';return}$('pMsg').textContent='';busyBtn($('pNew'),true,'Lumo plant …');
+  try{const j=pj(await askClaude([{role:'user',content:'Thema: '+t}],PLAN_SYS,700));await learnSave({kind:'plan',title:String(j.titel||t).slice(0,60),data:{steps:(j.schritte||[]).slice(0,8).map(x=>({t:String(x).slice(0,120),done:false}))}});$('pTopic').value='';openPlans()}
+  catch(e){$('pMsg').textContent=e.message}busyBtn($('pNew'),false)});
+
+/* --- Karteikarten --- */
+const CARDS_SYS='Du bist Lumo und erstellst Karteikarten zum Lernen für ein Schulkind in Deutschland.'+JSON_ONLY+' Format: {"titel":"kurzes Thema","karten":[{"f":"Frage an das Kind","a":"kurze richtige Antwort"}]}. Genau 10 Karten. Jede Frage richtet sich direkt an das Kind (z. B. Wie nennt man …? Rechne: … Was heißt … auf Englisch?). Antworten kurz (höchstens 25 Wörter) und fachlich richtig. Vom Leichten zum Schweren.';
+async function openCards(){panel('pCards','Karteikarten');$('study').hidden=true;$('cHome').hidden=false;const L=$('deckList');L.innerHTML='<p class="lempty">Lädt …</p>';const ds=await learnList('deck');L.textContent='';
+  if(!ds.length){L.innerHTML='<p class="lempty">Noch keine Karteikarten. Gib oben ein Thema ein oder tipp im Chat auf „Karteikarten“.</p>';return}
+  for(const it of ds){const cs=it.data.cards||[],kn=cs.filter(c=>c.box>0).length;L.appendChild(lcard('note',it.title,cs.length+' Karten · '+kn+' gewusst · '+ago(it.updated_at),()=>study(it)))}}
+async function genCards(msgs,btn,label){
+  busyBtn(btn,true,label);try{const j=pj(await askClaude(msgs,CARDS_SYS,1800));const cards=(j.karten||[]).filter(c=>c&&c.f&&c.a).slice(0,20).map(c=>({f:String(c.f),a:String(c.a),box:0}));
+    if(!cards.length)throw new Error('Lumo konnte keine Karten machen. Versuch es nochmal.');const it=await learnSave({kind:'deck',title:String(j.titel||'Karteikarten').slice(0,60),data:{cards}});busyBtn(btn,false);study(it)}
+  catch(e){busyBtn(btn,false);throw e}}
+$('cNew').addEventListener('click',async()=>{const t=$('cTopic').value.trim();if(!t){$('cMsg').textContent='Schreib erst ein Thema hinein.';return}$('cMsg').textContent='';
+  try{await genCards([{role:'user',content:'Thema: '+t}],$('cNew'),'Lumo schreibt …');$('cTopic').value=''}catch(e){$('cMsg').textContent=e.message}});
+async function cardsFromChat(){if(!chat||busy)return;const c=chat;const tmp=bubble('assistant','Ich mache dir Karteikarten zu unserem Thema …','dots2');
+  busy=true;try{await genCards(ctxPlus(c.msgs,'Mach mir jetzt Karteikarten zum Thema aus unserem Gespräch.'),document.createElement('button'),'')}catch(e){tmp.remove();bubble('assistant',e.message,'err')}busy=false;tmp.remove()}
+let deck=null,queue=[],done0=0;
+function study(it){deck=it;panel('pCards',it.title);$('cHome').hidden=true;$('study').hidden=false;$('sTitle').textContent=it.title;
+  queue=it.data.cards.map((c,i)=>i);done0=0;showCard()}
+function showCard(){const n=deck.data.cards.length;$('sCount').textContent=Math.min(done0+1,n)+' / '+n;$('sProg').style.width=(done0/n*100)+'%';
+  const fc=$('fcard');fc.classList.remove('flip');$('sBtns').classList.add('off');$('sHint').hidden=false;
+  if(!queue.length){$('fcard').parentNode.hidden=true;$('sHint').hidden=true;$('sBtns').hidden=true;
+    let d=$('study').querySelector('.sdone');if(!d){d=document.createElement('div');d.className='sdone';$('study').insertBefore(d,$('sBtns'))}
+    d.hidden=false;d.innerHTML='<img src="https://img.icons8.com/fluency-systems-regular/96/trophy.png" width="56" height="56" alt=""><b>Super, alles gewusst!</b><p>Du hast alle '+n+' Karten geschafft.</p>';
+    const again=document.createElement('button');again.className='btn main';again.style.maxWidth='260px';again.textContent='Nochmal üben';again.addEventListener('click',()=>study(deck));d.appendChild(again);learnSave(deck);return}
+  const sd=$('study').querySelector('.sdone');if(sd)sd.hidden=true;$('fcard').parentNode.hidden=false;$('sBtns').hidden=false;
+  const c=deck.data.cards[queue[0]];setTimeout(()=>{$('fFront').textContent=c.f;$('fBack').textContent=c.a},fc.classList.contains('flip')?250:0);$('fFront').textContent=c.f;$('fBack').textContent=c.a}
+$('fcard').addEventListener('click',()=>{const f=$('fcard').classList.toggle('flip');if(f){$('sBtns').classList.remove('off');$('sHint').hidden=true}});
+$('sKnow').addEventListener('click',()=>{const i=queue.shift();deck.data.cards[i].box=(deck.data.cards[i].box||0)+1;done0++;showCard()});
+$('sAgain').addEventListener('click',()=>{const i=queue.shift();deck.data.cards[i].box=0;queue.push(i);showCard()});
+$('sClose').addEventListener('click',()=>{learnSave(deck);openCards()});
+
+/* --- Testklassenarbeit --- */
+const LEVELS={1:{n:5,p:12,min:15,name:'Stufe 1 · Aufwärmen',hint:'leicht, Grundwissen'},2:{n:6,p:20,min:30,name:'Stufe 2 · Klassenarbeit',hint:'normal wie eine echte Klassenarbeit'},3:{n:7,p:28,min:45,name:'Stufe 3 · Profi',hint:'schwer, mit Transfer- und Knobelaufgaben'}};
+let lvl=2,testCtx=null,exam=null;
+document.querySelectorAll('#tLvl button').forEach(b=>b.addEventListener('click',()=>{lvl=+b.dataset.l;document.querySelectorAll('#tLvl button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+function openTest(fromChat){testCtx=fromChat&&chat&&chat.msgs.length?chat.msgs.slice():null;panel('pTest','Testklassenarbeit');$('tTopic').value='';$('tMsg').textContent='';
+  $('tCtxHint').hidden=!testCtx;$('tTopic').placeholder=testCtx?'Thema aus deinem Chat (oder ein anderes eintippen)':'z. B. Brüche addieren'}
+const TEST_SYS=L=>'Du bist Lumo und erstellst eine Probe-Klassenarbeit für ein Schulkind in Deutschland.'+JSON_ONLY+' Format: {"titel":"…","fach":"…","aufgaben":[{"nr":1,"frage":"…","punkte":2,"typ":"text"},{"nr":2,"frage":"…","punkte":1,"typ":"auswahl","optionen":["…","…","…","…"]}]}. '+L.name+': genau '+L.n+' Aufgaben, zusammen etwa '+L.p+' Punkte, Schwierigkeit '+L.hint+'. Wie eine echte Klassenarbeit dieser Klasse und dieses Bundeslands: gemischt aus Wissen, Anwenden und einer Transferaufgabe, höchstens 2 Auswahl-Aufgaben, Rechenaufgaben mit konkreten Zahlen, Fragen klar und vollständig formuliert. Keine Bilder, keine Lösungen verraten.';
+const GRADE_SYS='Du bist Lumo und korrigierst eine Probe-Klassenarbeit fair wie ein guter, freundlicher Lehrer.'+JSON_ONLY+' Format: {"aufgaben":[{"nr":1,"punkte":2,"richtig":"ja","feedback":"kurz: was gut war und was fehlt","loesung":"die richtige Lösung, kurz"}],"lob":"ein ehrlicher, freundlicher Satz","tipp":"ein konkreter Lerntipp für die echte Arbeit"}. richtig ist ja, teilweise oder nein. Gib Teilpunkte, wenn der Weg oder ein Teil stimmt. Nie mehr Punkte als möglich. Leere Antworten = 0 Punkte. Rechtschreibfehler nur in Deutsch-Aufgaben abziehen.';
+$('tStart').addEventListener('click',async()=>{const t=$('tTopic').value.trim();if(!t&&!testCtx){$('tMsg').textContent='Schreib erst ein Thema hinein.';return}$('tMsg').textContent='';
+  const L=LEVELS[lvl];busyBtn($('tStart'),true,'Lumo schreibt deine Arbeit …');
+  try{const msgs=t?[{role:'user',content:'Thema der Klassenarbeit: '+t}]:ctxPlus(testCtx,'Erstelle jetzt die Probe-Klassenarbeit zum Thema aus unserem Gespräch.');
+    const j=pj(await askClaude(msgs,TEST_SYS(L),3000));const tasks=(j.aufgaben||[]).filter(x=>x&&x.frage).slice(0,10).map((x,i)=>({nr:i+1,frage:String(x.frage),punkte:Math.max(1,Math.min(10,parseInt(x.punkte,10)||1)),typ:x.typ==='auswahl'&&Array.isArray(x.optionen)&&x.optionen.length>1?'auswahl':'text',optionen:Array.isArray(x.optionen)?x.optionen.map(String).slice(0,6):[]}));
+    if(tasks.length<2)throw new Error('Lumo konnte keine Arbeit erstellen. Versuch es nochmal.');
+    busyBtn($('tStart'),false);startExam({titel:String(j.titel||t||'Klassenarbeit').slice(0,80),fach:String(j.fach||''),stufe:lvl,min:L.min},tasks)}
+  catch(e){busyBtn($('tStart'),false);$('tMsg').textContent=e.message}});
+function wipe(title,sub,mid){return new Promise(res=>{const w=$('wipe');$('wipeT').textContent=title;$('wipeS').textContent=sub;w.hidden=false;
+  const c=w.querySelector('.wc'),tx=w.querySelector('.wt');c.style.animation='none';tx.style.animation='none';void c.offsetWidth;c.style.animation='';tx.style.animation='';
+  setTimeout(mid,1000);setTimeout(()=>{w.hidden=true;res()},1900)})}
+const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function startExam(meta,tasks){
+  exam={meta,tasks,answers:{},start:Date.now(),deadline:Date.now()+meta.min*60e3,timer:0,state:'run',it:null};
+  wipe('Testklassenarbeit','Du bist jetzt in der Testklassenarbeit. Viel Erfolg!',()=>{renderExam();show('exam')});
+  exam.timer=setInterval(()=>{const left=(exam.deadline-Date.now())/1000;$('exClock').textContent=mmss(left);$('exTime').classList.toggle('low',left<120);if(left<=0){clearInterval(exam.timer);submitExam(true)}},500);
+}
+function examHeader(){const sh=document.createElement('div');sh.className='sheet';const h=document.createElement('h1');h.textContent=exam.meta.titel;const m=document.createElement('div');m.className='shmeta';
+  const max=exam.tasks.reduce((a,t)=>a+t.punkte,0);for(const x of[(exam.meta.fach?exam.meta.fach+' · ':'')+LEVELS[exam.meta.stufe].name,'Zeit: '+exam.meta.min+' Minuten','Punkte: '+max,'Datum: '+new Date(exam.start).toLocaleDateString('de-DE')]){const s=document.createElement('span');s.textContent=x;m.appendChild(s)}sh.append(h,m);return sh}
+function renderExam(){
+  $('exTitle').textContent=exam.meta.titel;$('exClock').textContent=mmss(exam.meta.min*60);$('exTime').hidden=false;$('exQuit').hidden=false;$('exFoot').hidden=false;
+  const B=$('exBody');B.textContent='';const sh=examHeader();
+  for(const t of exam.tasks){const d=document.createElement('div');d.className='task';const q=document.createElement('div');q.className='tq';const n=document.createElement('span');n.className='tn';n.textContent=t.nr;const tx=document.createElement('span');tx.textContent=t.frage;const pt=document.createElement('span');pt.className='tp';pt.textContent=t.punkte+' P.';q.append(n,tx,pt);d.appendChild(q);
+    if(t.typ==='auswahl'){const o=document.createElement('div');o.className='opts';t.optionen.forEach(op=>{const b=document.createElement('button');b.type='button';b.innerHTML='<i></i>';b.append(op);b.addEventListener('click',()=>{exam.answers[t.nr]=op;o.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));progress()});o.appendChild(b)});d.appendChild(o)}
+    else{const a=document.createElement('textarea');a.placeholder='Deine Antwort …';a.addEventListener('input',()=>{exam.answers[t.nr]=a.value;progress()});d.appendChild(a)}
+    sh.appendChild(d)}
+  B.appendChild(sh);B.scrollTop=0;progress();$('exSubmit').textContent='Abgeben';$('exSubmit').classList.remove('warn');$('exQuit').textContent='Abbrechen';
+}
+function progress(){const n=exam.tasks.filter(t=>String(exam.answers[t.nr]||'').trim()).length;$('exProg').textContent=n+' von '+exam.tasks.length+' Aufgaben beantwortet'}
+let quitArm=0,subArm=0;
+$('exQuit').addEventListener('click',()=>{if(!exam)return;if(exam.state!=='run'){leaveExam();return}
+  if(Date.now()-quitArm>4000){quitArm=Date.now();$('exQuit').textContent='Wirklich abbrechen?';setTimeout(()=>{if(exam&&exam.state==='run')$('exQuit').textContent='Abbrechen'},4000);return}
+  clearInterval(exam.timer);leaveExam()});
+$('exSubmit').addEventListener('click',()=>{if(!exam)return;if(exam.state==='done'){leaveExam();return}if(exam.state!=='run')return;
+  const empty=exam.tasks.filter(t=>!String(exam.answers[t.nr]||'').trim()).length;
+  if(empty&&Date.now()-subArm>4000){subArm=Date.now();$('exSubmit').textContent=empty+' leer – trotzdem abgeben?';$('exSubmit').classList.add('warn');setTimeout(()=>{if(exam&&exam.state==='run'){$('exSubmit').textContent='Abgeben';$('exSubmit').classList.remove('warn')}},4000);return}
+  submitExam(false)});
+const noteOf=p=>p>=.92?1:p>=.81?2:p>=.67?3:p>=.5?4:p>=.3?5:6;
+async function submitExam(timeUp){
+  if(!exam||exam.state!=='run')return;exam.state='grade';clearInterval(exam.timer);$('exFoot').hidden=true;$('exTime').hidden=true;$('exQuit').hidden=true;
+  const B=$('exBody');B.innerHTML='<div class="exload"><div class="spin"></div>'+(timeUp?'Die Zeit ist um! ':'')+'Lumo korrigiert deine Arbeit …</div>';
+  const payload=exam.tasks.map(t=>({nr:t.nr,frage:t.frage,max_punkte:t.punkte,optionen:t.typ==='auswahl'?t.optionen:undefined,antwort_des_kindes:String(exam.answers[t.nr]||'').trim()||'(leer)'}));
+  try{const j=pj(await askClaude([{role:'user',content:'Klassenarbeit „'+exam.meta.titel+'“. Hier sind die Aufgaben mit den Antworten des Kindes:\n'+JSON.stringify(payload)}],GRADE_SYS,3000));
+    const res={tasks:{},lob:String(j.lob||''),tipp:String(j.tipp||'')};let pts=0,max=0;
+    for(const t of exam.tasks){const g=(j.aufgaben||[]).find(x=>+x.nr===t.nr)||{};const p=Math.max(0,Math.min(t.punkte,Number(g.punkte)||0));pts+=p;max+=t.punkte;res.tasks[t.nr]={p,r:['ja','teilweise','nein'].includes(g.richtig)?g.richtig:(p>=t.punkte?'ja':p>0?'teilweise':'nein'),fb:String(g.feedback||''),sol:String(g.loesung||'')}}
+    res.points=Math.round(pts*2)/2;res.max=max;res.note=noteOf(max?pts/max:0);res.min=Math.round((Date.now()-exam.start)/60000);
+    exam.result=res;exam.state='done';
+    try{exam.it=await learnSave({kind:'test',title:exam.meta.titel,data:{meta:exam.meta,tasks:exam.tasks,answers:exam.answers,result:res}})}catch(e){console.error(e)}
+    renderResult();
+  }catch(e){exam.state='run';B.textContent='';const sh=document.createElement('div');sh.className='sheet';const p=document.createElement('p');p.textContent='Das Korrigieren hat nicht geklappt: '+e.message;const b=document.createElement('button');b.className='btn main';b.textContent='Nochmal korrigieren lassen';b.addEventListener('click',()=>submitExam(timeUp));sh.append(p,b);B.appendChild(sh)}
+}
+const NOTE_TXT={1:'sehr gut',2:'gut',3:'befriedigend',4:'ausreichend',5:'mangelhaft',6:'ungenügend'};
+function renderResult(){
+  const r=exam.result,B=$('exBody');B.textContent='';const sh=examHeader();
+  const g=document.createElement('div');g.className='grade';const n=document.createElement('div');n.className='gnote n'+r.note;n.textContent=r.note;const ns=document.createElement('small');ns.textContent=NOTE_TXT[r.note];n.appendChild(ns);
+  const gt=document.createElement('div');const gb=document.createElement('b');gb.textContent=r.points+' von '+r.max+' Punkten';const gp=document.createElement('p');gp.textContent=r.lob;gt.append(gb,gp);g.append(n,gt);sh.appendChild(g);
+  for(const t of exam.tasks){const x=r.tasks[t.nr]||{p:0,r:'nein'};const d=document.createElement('div');d.className='task r-'+x.r;const q=document.createElement('div');q.className='tq';const nn=document.createElement('span');nn.className='tn';nn.textContent=t.nr;const tx=document.createElement('span');tx.textContent=t.frage;const pt=document.createElement('span');pt.className='tp';pt.textContent=x.p+' / '+t.punkte+' P.';q.append(nn,tx,pt);
+    const an=document.createElement('div');an.className='ans';const em=document.createElement('em');em.textContent='Deine Antwort: ';an.append(em,String(exam.answers[t.nr]||'').trim()||'(leer)');
+    const fb=document.createElement('div');fb.className='fb2';fb.textContent=x.fb;if(x.sol&&x.r!=='ja'){const so=document.createElement('span');so.className='sol';so.textContent='Richtig: '+x.sol;fb.appendChild(so)}
+    d.append(q,an,fb);sh.appendChild(d)}
+  if(r.tipp){const tp=document.createElement('div');tp.className='tipbox';tp.textContent='Tipp von Lumo: '+r.tipp;sh.appendChild(tp)}
+  const rb=document.createElement('div');rb.className='rbtns';
+  const wrong=exam.tasks.filter(t=>(r.tasks[t.nr]||{}).r!=='ja');
+  if(wrong.length){const b1=document.createElement('button');b1.className='btn main';b1.textContent='Fehler mit Lumo üben';b1.addEventListener('click',()=>{const txt='Ich habe eine Testklassenarbeit zu „'+exam.meta.titel+'“ geschrieben (Note '+r.note+'). Diese Aufgaben waren nicht ganz richtig:\n'+wrong.map(t=>'- '+t.frage+' (meine Antwort: '+(String(exam.answers[t.nr]||'').trim()||'leer')+')').join('\n')+'\nHilf mir bitte, das zu verstehen.';leaveExam(()=>{chat=null;renderMsgs();panel('pChat','Fehler üben');sendChat(txt)})});rb.appendChild(b1)}
+  const b2=document.createElement('button');b2.className='btn soft';b2.textContent='Zurück zu Lumo';b2.addEventListener('click',()=>leaveExam());rb.appendChild(b2);sh.appendChild(rb);
+  B.appendChild(sh);B.scrollTop=0;$('exFoot').hidden=true;$('exQuit').hidden=false;$('exQuit').textContent='Schließen';
+}
+function showTestResult(it){if(!it.data.result){openTest(false);$('tTopic').value=it.title;return}
+  exam={meta:it.data.meta,tasks:it.data.tasks,answers:it.data.answers||{},result:it.data.result,start:new Date(it.updated_at).getTime(),state:'done',it};
+  $('exTitle').textContent=exam.meta.titel;$('exTime').hidden=true;renderResult();show('exam')}
+function leaveExam(after){const wasRun=exam&&exam.state!=='done';if(exam)clearInterval(exam.timer);
+  wipe(wasRun?'Abgebrochen':'Geschafft!',wasRun?'Die Arbeit wurde nicht gewertet.':'Zurück zu Lumo.',()=>{show('main');exam=null;if(after)after();else openHub()})}
 
 /* Transkript (nur Admin): genau, was Lumo bekommen, geantwortet und gezeichnet hat */
 const tfmt=t=>new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
