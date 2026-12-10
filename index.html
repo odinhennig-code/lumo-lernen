@@ -2357,7 +2357,7 @@ function vpGo(i,start){const v=LUMO_VIDEOS[vpS.k];clearTimeout(vpS.t);stopSpeak(
 const vpDur=sc=>Math.max(5,sc.say.length/13.5)+1.2;
 function vpStopAudio(){if(vpS.au){vpS.au.onended=null;vpS.au.pause();vpS.au=null}}
 function vpRun(sc){clearTimeout(vpS.t);vpStopAudio();const next=()=>{if(vpS.play)vpS.t=setTimeout(()=>vpGo(vpS.i+1),900)};
-  if(vpS.snd&&(VAUDIO[vpS.k]||[]).includes(vpS.i)){const au=new Audio('audio/'+vpS.k+'/'+vpS.i+'.mp3');vpS.au=au;let ended=false;const fin=()=>{if(!ended){ended=true;next()}};
+  if(vpS.snd&&(VAUDIO[vpS.k]||[]).length===LUMO_VIDEOS[vpS.k].scenes.length){const au=new Audio('audio/'+vpS.k+'/'+vpS.i+'.mp3');vpS.au=au;let ended=false;const fin=()=>{if(!ended){ended=true;next()}};
     au.onended=fin;au.onerror=()=>{vpS.au=null;vpS.t=setTimeout(()=>vpGo(vpS.i+1),vpDur(sc)*1000)};
     au.onloadedmetadata=()=>{const b=$('vpSeg').children[vpS.i];if(b&&b.firstChild&&isFinite(au.duration))b.firstChild.style.animationDuration=(au.duration+0.9)+'s'};
     au.play().catch(()=>{vpS.t=setTimeout(()=>vpGo(vpS.i+1),vpDur(sc)*1000)});vpS.t=setTimeout(fin,(vpDur(sc)+25)*1000);return}
