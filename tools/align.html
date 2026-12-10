@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Lumo Ausrichtung</title><meta name="robots" content="noindex"></head>
+<body style="font:16px system-ui;padding:20px"><h3>Lumo: Sprecher ausrichten</h3><pre id="log">bereit</pre>
+<script type="module">
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2';
+const log=t=>{document.getElementById('log').textContent+='\n'+t};
+window.run=async(file,model='onnx-community/whisper-base')=>{
+  window.result=null;window.err=null;
+  try{
+    log('lade Audio '+file);
+    const buf=await (await fetch(file)).arrayBuffer();
+    const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,16000,16000);
+    const ab=await ctx.decodeAudioData(buf);const audio=ab.getChannelData(0);
+    log('Audio '+(audio.length/16000).toFixed(1)+' s, lade Modell '+model);
+    let dev='wasm';try{if(navigator.gpu&&await navigator.gpu.requestAdapter())dev='webgpu'}catch(e){}
+    const asr=await pipeline('automatic-speech-recognition',model,{device:dev,dtype:dev==='webgpu'?'fp32':'q8'});
+    log('Modell bereit ('+dev+'), erkenne …');const t0=performance.now();
+    const out=await asr(audio,{language:'german',task:'transcribe',return_timestamps:'word',chunk_length_s:30,stride_length_s:5});
+    window.result=out.chunks.map(c=>[c.text,c.timestamp[0],c.timestamp[1]]);
+    log('fertig in '+((performance.now()-t0)/1000).toFixed(0)+' s, '+window.result.length+' Wörter');
+  }catch(e){window.err=String(e);log('Fehler: '+e)}
+};
+log('Modul geladen');
+</script></body></html>
