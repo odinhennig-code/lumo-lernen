@@ -767,6 +767,7 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
 </style>
 </head>
 <body>
+<script>/* sofort App-Modus, damit die Vorschau-Leiste nicht kurz aufblitzt */if(!/[?&]vorschau/.test(location.search)||window.navigator.standalone||matchMedia('(display-mode: standalone)').matches||innerWidth<700)document.body.classList.add('solo')</script>
 
 <header class="bar">
   <div class="seg" role="group" aria-label="Format wählen">
@@ -1183,7 +1184,9 @@ window.addEventListener('resize',layout);
 
 /* ---------- App-Ablauf ---------- */
 const views=['splash','signup','loading','done','onboard','main','settings','exam','focus'];
-function show(v){for(const id of views)$(id).classList.toggle('on',id===v)}
+const VIEW_BG={splash:'#FFFFFF',signup:'#EEF4FC',loading:'#EEF4FC',done:'#EEF4FC',onboard:'#EEF4FC',main:'#FFFFFF',settings:'#EEF4FC',exam:'#0B1A3A',focus:'#24407E'};
+function topColor(c){document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.setAttribute('content',c));if(document.body.classList.contains('solo')){document.documentElement.style.background=c;document.body.style.background=c}}
+function show(v){for(const id of views)$(id).classList.toggle('on',id===v);topColor(VIEW_BG[v]||'#FFFFFF')}
 let timers=[],raf=0;
 const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
