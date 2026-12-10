@@ -2344,29 +2344,34 @@ function videoCard(k){const v=LUMO_VIDEOS[k],b=document.createElement('button');
   const t=document.createElement('span');t.className='vct';const bb=document.createElement('b');bb.textContent=v.title;const sm=document.createElement('small');sm.textContent=v.fach+' · Klasse '+v.klasse+' · '+v.scenes.length+' Szenen';t.append(bb,sm);
   b.append(th,t);b.addEventListener('click',()=>openVideo(k));return b}
 /* Lernvideo-Player */
-let vpS={k:null,i:0,play:false,t:0,snd:true};try{vpS.snd=localStorage.getItem('lumo-vsnd')!=='0'}catch(e){}
+let vpS={k:null,i:0,play:false,t:0,snd:true,au:null},VAUDIO={};fetch('audio/index.json').then(r=>r.ok?r.json():{}).then(j=>{VAUDIO=j||{}}).catch(()=>{});try{vpS.snd=localStorage.getItem('lumo-vsnd')!=='0'}catch(e){}
 function vpBtns(){$('vpPlay').innerHTML='<img class="i8 w" src="'+I8+(vpS.play?'pause':'play')+'.png" alt="" width="26" height="26">';$('vpSnd').innerHTML='<img class="i8 w" src="'+I8+(vpS.snd?'speaker':'mute')+'.png" alt="" width="20" height="20">'}
 function openVideo(k){const v=LUMO_VIDEOS[k];if(!v)return;stopSpeak();vpS.k=k;$('vpTitle').textContent=v.title;$('vpTag').textContent=v.fach+' · Kl. '+v.klasse;
   const S=$('vpSeg');S.textContent='';v.scenes.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Szene '+(i+1));b.innerHTML='<i></i>';b.addEventListener('click',()=>vpGo(i,true));S.appendChild(b)});
   $('vp').hidden=false;vpS.play=true;vpGo(0,true)}
-function vpGo(i,start){const v=LUMO_VIDEOS[vpS.k];clearTimeout(vpS.t);stopSpeak();
+function vpGo(i,start){const v=LUMO_VIDEOS[vpS.k];clearTimeout(vpS.t);stopSpeak();vpStopAudio();
   if(i>=v.scenes.length){vpEnd();return}vpS.i=Math.max(0,i);const sc=v.scenes[vpS.i];
   $('vpStage').innerHTML='<svg viewBox="0 0 640 360" class="vs">'+sc.svg+'</svg>';$('vpCap').textContent=sc.say;
   [...$('vpSeg').children].forEach((b,j)=>{b.className=j<vpS.i?'done':j===vpS.i?'cur'+(vpS.play?' run':''):'';b.firstChild.style.animationDuration=vpDur(sc)+'s'});vpBtns();
   if(vpS.play)vpRun(sc)}
 const vpDur=sc=>Math.max(5,sc.say.length/13.5)+1.2;
-function vpRun(sc){clearTimeout(vpS.t);const next=()=>{if(vpS.play)vpS.t=setTimeout(()=>vpGo(vpS.i+1),1100)};
+function vpStopAudio(){if(vpS.au){vpS.au.onended=null;vpS.au.pause();vpS.au=null}}
+function vpRun(sc){clearTimeout(vpS.t);vpStopAudio();const next=()=>{if(vpS.play)vpS.t=setTimeout(()=>vpGo(vpS.i+1),900)};
+  if(vpS.snd&&(VAUDIO[vpS.k]||[]).includes(vpS.i)){const au=new Audio('audio/'+vpS.k+'/'+vpS.i+'.mp3');vpS.au=au;let ended=false;const fin=()=>{if(!ended){ended=true;next()}};
+    au.onended=fin;au.onerror=()=>{vpS.au=null;vpS.t=setTimeout(()=>vpGo(vpS.i+1),vpDur(sc)*1000)};
+    au.onloadedmetadata=()=>{const b=$('vpSeg').children[vpS.i];if(b&&b.firstChild&&isFinite(au.duration))b.firstChild.style.animationDuration=(au.duration+0.9)+'s'};
+    au.play().catch(()=>{vpS.t=setTimeout(()=>vpGo(vpS.i+1),vpDur(sc)*1000)});vpS.t=setTimeout(fin,(vpDur(sc)+25)*1000);return}
   if(vpS.snd&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance(sc.say);if(voice)u.voice=voice;u.lang='de-DE';u.rate=.98;let ended=false;u.onend=()=>{if(!ended){ended=true;next()}};speechSynthesis.speak(u);vpS.t=setTimeout(()=>{if(!ended){ended=true;next()}},vpDur(sc)*1000+4000)}
   else vpS.t=setTimeout(()=>vpGo(vpS.i+1),vpDur(sc)*1000)}
-function vpEnd(){vpS.play=false;vpBtns();const v=LUMO_VIDEOS[vpS.k];[...$('vpSeg').children].forEach(b=>b.className='done');
+function vpEnd(){vpStopAudio();vpS.play=false;vpBtns();const v=LUMO_VIDEOS[vpS.k];[...$('vpSeg').children].forEach(b=>b.className='done');
   $('vpStage').innerHTML='<div class="vpend"><b>Video fertig!</b><span>Willst du testen, ob du es verstanden hast?</span><div><button type="button" class="btn main" id="vpAsk">Lumo, frag mich ab</button><button type="button" class="btn soft" id="vpAgain">Nochmal ansehen</button></div></div>';$('vpCap').textContent=v.title;
   $('vpAgain').addEventListener('click',()=>{vpS.play=true;vpGo(0,true)});
   $('vpAsk').addEventListener('click',()=>{closeVideo();chat=null;renderMsgs();panel('pChat',v.title);sendChat('Ich habe das Lernvideo „'+v.title+'“ angesehen. Frag mich bitte mit einem kurzen Quiz dazu ab.')})}
-function closeVideo(){clearTimeout(vpS.t);stopSpeak();vpS.play=false;$('vp').hidden=true;$('vpStage').textContent=''}
+function closeVideo(){clearTimeout(vpS.t);stopSpeak();vpStopAudio();vpS.play=false;$('vp').hidden=true;$('vpStage').textContent=''}
 $('vpClose').addEventListener('click',closeVideo);$('vp').addEventListener('click',e=>{if(e.target===$('vp'))closeVideo()});
-$('vpPlay').addEventListener('click',()=>{if(vpS.i>=LUMO_VIDEOS[vpS.k].scenes.length-1&&!vpS.play&&!$('vpStage').querySelector('.vs')){vpS.play=true;vpGo(0,true);return}vpS.play=!vpS.play;if(vpS.play)vpGo(vpS.i,true);else{clearTimeout(vpS.t);stopSpeak();vpBtns();[...$('vpSeg').children].forEach(b=>b.classList.remove('run'))}});
+$('vpPlay').addEventListener('click',()=>{if(vpS.i>=LUMO_VIDEOS[vpS.k].scenes.length-1&&!vpS.play&&!$('vpStage').querySelector('.vs')){vpS.play=true;vpGo(0,true);return}vpS.play=!vpS.play;if(vpS.play)vpGo(vpS.i,true);else{clearTimeout(vpS.t);stopSpeak();vpStopAudio();vpBtns();[...$('vpSeg').children].forEach(b=>b.classList.remove('run'))}});
 $('vpPrev').addEventListener('click',()=>vpGo(vpS.i-1,true));$('vpNext').addEventListener('click',()=>vpGo(vpS.i+1,true));
-$('vpSnd').addEventListener('click',()=>{vpS.snd=!vpS.snd;try{localStorage.setItem('lumo-vsnd',vpS.snd?'1':'0')}catch(e){}if(!vpS.snd)stopSpeak();vpBtns()});
+$('vpSnd').addEventListener('click',()=>{vpS.snd=!vpS.snd;try{localStorage.setItem('lumo-vsnd',vpS.snd?'1':'0')}catch(e){}if(!vpS.snd){stopSpeak();vpStopAudio()}vpBtns()});
 document.addEventListener('keydown',e=>{if($('vp').hidden)return;if(e.key==='Escape')closeVideo();else if(e.key==='ArrowRight')vpGo(vpS.i+1,true);else if(e.key==='ArrowLeft')vpGo(vpS.i-1,true);else if(e.key===' '){e.preventDefault();$('vpPlay').click()}});
 const FAECHER=['Mathe','Deutsch','Englisch','Biologie','Physik'];let vFach='Mathe';
 function openVideos(){panel('pVideos','Lernvideos');const T=$('vTabs');T.textContent='';
