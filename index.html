@@ -907,6 +907,10 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
 .crban span{flex:1;font-size:13.5px;font-weight:700;color:#5B3A00}.crban b{font-weight:900}
 .crban button{border:0;border-radius:999px;padding:8px 14px;font:900 13px 'Nunito',sans-serif;color:#fff;background:linear-gradient(135deg,#F2B33D,#E08A00);cursor:pointer;white-space:nowrap}
 
+/* Whiteboard auf dem Tablet: Seitenleiste weg, Menü nur über den Knopf */
+.app.wide.bmode .drawer{position:absolute;transform:translateX(-102%);box-shadow:none;width:min(300px,84%)}
+.app.wide.bmode .drawer.open{transform:none;box-shadow:8px 0 30px rgba(14,30,74,.15)}
+.app.wide.bmode #openDrawer{display:flex}.app.wide.bmode #closeDrawer{display:flex}.app.wide.bmode .scrim{display:block}
 /* Rechtliches */
 .legal{position:absolute;inset:0;z-index:45;background:#fff;display:flex;flex-direction:column;animation:fadeUp .3s both}
 .legal[hidden]{display:none}
@@ -1705,7 +1709,7 @@ function drawer(o){$('drawer').classList.toggle('open',o);$('scrim').classList.t
 $('openDrawer').addEventListener('click',()=>drawer(true));
 $('closeDrawer').addEventListener('click',()=>drawer(false));
 $('scrim').addEventListener('click',()=>drawer(false));
-function panel(id,title){if(split&&id!=='pChat'&&id!=='pBoard')setSplit(false);for(const p of['pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans','pProg','pFocus','pPlus','pVideos'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
+function panel(id,title){if(split&&id!=='pChat'&&id!=='pBoard')setSplit(false);bmode(id==='pBoard');for(const p of['pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans','pProg','pFocus','pPlus','pVideos'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
   $('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goVideos').setAttribute('aria-current',id==='pVideos');$('goFocus').setAttribute('aria-current',id==='pFocus');
   if(id==='pBoard')setTimeout(fitBoard,30);renderList();drawer(false)}
 $('goBoard').addEventListener('click',()=>{panel('pBoards','Whiteboards');listBoards()});
@@ -1888,12 +1892,16 @@ function seg(it,x0,y0,x1,y1,w){setT();cx.save();cx.globalCompositeOperation=it.e
 function changed(){clearTimeout(saveT);saveT=setTimeout(saveBoard,1200)}
 
 /* --- Eingabe: Stift, Finger, Maus --- */
-const ptrs=new Map();let stroke=null,penSeen=false,pinch=null,panStart=null;
+const ptrs=new Map(),tch=new Map();let stroke=null,penSeen=false,pinch=null,panStart=null,tpinch=null;
 function screenPt(e){const r=cv.getBoundingClientRect(),k=scaleK();return[(e.clientX-r.left)/k,(e.clientY-r.top)/k]}
 cv.addEventListener('pointerdown',e=>{
-  cv.setPointerCapture(e.pointerId);const sp=screenPt(e);ptrs.set(e.pointerId,{sp,type:e.pointerType});
   if(e.pointerType==='pen')penSeen=true;
-  const touchPan=e.pointerType==='touch'&&penSeen; /* Handballen-Schutz: mit Stift malt nur der Stift, Finger verschieben */
+  if(e.pointerType==='touch'&&penSeen){ /* Handballen-Schutz: Hand darf aufliegen. Nur zwei Finger (ohne Stift) zoomen und verschieben */
+    tch.set(e.pointerId,screenPt(e));try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    if(tch.size===2&&!stroke&&!ptrs.size){const[a,b]=[...tch.values()];tpinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2],v:{...view}}}else tpinch=null;
+    return}
+  cv.setPointerCapture(e.pointerId);const sp=screenPt(e);ptrs.set(e.pointerId,{sp,type:e.pointerType});
+  const touchPan=false;
   if(ptrs.size===2){stroke=null;const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.sp[0]-b.sp[0],a.sp[1]-b.sp[1]),m:[(a.sp[0]+b.sp[0])/2,(a.sp[1]+b.sp[1])/2],v:{...view}};return}
   if(tool==='hand'||touchPan||e.button===1||e.button===2){panStart={sp,v:{...view}};return}
   const[wx,wy]=toWorld(sp[0],sp[1]);const mk=tool==='mark',base=tool==='erase'?36:mk?20:WIDTHS[wi];snap();
@@ -1902,6 +1910,10 @@ cv.addEventListener('pointerdown',e=>{
   items.push(stroke);
 });
 cv.addEventListener('pointermove',e=>{
+  if(tch.has(e.pointerId)){tch.set(e.pointerId,screenPt(e));
+    if(tpinch&&tch.size===2&&!stroke){const[a,b]=[...tch.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+      const z=Math.max(0.2,Math.min(4,tpinch.v.z*d/tpinch.d)),wm=[tpinch.v.x+tpinch.m[0]/tpinch.v.z,tpinch.v.y+tpinch.m[1]/tpinch.v.z];view={x:wm[0]-m[0]/z,y:wm[1]-m[1]/z,z};render()}
+    return}
   const P=ptrs.get(e.pointerId);if(!P)return;P.sp=screenPt(e);
   if(pinch&&ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a.sp[0]-b.sp[0],a.sp[1]-b.sp[1]),m=[(a.sp[0]+b.sp[0])/2,(a.sp[1]+b.sp[1])/2];
     const z=Math.max(0.2,Math.min(4,pinch.v.z*d/pinch.d)),wm=[pinch.v.x+pinch.m[0]/pinch.v.z,pinch.v.y+pinch.m[1]/pinch.v.z];view={x:wm[0]-m[0]/z,y:wm[1]-m[1]/z,z};render();return}
@@ -1914,7 +1926,7 @@ cv.addEventListener('pointermove',e=>{
     if(!stroke.mk)seg(stroke,p[n-3],p[n-2],wx,wy,lw);p.push(+wx.toFixed(1),+wy.toFixed(1),+lw.toFixed(2))}
   if(stroke.mk)render();
 });
-function up(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){panStart=null;if(stroke){if(stroke.p.length<6){stroke.p.push(stroke.p[0]+0.1,stroke.p[1],stroke.p[2]);render()}stroke=null;changed()}}}
+function up(e){if(tch.delete(e.pointerId)){if(tch.size<2)tpinch=null;return}ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){panStart=null;if(stroke){if(stroke.p.length<6){stroke.p.push(stroke.p[0]+0.1,stroke.p[1],stroke.p[2]);render()}stroke=null;changed()}}}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();const sp=screenPt(e);
@@ -2410,8 +2422,9 @@ function leaveExam(after){const wasRun=exam&&exam.state!=='done';if(exam)clearIn
   wipe(wasRun?'Abgebrochen':'Geschafft!',wasRun?'Die Arbeit wurde nicht gewertet.':'Zurück zu Lumo.',()=>{show('main');exam=null;if(after)after();else openHub()})}
 
 /* ================= Tablet: Chat und Tafel nebeneinander ================= */
+function bmode(on){const a=document.querySelector('.app'),was=a.classList.contains('bmode');a.classList.toggle('bmode',on);if(was!==on&&typeof fitBoard==='function'&&board)setTimeout(fitBoard,40)}
 async function setSplit(on){
-  if(on===split)return;split=on;$('splitBtn').setAttribute('aria-pressed',on);document.querySelector('.pane').classList.toggle('split',on);
+  if(on===split)return;split=on;bmode(on||$('pBoard').classList.contains('on')&&!$('pChat').classList.contains('on'));$('splitBtn').setAttribute('aria-pressed',on);document.querySelector('.pane').classList.toggle('split',on);
   if(on){if(!board){const bs=sb?(await sb.from('boards').select('id').order('updated_at',{ascending:false}).limit(1)).data:[];if(bs&&bs.length)await openBoard(bs[0].id);else await newBoard()}
     $('pChat').classList.add('on');$('pBoard').classList.add('on');$('paneTitle').textContent=chat?chat.title:'Lernen mit Tafel';setTimeout(fitBoard,60)}
   else{$('pBoard').classList.remove('on');panel('pChat',chat?chat.title:'Chat')}
