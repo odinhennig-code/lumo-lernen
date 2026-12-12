@@ -2171,7 +2171,7 @@ attachMic($('micBoard'),$('bask'),()=>$('bform').requestSubmit());
 $('lookBtn').addEventListener('click',()=>{$('bask').value='Schau dir an, was ich auf das Whiteboard gezeichnet oder geschrieben habe, und hilf mir dabei.';$('bform').requestSubmit()});
 
 /* Mini-Chat am Whiteboard: Lumo antwortet kurz, spricht und zeichnet mit */
-const BOARD_SYS=SYS+'\n'+[
+const BOARD_SYS=SYS.split('\n').filter(l=>!/^(LERNPLAN|LERNVIDEOS|KNÖPFE|TAFEL):/.test(l)).join('\n')+'\n'+[
 'PAPIER: Wähle selbst das passende Papier zum Thema und schreibe dafür einmal [[PAPIER:kariert]], [[PAPIER:liniert]], [[PAPIER:punkte]] oder [[PAPIER:blanko]] in deine Antwort, aber nur wenn es gewechselt werden soll. Mathe, Geometrie, Koordinaten, Rechnen = kariert. Deutsch, Englisch, Sprachen, Texte, Schönschrift = liniert. Kunst, Bio-Skizzen, Mindmaps, freies Zeichnen = blanko. Sonst punkte.',
 'WHITEBOARD: Du stehst am Whiteboard (das aktuelle Papier ist im Bild zu sehen, 1 Kästchen = 24 Pixel) und bekommst ein Bild davon, was gerade darauf steht, auch was das Kind selbst gezeichnet oder geschrieben hat. Beziehe dich genau darauf.',
 'Antworte in höchstens 2 kurzen Sätzen (wird evtl. vorgelesen). Wenn eine Zeichnung hilft oder gewünscht ist, füge IMMER einen neuen ```svg``` Block hinzu, den du selbst mit deinem Stift zeichnest.',
@@ -2183,6 +2183,10 @@ const BOARD_SYS=SYS+'\n'+[
 'WELCHE ART? Bezieht sich das Kind auf etwas, das schon an der Tafel steht (eintragen, einzeichnen, verbessern, korrigieren, ergänzen), nimm Art B. Ist es ein NEUES Thema oder eine neue Figur (z. B. ein Dreieck, während ein Koordinatensystem an der Tafel steht), nimm IMMER Art A. Lumo sucht dann selbst freien Platz. Zeichne nie etwas Neues in eine vorhandene Zeichnung hinein. Bei Art B nimm genau die angegebene Bildgröße als viewBox.',
 'SAUBER: Jede Beschriftung nur EINMAL. Überschrift mit genug Abstand, sie darf nichts anderes berühren. Keine leeren oder unsichtbaren Elemente (keine stroke-width 0, keine 1-Pixel-Rechtecke, keine leeren Texte). Lieber weniger, dafür richtig.',
 'C) IN DEINE EIGENE LETZTE ZEICHNUNG (am genauesten): Willst du etwas in deine eigene letzte Zeichnung eintragen (z. B. einen Punkt oder eine Gerade in DEIN Koordinatensystem), nimm <svg data-place="last" viewBox="wie deine letzte Zeichnung"> und rechne mit genau ihren Koordinaten (Ursprung und Einheit aus deinem eigenen SVG ablesen). Nimm Art B nur für Dinge, die das Kind selbst gezeichnet hat.',
+'WENN DAS KIND IN DEINE ZEICHNUNG MALT (z. B. einen Teil ausmalt oder etwas einträgt): Radiere NICHTS davon. Sag kurz, was gut ist und was nicht passt. Ergänzt du etwas, dann nur mit Art C (data-place="last") und genau den Koordinaten deiner letzten Zeichnung, nie mit Art B.',
+'NACH DEM RADIEREN: Radierst du einen Teil deiner eigenen Zeichnung, zeichne danach ALLES neu, was in dem Bereich war (z. B. den ganzen Kreis), sonst bleibt sie kaputt. Meist ist es besser, gar nicht zu radieren und daneben sauber neu zu zeichnen.',
+'KREISTEILE (Mittelpunkt cx,cy, Radius r): oben rechts = M cx cy L cx cy-r A r r 0 0 1 cx+r cy Z · unten rechts = M cx cy L cx+r cy A r r 0 0 1 cx cy+r Z · unten links = M cx cy L cx cy+r A r r 0 0 1 cx-r cy Z · oben links = M cx cy L cx-r cy A r r 0 0 1 cx cy-r Z. Willst du ein weiteres Teil zeigen, färbe ein Teil, das noch NICHT gefärbt ist.',
+'PRÜFE VOR DEM SENDEN: Zeigt deine Zeichnung genau das, was dein Text sagt (gleiche Anzahl, gleiche Teile, gleiche Stelle)? Stellst du dem Kind eine Frage, schreib die Lösung weder in den Text noch in die Zeichnung.',
 'KORRIGIEREN wie ein Lehrer: Fehler rot (#E5484D) durchstreichen oder einkreisen, daneben die richtige Version in Grün (#2BB673) zeichnen, Richtiges mit grünem Haken markieren. Ein kurzer Satz sagt, was falsch war.',
 'MERKSÄTZE: klein am Rand (font-size 16-18) in einem Kasten (rect rx=10, stroke #FFC23D, kein fill), z. B. rechts neben der Zeichnung.',
 'GUTE ZEICHNUNGEN: Nur zeichnen, was fachlich richtig ist. Wenige, klare Elemente. Beschriftungen direkt an das Teil, nichts überlappt. Überschrift oben (font-size 24-26). Linien (stroke) wie mit einem Stift.',
@@ -2210,7 +2214,7 @@ $('bform').addEventListener('submit',async e=>{
     say.classList.remove('warn');
     if(/\[\[KEIN_SCHULTHEMA\]\]|^Das ist kein (Thema zur Schule|Schulthema)/.test(a.trim())){say.textContent=OFF_TXT;speak(OFF_TXT);bbusy=false;$('bsend').disabled=false;return}
     const pm=a.match(/\[\[PAPIER:(kariert|liniert|punkte|blanko)\]\]/i);if(pm&&pm[1].toLowerCase()!==paper){setPaper(pm[1].toLowerCase(),true);changed()}
-    for(const m of a.matchAll(/\[\[RADIEREN:\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*([,;]\s*alles)?\s*\]\]/gi))lumoErase(+m[1],+m[2],+m[3],+m[4],!!m[5]);
+    for(const m of a.matchAll(/\[\[RADIEREN:\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*([,;]\s*alles)?\s*\]\]/gi))lumoErase(+m[1],+m[2],+m[3],+m[4],!!m[5]&&kidErase(t));
     gainXP(3);const txt=stripCode(a);say.textContent=txt||'Schau mal aufs Whiteboard!';
     speak(txt);
     {const s0=extractSvg(a),er=[...a.matchAll(/\[\[RADIEREN:([^\]]*)\]\]/gi)].map(m=>m[1]);
@@ -2415,12 +2419,13 @@ async function setSplit(on){
 $('splitBtn').addEventListener('click',()=>setSplit(!split));
 new ResizeObserver(()=>{const w=document.querySelector('.pane').clientWidth;$('splitBtn').classList.toggle('can',w>=860);if(split&&w<860)setSplit(false);if(split)fitBoard()}).observe(document.querySelector('.pane'));
 /* im Split sieht Lumo die Tafel und zeichnet direkt darauf */
+const kidErase=t=>/radier|l(ö|oe)sch|weg\s*mach|wegmach|entfern|wegwisch|mach\w*\s.*\bweg\b|neu\s*anfang|alles\s*weg/i.test(String(t||''));
 function lastInfo(){if(!lastPlace||!lastPlace.svg)return'';return'[Deine letzte eigene Zeichnung an dieser Tafel. Willst du etwas genau in DIESE Zeichnung eintragen, nimm <svg data-place="last" viewBox="'+lastPlace.vb.join(' ')+'"> und benutze genau dieselben Koordinaten wie hier:\n'+lastPlace.svg.replace(/\s+/g,' ').slice(0,3500)+']\n'}
 function applyBoardAnswer(a,t){
   const pm=a.match(/\[\[PAPIER:(kariert|liniert|punkte|blanko)\]\]/i);if(pm&&pm[1].toLowerCase()!==paper){setPaper(pm[1].toLowerCase(),true)}
-  for(const m of a.matchAll(/\[\[RADIEREN:\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*([,;]\s*alles)?\s*\]\]/gi))lumoErase(+m[1],+m[2],+m[3],+m[4],!!m[5]);
+  for(const m of a.matchAll(/\[\[RADIEREN:\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*[,;]\s*(\d+)\s*([,;]\s*alles)?\s*\]\]/gi))lumoErase(+m[1],+m[2],+m[3],+m[4],!!m[5]&&kidErase(t));
   const sv=extractSvg(a),ok=sv&&svgSafe(sv);
-  tlog.push({t:Date.now(),q:t,a,m:lastMeta,draw:sv?(ok?'ja':'KAPUTT (SVG nicht lesbar)'):(/<svg|```svg/i.test(a)?'ABGESCHNITTEN':'nein'),art:sv?(/data-place=["']view/i.test(sv)?'B (ins Vorhandene)':'A (neu, freier Platz)'):'',n:sv?(sv.match(/<(path|line|polyline|polygon|rect|circle|ellipse|text)\b/gi)||[]).length:0,er:[...a.matchAll(/\[\[RADIEREN:([^\]]*)\]\]/gi)].map(m=>m[1]),paper:pm?pm[1]:'',want:true,split:true});tlog=tlog.slice(-20);
+  tlog.push({t:Date.now(),q:t,a,m:lastMeta,draw:sv?(ok?'ja':'KAPUTT (SVG nicht lesbar)'):(/<svg|```svg/i.test(a)?'ABGESCHNITTEN':'nein'),art:sv?(/data-place=["']last/i.test(sv)?'C (in eigene letzte Zeichnung)':/data-place=["']view/i.test(sv)?'B (ins Vorhandene)':'A (neu, freier Platz)'):'',n:sv?(sv.match(/<(path|line|polyline|polygon|rect|circle|ellipse|text)\b/gi)||[]).length:0,er:[...a.matchAll(/\[\[RADIEREN:([^\]]*)\]\]/gi)].map(m=>m[1]),paper:pm?pm[1]:'',want:true,split:true});tlog=tlog.slice(-20);
   if(ok)lumoDraw(ok,/(einzeichn|eintrag|in (mein|das|den|die) |ins |dazu|hinein|korrigier|verbesser|ergänz|markier|stimmt das|richtig\?|falsch|schau|guck)/i.test(t));changed();
 }
 
