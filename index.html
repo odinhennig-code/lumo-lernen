@@ -764,6 +764,159 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
 .b.a.ontafel .draw{display:none}
 .tafelb{display:flex;align-items:center;gap:8px;margin-top:10px;border:0;border-radius:999px;background:#EEF3FB;padding:8px 14px 8px 10px;font:800 14px 'Nunito',sans-serif;color:var(--navy);cursor:pointer}
 .tafelb:hover{background:#E3ECFA}
+/* ================= Design 2.0: ruhiger, professioneller, mit Animationen ================= */
+/* Entwickler-Leiste: winzig oben am Rand, klappt beim Drüberfahren auf */
+.bar{position:fixed;top:0;left:50%;z-index:60;padding:3px 5px;gap:3px;flex-wrap:nowrap;background:rgba(18,22,34,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0 0 10px 10px;transform:translate(-50%,calc(-100% + 5px));transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s;opacity:.55}
+.bar::after{content:'';position:absolute;left:50%;bottom:1px;width:22px;height:3px;margin-left:-11px;border-radius:3px;background:rgba(255,255,255,.55);transition:opacity .2s}
+.bar:hover,.bar:focus-within{transform:translate(-50%,0);opacity:1}.bar:hover::after,.bar:focus-within::after{opacity:0}
+.bar .seg{gap:1px;padding-right:3px;border-right:1px solid rgba(255,255,255,.14)}.bar .seg:last-child{border:0;padding:0}
+.bar .seg button{width:26px;height:22px;padding:0;border:0;border-radius:6px;background:transparent;color:#C9D2E6;justify-content:center;gap:0;font-size:0}
+.bar .seg button svg{width:14px;height:14px}
+.bar .seg button:hover:not(:disabled){background:rgba(255,255,255,.12);color:#fff}
+.bar .seg button[aria-pressed=true]{background:#fff;color:#111}
+.stage{padding:18px}
+
+/* Lumo ohne kleines Profilbild: Antworten stehen sauber links */
+.b.a:not(.err):not(.off):not(.warn)::before{content:none}
+.b.a:not(.err):not(.off):not(.warn):not(.dots){padding:2px 2px}
+.b.a.dots{padding-left:4px}
+.chips{margin-left:0}
+
+/* Knöpfe unter Lumos Antwort: klein und in einer Reihe */
+.chips{flex-wrap:nowrap;overflow-x:auto;gap:6px;max-width:100%;margin-top:-6px;padding:2px 1px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips .chip{min-height:0;border-radius:999px;height:28px;padding:0 10px 0 8px;gap:5px;font:800 12px 'Nunito',sans-serif;background:#F5F8FD;box-shadow:inset 0 0 0 1px #E3EAF5;color:#33466F;flex:none;transition:background .15s,transform .15s}
+.chips .chip img{width:14px!important;height:14px!important;opacity:.75}
+.chips .chip:hover{background:#EAF1FC}
+.ages{height:28px;flex:none;background:#F5F8FD;box-shadow:inset 0 0 0 1px #E3EAF5;font-size:12px}
+.ages span{padding:0 4px 0 10px;color:#6A7BA6;white-space:nowrap}
+.ages button{height:28px;padding:0 8px;font-size:12px;border-left:1px solid #E3EAF5}
+.ages button:hover{background:#EAF1FC}
+
+/* Animationen in der ganzen App */
+@keyframes pin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.panel.on{animation:pin .38s cubic-bezier(.2,.8,.2,1) both}
+.msgs .b{animation:fadeUp .4s cubic-bezier(.2,.8,.2,1) both}
+.msgs .hi>*{animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both}
+.msgs .hi>*:nth-child(2){animation-delay:.05s}.msgs .hi>*:nth-child(3){animation-delay:.1s}.msgs .hi>*:nth-child(4){animation-delay:.15s}.msgs .hi>*:nth-child(5){animation-delay:.2s}
+.sugg .sg{animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both}
+.sugg .sg:nth-child(2){animation-delay:.06s}.sugg .sg:nth-child(3){animation-delay:.12s}.sugg .sg:nth-child(4){animation-delay:.18s}
+.drawer.open .dnav .ditem,.drawer.open .clist>*{animation:fadeUp .4s cubic-bezier(.2,.8,.2,1) both}
+.drawer.open .dnav .ditem:nth-child(2){animation-delay:.04s}.drawer.open .dnav .ditem:nth-child(3){animation-delay:.08s}
+#settings.on .group,#settings.on .pcard{animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both}
+#settings.on .group:nth-child(2){animation-delay:.04s}#settings.on .group:nth-child(3){animation-delay:.08s}#settings.on .group:nth-child(4){animation-delay:.12s}#settings.on .group:nth-child(5){animation-delay:.16s}#settings.on .group:nth-child(6){animation-delay:.2s}#settings.on .group:nth-child(7){animation-delay:.24s}
+.lcard,.vcard{animation:fadeUp .4s cubic-bezier(.2,.8,.2,1) both}
+.btn,.chip,.sg,.lcard,.ditem,.srow,.ucard,.dplus,.pplans button,.send,.mic,.ib{transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .16s,box-shadow .2s}
+.btn:active,.chip:active,.sg:active,.lcard:active,.ditem:active,button.srow:active,.ucard:active,.dplus:active,.pplans button:active,.send:active,.mic:active,.ib:active{transform:scale(.97)}
+.sg:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #DCE6F5,0 10px 24px -14px rgba(14,30,74,.35)}
+
+/* Ruhigeres, professionelleres Layout */
+.top{border-bottom:1px solid #EDF1F7}
+.ttl{font-weight:800;letter-spacing:-.01em}
+.composer{box-shadow:0 0 0 1px #E3EAF5,0 8px 28px -14px rgba(14,30,74,.28)}
+.ditem{border-radius:12px}
+.ditem[aria-current=true]{background:#fff;box-shadow:0 0 0 1px #E3EAF5}
+.sg{box-shadow:0 0 0 1px #E6EDF7;border-radius:16px}
+#settings .set{max-width:620px;width:100%;margin:0 auto}
+#settings .group{border-radius:18px}
+.pcard{position:relative}
+.pcard .avatar{cursor:pointer;position:relative;overflow:visible}
+.pcard .avatar::after{content:'';position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1E4A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 2px 8px rgba(14,30,74,.25)}
+
+/* Profilbilder */
+.avi{display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:900;overflow:hidden;line-height:1}
+.avi.e{font-size:1.25em}
+.avi.ring{box-shadow:0 0 0 2px #fff,0 0 0 4px #F2B33D}
+.uav.avi{font-size:16px}.avatar.avi{box-shadow:0 0 0 3px #fff,0 0 0 4.5px #E3EAF5}.avatar.avi.ring{box-shadow:0 0 0 3px #fff,0 0 0 6px #F2B33D}.pcard .avatar.avi{font-size:30px}
+.avsheet{position:absolute;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,18,40,.45);animation:fadeIn .25s both}
+.avsheet[hidden]{display:none}
+.avcard{width:100%;max-width:520px;max-height:92%;overflow:auto;background:#fff;border-radius:26px 26px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;animation:sheetUp .38s cubic-bezier(.2,.8,.2,1) both}
+.app.wide .avsheet{align-items:center}.app.wide .avcard{border-radius:26px}
+.avgrab{width:40px;height:5px;border-radius:5px;background:#DCE4F0;margin:0 auto}
+.avhead{display:flex;align-items:center;justify-content:space-between}.avhead h3{margin:0;font:900 19px 'Nunito',sans-serif}
+.avprev{display:flex;justify-content:center;padding:6px 0}
+.avprev .avi{width:108px;height:108px;font-size:46px;animation:popIn .35s cubic-bezier(.2,.8,.2,1)}
+.avlbl{font:900 12px 'Nunito',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8A99BC;display:flex;align-items:center;gap:6px}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.avgrid button{position:relative;aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;background:#F2F6FC;transition:transform .15s}
+.avgrid button:hover{transform:scale(1.07)}
+.avgrid button[aria-pressed=true]{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--blue)}
+.avgrid button.lk::after{content:'';position:absolute;right:-2px;top:-2px;width:17px;height:17px;border-radius:50%;background:#F2B33D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/10px no-repeat}
+.avgrid .ini{font:900 17px 'Nunito',sans-serif;color:var(--navy)}
+.avsave{height:50px}
+
+/* Lumo Plus: Seite */
+.plusp{gap:16px;max-width:560px}
+.plusp>*{flex-shrink:0}
+.phero2{position:relative;overflow:hidden;color:#fff;text-align:center;padding:30px 16px 18px;border-radius:28px;background:radial-gradient(120% 90% at 50% 0,#2A2F7A 0,#121A45 55%,#0B1533 100%);box-shadow:0 22px 44px -26px rgba(11,21,51,.9);display:flex;flex-direction:column;align-items:center;gap:8px}
+.phero2 .pglow{position:absolute;top:-10px;left:50%;width:280px;height:200px;margin-left:-140px;background:radial-gradient(closest-side,rgba(255,194,61,.45),transparent);filter:blur(10px);animation:glow 4s ease-in-out infinite;pointer-events:none}
+.pcrown2{position:relative;width:74px;height:74px;border-radius:24px;background:linear-gradient(135deg,#FFD66B,#E08A00);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px -12px rgba(255,180,40,.8);animation:floaty 3.5s ease-in-out infinite}
+.pcrown2 img{width:40px;height:40px}
+.phero2 h2{position:relative;margin:6px 0 0;font:900 32px 'Nunito',sans-serif;letter-spacing:-.02em}
+.phero2 h2 span{background:linear-gradient(90deg,#FFD66B,#FFB23D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.phero2 p{position:relative;margin:0;color:#B9C5E6;font-weight:700;max-width:320px}
+.pstat{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:12px}
+.pstat div{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center}
+.pstat b{font:900 22px 'Nunito',sans-serif;color:#FFD66B}.pstat small{font-size:11.5px;color:#B9C5E6;font-weight:700;text-align:center}
+.pcomp{background:#fff;border-radius:20px;box-shadow:0 0 0 1px #E6EDF7,0 18px 40px -24px rgba(14,30,74,.35);overflow:hidden}
+.pcomp table{width:100%;border-collapse:collapse;font-size:14px}
+.pcomp th{font:900 12px 'Nunito',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#8A99BC;padding:12px 10px;text-align:center}
+.pcomp th:first-child{text-align:left;padding-left:16px}
+.pcomp th.pl{color:#C47A00}
+.pcomp td{padding:11px 10px;border-top:1px solid #EEF2F8;text-align:center;font-weight:700;color:#5A6B92}
+.pcomp td:first-child{text-align:left;padding-left:16px;color:var(--navy);font-weight:800}
+.pcomp td.pl{background:#FFFAEE;color:#0E1E4A;font-weight:900}
+.pcomp .y{display:inline-block;width:20px;height:20px;border-radius:50%;background:#1E9E62 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;vertical-align:middle}
+.pcomp .n{display:inline-block;width:14px;height:2.5px;border-radius:2px;background:#C9D3E6;vertical-align:middle}
+.pplans button{padding:22px 8px 14px;border-radius:20px}
+.pplans button[aria-pressed=true]{transform:translateY(-3px)}
+.pbuy{position:relative;overflow:hidden;font-size:17px;box-shadow:0 14px 30px -14px rgba(224,138,0,.9)}
+.pbuy::after{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 2.8s ease-in-out infinite}
+.ptrust{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:#6A7BA6}
+.ptrust span{display:flex;align-items:center;gap:5px}.ptrust img{width:15px;height:15px}
+.pfaq{display:flex;flex-direction:column;gap:8px}
+.pfaq details{background:#F6F9FD;border-radius:14px;padding:12px 14px}
+.pfaq summary{font-weight:900;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.pfaq summary::after{content:'+';color:#8A99BC;font-weight:900}.pfaq details[open] summary::after{content:'–'}
+.pfaq p{margin:8px 0 0;font-size:14px;color:#5A6B92;font-weight:600}
+.plegal{text-align:center;font-size:12px;color:#8A99BC;font-weight:700}
+.plegal button{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
+.isplus .pbuy,.isplus .pplans{display:none}
+.pactive{display:none;text-align:center;background:#EAF8F0;color:#137A49;border-radius:16px;padding:14px;font-weight:900}
+.isplus .pactive{display:block}
+
+/* Plus-Werbung */
+.dplus{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:16px;padding:12px;margin-top:auto;cursor:pointer;text-align:left;color:#fff;background:linear-gradient(135deg,#17255C,#3B2A8C 60%,#6C3BD1);font-family:'Nunito',sans-serif;box-shadow:0 12px 26px -16px rgba(59,42,140,.9)}
+.dplus::after{content:'';position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:shine 3.6s ease-in-out infinite}
+.dplus .pc{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#FFD66B,#E08A00);display:flex;align-items:center;justify-content:center;flex:none}
+.dplus .pc img{width:20px;height:20px}
+.dplus b{display:block;font-size:14.5px}.dplus small{display:block;font-size:12px;color:#CFC8F5;font-weight:700}
+.dplus+.ucard{margin-top:8px}
+.isplus .dplus,.isplus .hplus,.isplus .crban{display:none!important}
+.hplus{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:7px 14px 7px 8px;margin:-6px 0 6px;cursor:pointer;font:800 13px 'Nunito',sans-serif;color:#5B3A00;background:linear-gradient(135deg,#FFF1CC,#FFE09A);box-shadow:0 0 0 1px #F6D58A}
+.hplus i{display:block;flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#FFD66B,#E08A00) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z'/%3E%3C/svg%3E") center/13px no-repeat}
+.crban{display:flex;align-items:center;gap:10px;margin:0 auto 8px;width:calc(100% - 28px);max-width:740px;border-radius:16px;padding:10px 12px;background:linear-gradient(135deg,#FFF6DF,#FFEBC2);box-shadow:0 0 0 1px #F3D38C;animation:fadeUp .4s both}
+.crban[hidden]{display:none}
+.crban span{flex:1;font-size:13.5px;font-weight:700;color:#5B3A00}.crban b{font-weight:900}
+.crban button{border:0;border-radius:999px;padding:8px 14px;font:900 13px 'Nunito',sans-serif;color:#fff;background:linear-gradient(135deg,#F2B33D,#E08A00);cursor:pointer;white-space:nowrap}
+
+/* Rechtliches */
+.legal{position:absolute;inset:0;z-index:45;background:#fff;display:flex;flex-direction:column;animation:fadeUp .3s both}
+.legal[hidden]{display:none}
+.legal .lgh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #EDF1F7}
+body.solo .legal .lgh{padding-top:calc(10px + env(safe-area-inset-top))}
+.legal .lgh b{font:900 17px 'Nunito',sans-serif}
+.legal iframe{flex:1;border:0;width:100%}
+.lgnote{margin:6px 0 0;text-align:center;font-size:12px;font-weight:700;color:#8A99BC;line-height:1.5}.lgnote button{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
+.lglinks{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;font-size:12px;font-weight:700;color:#8A99BC;margin-top:4px}
+.lglinks button{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -771,15 +924,15 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
 
 <header class="bar">
   <div class="seg" role="group" aria-label="Format wählen">
-    <button id="d-phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Handy</button>
-    <button id="d-tablet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Tablet</button>
-    <button id="d-desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Computer</button>
+    <button id="d-phone" title="Handy" aria-label="Handy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></button>
+    <button id="d-tablet" title="Tablet" aria-label="Tablet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18h2"/></svg></button>
+    <button id="d-desktop" title="Computer" aria-label="Computer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
   </div>
   <div class="seg" role="group" aria-label="Ausrichtung">
-    <button id="r-p">Hochformat</button>
-    <button id="r-l">Querformat</button>
+    <button id="r-p" title="Hochformat" aria-label="Hochformat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/></svg></button>
+    <button id="r-l" title="Querformat" aria-label="Querformat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/></svg></button>
   </div>
-  <div class="seg"><button id="restart" aria-label="App neu starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Neu starten</button></div>
+  <div class="seg"><button id="restart" aria-label="App neu starten" title="Neu starten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
 </header>
 
 <main class="stage" id="stage">
@@ -813,6 +966,8 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
               <p class="msg bad" id="fMsg" role="alert"></p>
               <button type="submit" class="btn main" id="fBtn">Konto erstellen</button>
               <p class="small"><span id="swTxt">Schon ein Konto?</span> <button type="button" id="login">Anmelden</button></p>
+              <p class="lgnote">Mit dem Fortfahren akzeptierst du die <button type="button" data-legal="agb">Nutzungsbedingungen</button> und die <button type="button" data-legal="datenschutz">Datenschutzerklärung</button>.</p>
+              <p class="lglinks"><button type="button" data-legal="impressum">Impressum</button><button type="button" data-legal="hilfe">Hilfe</button></p>
             </form>
           </section>
 
@@ -893,6 +1048,7 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
               <div class="dsep"></div>
               <div class="chead"><span>Chats</span><button class="newc" id="newChat"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/plus-math.png" alt="" width="20" height="20">Neu</button></div>
               <div class="clist" id="chatList"></div>
+              <button class="dplus" id="dPlus" type="button"><span class="pc"><img class="i8 w" src="https://img.icons8.com/fluency-systems-regular/96/crown.png" alt="" width="20" height="20"></span><span><b>Lumo Plus</b><small>5× mehr Credits und Extras</small></span></button>
               <button class="ucard" id="ucard" type="button"><span class="uav" id="uAv">?</span><span class="ut"><b id="uName">Du</b><small id="uLvl">Level 1</small><small class="ucr" id="uCr"></small></span><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/chevron-right.png" alt="" width="16" height="16"></button>
               <div class="dfoot">
                 <button class="ditem" id="openSet"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/settings.png" alt="" width="22" height="22">Einstellungen</button>
@@ -906,6 +1062,7 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
               <div class="trbox" id="trBox" hidden><div class="trcard"><div class="trhead"><b>Transkript</b><span class="trsp"></span><button class="btn main" id="trCopy" type="button">Kopieren</button><button class="tb" id="trClose" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><p class="trhint">Nur für dich als Admin. Kopieren und Claude schicken, dann kann Claude Lumo verbessern.</p><textarea id="trText" readonly></textarea></div></div>
               <div class="panel on" id="pChat">
                 <div class="msgs" id="msgs"></div>
+                <div class="crban" id="crBan" hidden><span id="crBanT"></span><button type="button" id="crBanB">Plus ansehen</button></div>
                 <form class="composer" id="composer">
                   <button type="button" class="mic" id="micChat" aria-label="Sprechen"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/microphone.png" alt="" width="22" height="22"></button>
                   <button type="button" class="mic" id="skBtn" aria-label="Zeichnen und Lumo schicken" title="Zeichnen"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/pencil.png" alt="" width="22" height="22"></button>
@@ -1014,22 +1171,32 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
                 <div class="fcard2"><div class="fch"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/bar-chart.png" alt="" width="20" height="20"><b>Diese Woche</b><span class="fwk" id="fWeekTot"></span></div><div class="fbars" id="fBars"></div><div class="llist" id="fHist"></div></div>
               </div></div>
               <div class="panel" id="pPlus"><div class="form1 plusp">
-                <div class="phero"><span class="pcrown"><img class="i8 w" src="https://img.icons8.com/fluency-systems-regular/96/crown.png" alt="" width="34" height="34"></span><h2>Lumo Plus</h2><p>Mehr lernen, mehr Möglichkeiten.</p></div>
-                <ul class="pben">
-                  <li><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/coins.png" alt="" width="22" height="22"><span><b>5× mehr Credits</b><small>150 statt 30 Nachrichten pro Tag</small></span></li>
-                  <li><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/paint-palette.png" alt="" width="22" height="22"><span><b>Farbthemen</b><small>Gestalte Lumo in deiner Lieblingsfarbe</small></span></li>
-                  <li><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/music.png" alt="" width="22" height="22"><span><b>Spotify, Apple Music & YouTube Music</b><small>Deine eigene Lernmusik im Lerntracker</small></span></li>
-                  <li><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/edit.png" alt="" width="22" height="22"><span><b>Profi-Zeichnungen</b><small>Genauere Zeichnungen mit dem besten Modell</small></span></li>
-                  <li><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/exam.png" alt="" width="22" height="22"><span><b>Testklassenarbeit Stufe 3</b><small>Die Profi-Stufe für die Eins</small></span></li>
-                </ul>
+                <div class="phero2"><span class="pglow"></span><span class="pcrown2"><img class="i8 w" src="https://img.icons8.com/fluency-systems-regular/96/crown.png" alt="" width="40" height="40"></span><h2>Lumo <span>Plus</span></h2><p>Mehr Fragen, schönere Zeichnungen und alles, was Lumo kann.</p>
+                  <div class="pstat"><div><b>150</b><small>Credits am Tag</small></div><div><b>5×</b><small>mehr als Free</small></div><div><b>Pro</b><small>Zeichnungen</small></div></div></div>
+                <div class="pactive">Du hast Lumo Plus. Viel Spaß beim Lernen!</div>
+                <div class="pcomp"><table><thead><tr><th></th><th>Free</th><th class="pl">Plus</th></tr></thead><tbody>
+                  <tr><td>Credits pro Tag</td><td>30</td><td class="pl">150</td></tr>
+                  <tr><td>Profi-Zeichnungen</td><td><i class="n"></i></td><td class="pl"><i class="y"></i></td></tr>
+                  <tr><td>Testklassenarbeit Stufe 3</td><td><i class="n"></i></td><td class="pl"><i class="y"></i></td></tr>
+                  <tr><td>Farbthemen</td><td>1</td><td class="pl">5</td></tr>
+                  <tr><td>Eigene Lernmusik</td><td><i class="n"></i></td><td class="pl"><i class="y"></i></td></tr>
+                  <tr><td>Profilbild-Extras</td><td><i class="n"></i></td><td class="pl"><i class="y"></i></td></tr>
+                  <tr><td>Lernvideos, Karteikarten, Whiteboard</td><td><i class="y"></i></td><td class="pl"><i class="y"></i></td></tr>
+                </tbody></table></div>
                 <div class="pplans" id="pPlans2">
                   <button type="button" data-p="woche"><b>Woche</b><span>5 €</span><small>pro Woche</small></button>
                   <button type="button" data-p="monat" aria-pressed="true"><em>Beliebt</em><b>Monat</b><span>10 €</span><small>pro Monat</small></button>
                   <button type="button" data-p="jahr"><em class="g">−58 %</em><b>Jahr</b><span>50 €</span><small>≈ 4,17 € pro Monat</small></button>
                 </div>
-                <button class="btn main pbuy" id="pBuy" type="button">Weiter</button>
+                <button class="btn main pbuy" id="pBuy" type="button">Lumo Plus holen</button>
                 <p class="msg" id="pBuyMsg" role="status"></p>
-                <p class="hint center">Abo verlängert sich automatisch und ist jederzeit kündbar. Unter 18 nur mit Erlaubnis deiner Eltern.</p>
+                <div class="ptrust"><span><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/cancel.png" alt="" width="15" height="15">Jederzeit kündbar</span><span><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/lock.png" alt="" width="15" height="15">Sicher bezahlen</span><span><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/family.png" alt="" width="15" height="15">Mit Eltern</span></div>
+                <div class="pfaq">
+                  <details><summary>Was sind Credits?</summary><p>Jede Frage an Lumo kostet einen Credit. Mit Free hast du 30 pro Tag, mit Plus 150. Um 0 Uhr gibt es neue.</p></details>
+                  <details><summary>Kann ich jederzeit kündigen?</summary><p>Ja. Das Abo verlängert sich automatisch, du kannst es aber jederzeit zum Ende der Laufzeit kündigen.</p></details>
+                  <details><summary>Ich bin unter 18. Darf ich Plus holen?</summary><p>Nur mit Erlaubnis deiner Eltern. Am besten holt ihr Plus zusammen.</p></details>
+                </div>
+                <p class="plegal">Mit dem Kauf akzeptierst du die <button type="button" data-legal="agb">Nutzungsbedingungen</button> und die <button type="button" data-legal="datenschutz">Datenschutzerklärung</button>.</p>
               </div></div>
               <div class="panel" id="pVideos"><div class="form1">
                 <div class="lhead"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/video-playlist.png" alt="" width="34" height="34"><div><h2>Lernvideos</h2><p>Kurze Erklärvideos von Lumo. Lumo zeigt sie dir auch im Chat, wenn sie zum Thema passen.</p></div></div>
@@ -1051,11 +1218,22 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
               </div></div>
             </div>
           </section>
+          <div class="avsheet" id="avSheet" hidden role="dialog" aria-modal="true" aria-labelledby="avT"><div class="avcard">
+            <div class="avgrab"></div>
+            <div class="avhead"><h3 id="avT">Dein Profilbild</h3><button class="ib" id="avX" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+            <div class="avprev" id="avPrev"></div>
+            <div class="avlbl">Motiv</div><div class="avgrid" id="avEm"></div>
+            <div class="avlbl">Hintergrund</div><div class="avgrid" id="avBg"></div>
+            <div class="avlbl">Rahmen</div><div class="avgrid" id="avRing"></div>
+            <p class="msg" id="avMsg" role="status"></p>
+            <button class="btn main avsave" id="avSave" type="button">Speichern</button>
+          </div></div>
+          <div class="legal" id="legal" hidden role="dialog" aria-modal="true"><div class="lgh"><button class="back" id="legalX" type="button" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><b id="legalT">Rechtliches</b></div><iframe id="legalF" title="Rechtliches"></iframe></div>
           <section class="view" id="settings">
             <div class="sbar"><button class="back" id="closeSet" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h2 id="setTitle">Einstellungen</h2></div>
             <div class="set" id="setMain">
               <div class="pcard">
-                <div class="avatar" id="pAv">?</div>
+                <div class="avatar" id="pAv" role="button" tabindex="0" aria-label="Profilbild ändern">?</div>
                 <div class="pinfo"><div class="pname" id="pName">–</div><div class="pmail" id="pMail">–</div></div>
                 <div class="ptags" id="pTags"></div>
                 <button class="btn google pedit" id="pEdit" type="button">Profil bearbeiten</button>
@@ -1079,11 +1257,19 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
                 <div class="gt">Konto</div>
                 <button class="srow" type="button" id="setLogout"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="st">Abmelden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
                 <button class="srow danger" type="button" id="delChats"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></span><span class="st">Alle Chats löschen<small id="delHint">Kann nicht rückgängig gemacht werden</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+                <button class="srow danger" type="button" id="delAcc"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-7 8-7 1.5 0 2.9.3 4 1M16 17l5 5M21 17l-5 5"/></svg></span><span class="st">Konto löschen<small id="delAccHint">Löscht dein Konto und alle Daten</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
               </div>
               <div class="group" id="devGroup" hidden>
                 <div class="gt">Entwickler</div>
                 <label class="srow"><span class="si"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/crown.png" alt="" width="20" height="20"></span><span class="st">Plus für mich (Test)<small>Schaltet Plus 30 Tage für dein Konto frei</small></span><input type="checkbox" class="sw" id="optMyPlus"></label>
                 <button class="srow" type="button" id="openDev"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span><span class="st">Entwicklereinstellungen<small>KI-Schlüssel, Kosten, Modell, Warnungen</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="group">
+                <div class="gt">Hilfe & Rechtliches</div>
+                <button class="srow" type="button" data-legal="hilfe"><span class="si"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/help.png" alt="" width="20" height="20"></span><span class="st">Hilfe & Kontakt<small>Fragen, Probleme, Feedback</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+                <button class="srow" type="button" data-legal="datenschutz"><span class="si"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/privacy-policy.png" alt="" width="20" height="20"></span><span class="st">Datenschutz<small>Was mit deinen Daten passiert</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+                <button class="srow" type="button" data-legal="agb"><span class="si"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/terms-and-conditions.png" alt="" width="20" height="20"></span><span class="st">Nutzungsbedingungen<small>Regeln und Abo-Bedingungen</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+                <button class="srow" type="button" data-legal="impressum"><span class="si"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/info.png" alt="" width="20" height="20"></span><span class="st">Impressum<small>Wer hinter Lumo steht</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
               </div>
               <div class="group">
                 <div class="gt">Info</div>
@@ -1294,10 +1480,11 @@ $('form').addEventListener('submit',e=>{
   if(p.length<8){setErr(F.pw,'e-pw','Das Passwort braucht mindestens 8 Zeichen.');ok=false}
   if(ok)auth(n,m,p);
 });
-const GOOGLE_ON=false;
+let gOK=null;
+async function googleOn(){if(gOK!==null)return gOK;try{const r=await fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}});const j=await r.json();gOK=!!(j.external&&j.external.google)}catch(e){gOK=false}return gOK}
 $('google').addEventListener('click',async()=>{
-  if(!GOOGLE_ON){$('fMsg').textContent='Die Anmeldung mit Google kommt bald. Nutze bis dahin E-Mail.';return}
   if(!sb)return fail('Keine Verbindung zum Server.');
+  if(!await googleOn()){$('fMsg').textContent='Die Anmeldung mit Google kommt bald. Nutze bis dahin E-Mail.';return}
   const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
   if(error)fail(/not enabled|provider/i.test(error.message)?'Die Anmeldung mit Google kommt bald. Nutze bis dahin E-Mail.':error.message);
 });
@@ -1396,7 +1583,7 @@ $('openDev').addEventListener('click',()=>{setPage(true);renderSet();renderFlags
 async function renderProfile(){
   if(!sb)return;const{data}=await sb.auth.getUser();const u=data&&data.user;if(!u)return;
   const n=(u.user_metadata&&(u.user_metadata.first_name||u.user_metadata.full_name||u.user_metadata.name))||u.email.split('@')[0];
-  $('pName').textContent=n;$('pMail').textContent=u.email;$('pAv').textContent=n.trim().charAt(0).toUpperCase();
+  $('pName').textContent=n;$('pMail').textContent=u.email;avPaint($('pAv'),null,n);
   const p=await loadProfile(),T=$('pTags');T.textContent='';
   const tag=(t,strong)=>{const e=document.createElement('span');e.className='tag'+(strong?' s':'');e.textContent=t;T.appendChild(e)};
   if(p){tag(p.klasse+'. Klasse',true);tag(p.schulform,true);tag(p.bundesland);tag(p.alter_jahre+' Jahre');(p.faecher||[]).forEach(f=>tag(f))}else tag('Noch kein Lernprofil');
@@ -1588,7 +1775,7 @@ function bubble(role,text,cls,img){
   $('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
 function renderMsgs(){
   const M=$('msgs');M.textContent='';
-  if(!chat||!chat.msgs.length){M.innerHTML='<div class="hi"><div class="logo"><div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div></div><h2 class="hig"></h2><p class="his">Was möchtest du heute lernen?</p><div class="sugg"></div></div>';
+  if(!chat||!chat.msgs.length){M.innerHTML='<div class="hi"><div class="logo"><div class="word">lum<span class="o"></span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C12.8 8.5 15.5 11.2 23 12 C15.5 12.8 12.8 15.5 12 23 C11.2 15.5 8.5 12.8 1 12 C8.5 11.2 11.2 8.5 12 1 Z"/></svg></div></div><h2 class="hig"></h2><p class="his">Was möchtest du heute lernen?</p><button class="hplus" type="button"><i></i>Lumo Plus: 5× mehr Credits</button><div class="sugg"></div></div>';M.querySelector('.hplus').addEventListener('click',openPlus);
     M.querySelector('.hig').textContent=(userName?'Hallo, '+userName+'!':'Hallo!');
     const SG=[['calculator','Erklär mir Brüche','Mathe'],['language','Hilf mir mit englischen Vokabeln','Englisch'],['leaf','Wie ist eine Pflanzenzelle aufgebaut?','Biologie'],['literature','Wie schreibe ich eine gute Erörterung?','Deutsch']];
     for(const[i,t,f]of SG){const b=document.createElement('button');b.type='button';b.className='sg';b.innerHTML='<img class="i8" src="'+I8+i+'.png" alt="" width="20" height="20">';const sp=document.createElement('span');const bb=document.createElement('b');bb.textContent=t;const sm=document.createElement('small');sm.textContent=f;sp.append(bb,sm);b.appendChild(sp);b.addEventListener('click',()=>sendChat(t));M.querySelector('.sugg').appendChild(b)}
@@ -1603,7 +1790,7 @@ const dayOf=ms=>berlin(new Date(ms));
 function liveStreak(){const t=dayOf(Date.now()),y=dayOf(Date.now()-864e5);return me.last===t||me.last===y?me.streak:0}
 function renderMe(){const st=liveStreak(),li=lvlInfo(me.xp),today=me.last===dayOf(Date.now());
   $('stNum').textContent=st;$('streakBtn').classList.toggle('lit',today);$('streakBtn').title=today?'Heute schon gelernt!':'Lerne heute, damit deine Streak weiterläuft';
-  $('uName').textContent=userName||'Du';$('uAv').textContent=(userName||'L').slice(0,1).toUpperCase();$('uLvl').textContent='Level '+li.L+' · '+st+' Tage Streak';
+  $('uName').textContent=userName||'Du';avPaint($('uAv'));$('uLvl').textContent='Level '+li.L+' · '+st+' Tage Streak';
   $('pStreak').textContent=st;$('pBest').textContent=Math.max(me.best,st);$('pXp').textContent=me.xp;$('pLvl').textContent='Level '+li.L;$('pNext').textContent=li.rest+' / '+li.need+' XP bis Level '+(li.L+1);$('pBar').style.width=(li.rest/li.need*100)+'%';
   const W=$('pWeek');W.textContent='';for(let i=6;i>=0;i--){const ms=Date.now()-i*864e5,d=document.createElement('div');const on=st>0&&i<st+(today?0:1)&&!(i===0&&!today);d.className=on?'on':'';
     const k=document.createElement('i');d.appendChild(k);const e=document.createElement('small');e.textContent=new Date(ms).toLocaleDateString('de-DE',{weekday:'short',timeZone:'Europe/Berlin'}).slice(0,2);d.appendChild(e);W.appendChild(d)}}
@@ -1646,7 +1833,7 @@ function abOpen(){const k=AB[abI].k;if(k==='test')openTest(false);else if(k==='c
 $('abL').addEventListener('click',()=>abGo(Math.max(0,abI-1)));$('abR').addEventListener('click',()=>abGo(Math.min(AB.length-1,abI+1)));$('abGo').addEventListener('click',abOpen);
 function startMain(user){
   uid=user&&user.id?user.id:'gast';
-  const md=(user&&user.user_metadata)||{};userName=String(md.first_name||md.given_name||md.name||md.full_name||'').split(' ')[0];loadMe();$('devGroup').hidden=true;checkAdmin(uid);chat=null;renderMsgs();loadChats();panel('pChat','Chat');show('main');
+  const md=(user&&user.user_metadata)||{};userName=String(md.first_name||md.given_name||md.name||md.full_name||'').split(' ')[0];avUse(user);loadMe();$('devGroup').hidden=true;checkAdmin(uid);chat=null;renderMsgs();loadChats();panel('pChat','Chat');show('main');
 }
 const ta=$('ask');
 ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px'});
@@ -2047,9 +2234,9 @@ function chips(){
   if(last.role!=='assistant'||/^(WARNUNG: Lumo gibt keine|Das ist kein (Thema zur Schule|Schulthema))/.test(last.content.trim())||last.content.includes('[[KEIN_SCHULTHEMA]]'))return;
   const w=document.createElement('div');w.className='chips';
   const mk=(icon,label,fn)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=IC8(icon);b.append(label);b.addEventListener('click',fn);w.appendChild(b)};
-  mk('literature','Ganzes Thema erklären',()=>sendChat('Erklär mir bitte das ganze Thema.',{sys:OVERVIEW,max:2200}));
-  const ag=document.createElement('div');ag.className='ages';const sp=document.createElement('span');sp.textContent='Erklär’s wie für';ag.appendChild(sp);
-  for(const n of[5,10,20]){const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-label','Wie für '+n+'-Jährige');b.addEventListener('click',()=>sendChat('Erklär mir das nochmal, als wäre ich '+n+' Jahre alt.',{sys:AGE(n),max:900}));ag.appendChild(b)}
+  mk('literature','Ganzes Thema',()=>sendChat('Erklär mir bitte das ganze Thema.',{sys:OVERVIEW,max:2200}));
+  const ag=document.createElement('div');ag.className='ages';const sp=document.createElement('span');sp.textContent='Wie für';ag.appendChild(sp);
+  for(const n of[5,10,20]){const b=document.createElement('button');b.type='button';b.textContent=n;b.title='Erklär’s wie für '+n+'-Jährige';b.setAttribute('aria-label','Wie für '+n+'-Jährige');b.addEventListener('click',()=>sendChat('Erklär mir das nochmal, als wäre ich '+n+' Jahre alt.',{sys:AGE(n),max:900}));ag.appendChild(b)}
   w.appendChild(ag);
   mk('note','Karteikarten',()=>cardsFromChat());
   mk('exam','Testklassenarbeit',()=>openTest(true));
@@ -2248,7 +2435,7 @@ function renderCredit(){const c=credit;if(c.credits_max==null)return;const inf=c
   $('crLeft').textContent=inf?'Unbegrenzt':c.credits_left+' von '+c.credits_max+' Credits übrig';$('crBar').style.width=(inf?100:c.credits_left/c.credits_max*100)+'%';
   $('setPlus').hidden=c.plus||c.admin;$('optMyPlus').checked=!!c.plus;
   const out=!inf&&c.credits_left<=0;$('ask').placeholder=out?'Keine Credits mehr. Neue gibt es um 0 Uhr.':'Frag Lumo etwas …';$('ucard').classList.toggle('low',!inf&&c.credits_left<=5);
-  document.querySelectorAll('.lockp').forEach(x=>x.hidden=isPlus());
+  document.querySelectorAll('.lockp').forEach(x=>x.hidden=isPlus());plusAds();
 }
 async function loadCredit(){if(!sb)return;try{const{data}=await sb.functions.invoke('chat',{body:{status:true}});setCredit(data)}catch(e){}}
 function openPlus(){if(!$('main').classList.contains('on'))show('main');panel('pPlus','Lumo Plus')}
@@ -2478,6 +2665,69 @@ window.addEventListener('appinstalled',()=>{instEv=null;$('installRow').hidden=t
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone){$('installRow').hidden=false;$('installSub').textContent='Im Safari: Teilen-Knopf, dann „Zum Home-Bildschirm“'}
 $('installRow').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$('installRow').hidden=true});
 $('restart').addEventListener('click',splash);
+/* ================= Profilbilder ================= */
+const AV_BG=[['#5B8DEF','#1E3A8A'],['#34D3B4','#0F766E'],['#FF9A62','#E0480F'],['#B794FF','#6D28D9'],['#FF7EB3','#BE185D'],['#6EC8FF','#1D6FD6'],
+  ['#FFD66B','#E08A00'],['#1B1F55','#7C3AED'],['#00C9A7','#845EF7'],['#FF5F6D','#FFC371'],['#2B2F3A','#5A6275'],['#43E97B','#22B8CF']];
+const AV_FREE=6;
+const AV_EM=['','🦊','🐼','🐸','🦁','🐯','🐨','🐵','🦄','🐙','🐢','🦉','🐬','🐱','🐶','🐰','🦖','🐝','🚀','⚽','🎮','🎨','🎸','📚','🌟','🌈','🍕','🧠','👾','😎'];
+let myAv={b:0,e:'',r:0},avDraft=null;
+function avValid(a){return a&&typeof a==='object'&&AV_BG[a.b]&&AV_EM.includes(a.e||'')?{b:a.b,e:a.e||'',r:a.r?1:0}:null}
+function avPaint(el,a,name){a=a||myAv;const g=AV_BG[a.b]||AV_BG[0];el.classList.add('avi');el.classList.toggle('e',!!a.e);el.classList.toggle('ring',!!a.r);el.style.background='linear-gradient(135deg,'+g[0]+','+g[1]+')';el.textContent=a.e||(String(name||userName||'L').trim().charAt(0).toUpperCase()||'L')}
+function avUse(user){let a=null;try{a=avValid(user&&user.user_metadata&&user.user_metadata.av)||avValid(JSON.parse(localStorage.getItem('lumo-av')||'null'))}catch(e){}myAv=a||{b:0,e:'',r:0};avPaint($('uAv'))}
+function avBuild(){
+  const nm=$('pName').textContent!=='–'?$('pName').textContent:userName;
+  const P=$('avPrev');P.textContent='';const d=document.createElement('div');P.appendChild(d);avPaint(d,avDraft,nm);
+  const E=$('avEm');E.textContent='';
+  for(const e of AV_EM){const b=document.createElement('button');b.type='button';if(e){b.textContent=e;b.setAttribute('aria-label','Motiv '+e)}else{b.className='ini';b.textContent=String(nm||'L').charAt(0).toUpperCase();b.title=b.ariaLabel='Anfangsbuchstabe'}
+    b.setAttribute('aria-pressed',avDraft.e===e);b.addEventListener('click',()=>{avDraft.e=e;avBuild()});E.appendChild(b)}
+  const B=$('avBg');B.textContent='';
+  AV_BG.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.style.background='linear-gradient(135deg,'+g[0]+','+g[1]+')';b.setAttribute('aria-label','Hintergrund '+(i+1)+(i>=AV_FREE?' (Plus)':''));const lk=i>=AV_FREE&&!isPlus();b.classList.toggle('lk',lk);
+    b.setAttribute('aria-pressed',avDraft.b===i);b.addEventListener('click',()=>{if(lk)return avToPlus();avDraft.b=i;avBuild()});B.appendChild(b)});
+  const Rg=$('avRing');Rg.textContent='';
+  for(const r of[0,1]){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',r?'Goldrahmen (Plus)':'Kein Rahmen');b.style.background=r?'conic-gradient(from 0deg,#FFE29A,#E08A00,#FFD66B,#B86E00,#FFE29A)':'#F2F6FC';if(!r){b.className='ini';b.textContent='–'}
+    const lk=r&&!isPlus();b.classList.toggle('lk',!!lk);b.setAttribute('aria-pressed',avDraft.r===r);b.addEventListener('click',()=>{if(lk)return avToPlus();avDraft.r=r;avBuild()});Rg.appendChild(b)}
+}
+function avOpen(){avDraft={...myAv};$('avMsg').textContent='';avBuild();$('avSheet').hidden=false}
+function avClose(){$('avSheet').hidden=true}
+function avToPlus(){avClose();openPlus()}
+$('pAv').addEventListener('click',avOpen);$('pAv').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();avOpen()}});
+$('avX').addEventListener('click',avClose);$('avSheet').addEventListener('click',e=>{if(e.target===$('avSheet'))avClose()});
+$('avSave').addEventListener('click',async()=>{
+  const b=$('avSave');busyBtn(b,true,'Speichert …');
+  if(sb){const{error}=await sb.auth.updateUser({data:{av:avDraft}});if(error){busyBtn(b,false);$('avMsg').className='msg bad';$('avMsg').textContent='Das hat nicht geklappt. Versuch es nochmal.';return}}
+  myAv={...avDraft};try{localStorage.setItem('lumo-av',JSON.stringify(myAv))}catch(e){}
+  avPaint($('uAv'));avPaint($('pAv'),null,$('pName').textContent);busyBtn(b,false);avClose();
+});
+
+/* ================= Plus-Werbung ================= */
+$('dPlus').addEventListener('click',openPlus);
+$('crBanB').addEventListener('click',openPlus);
+function plusAds(){const c=credit,app=document.querySelector('.app');app.classList.toggle('isplus',isPlus());
+  const show=!isPlus()&&c.credits_max!=null&&c.credits_max<9999&&c.credits_left<=5;$('crBan').hidden=!show;
+  if(show){const T=$('crBanT');T.textContent='';const b=document.createElement('b');
+    if(c.credits_left<=0){b.textContent='Keine Credits mehr für heute.';T.append(b,' Mit Plus hast du 150 am Tag.')}
+    else{b.textContent='Nur noch '+c.credits_left+' Credit'+(c.credits_left===1?'':'s')+' heute.';T.append(b,' Mit Plus bekommst du 150 am Tag.')}}}
+
+/* ================= Rechtliches ================= */
+const LEGAL={impressum:'Impressum',datenschutz:'Datenschutz',agb:'Nutzungsbedingungen',hilfe:'Hilfe & Kontakt'};
+function openLegal(k){if(!LEGAL[k])return;$('legalT').textContent=LEGAL[k];$('legalF').src='legal/'+k;$('legal').hidden=false}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-legal]');if(b){e.preventDefault();openLegal(b.dataset.legal)}});
+$('legalX').addEventListener('click',()=>{$('legal').hidden=true;$('legalF').removeAttribute('src')});
+
+/* ================= Konto löschen ================= */
+let accArmed=false;
+$('delAcc').addEventListener('click',async()=>{
+  const H=$('delAccHint');
+  if(!accArmed){accArmed=true;H.textContent='Nochmal tippen: Alles wird endgültig gelöscht';setTimeout(()=>{if(accArmed){accArmed=false;H.textContent='Löscht dein Konto und alle Daten'}},5000);return}
+  accArmed=false;if(!sb)return;H.textContent='Wird gelöscht …';
+  for(const t of['chats','learn','boards'])try{await sb.from(t).delete().eq('user_id',uid)}catch(e){}
+  let full=false;try{const{error}=await sb.rpc('delete_me');full=!error}catch(e){}
+  if(!full)try{await sb.from('profiles').delete().eq('user_id',uid)}catch(e){}
+  try{localStorage.removeItem('lumo-av')}catch(e){}
+  H.textContent=full?'Dein Konto wurde gelöscht.':'Deine Daten wurden gelöscht.';
+  setTimeout(()=>$('logout').click(),1200);
+});
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 layout();
 splash();
