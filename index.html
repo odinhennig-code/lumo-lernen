@@ -1892,15 +1892,18 @@ function seg(it,x0,y0,x1,y1,w){setT();cx.save();cx.globalCompositeOperation=it.e
 function changed(){clearTimeout(saveT);saveT=setTimeout(saveBoard,1200)}
 
 /* --- Eingabe: Stift, Finger, Maus --- */
-const ptrs=new Map(),tch=new Map();let stroke=null,penSeen=false,pinch=null,panStart=null,tpinch=null;
+const ptrs=new Map(),tch=new Map();let stroke=null,penSeen=false,pinch=null,panStart=null,tpinch=null;try{penSeen=localStorage.getItem('lumo-pen')==='1'}catch(e){}
 function screenPt(e){const r=cv.getBoundingClientRect(),k=scaleK();return[(e.clientX-r.left)/k,(e.clientY-r.top)/k]}
 cv.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='pen')penSeen=true;
-  if(e.pointerType==='touch'&&penSeen){ /* Handballen-Schutz: Hand darf aufliegen. Nur zwei Finger (ohne Stift) zoomen und verschieben */
+  if(e.pointerType==='pen'){if(!penSeen){penSeen=true;try{localStorage.setItem('lumo-pen','1')}catch(_){}}
+    /* hat die Hand vor dem Stift schon einen Strich angefangen, weg damit */
+    if(stroke&&stroke.ptype==='touch'){const i=items.indexOf(stroke);if(i>=0)items.splice(i,1);stroke=null;for(const[id,P]of[...ptrs])if(P.type==='touch'){ptrs.delete(id);tch.set(id,P.sp)}pinch=null;panStart=null;render()}}
+  const palm=e.pointerType==='touch'&&(penSeen||(e.width>34&&e.height>34));
+  if(palm){ /* Handballen-Schutz: Hand darf aufliegen. Nur zwei Finger (ohne Stift) zoomen und verschieben */
     tch.set(e.pointerId,screenPt(e));try{cv.setPointerCapture(e.pointerId)}catch(_){}
     if(tch.size===2&&!stroke&&!ptrs.size){const[a,b]=[...tch.values()];tpinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2],v:{...view}}}else tpinch=null;
     return}
-  cv.setPointerCapture(e.pointerId);const sp=screenPt(e);ptrs.set(e.pointerId,{sp,type:e.pointerType});
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}const sp=screenPt(e);ptrs.set(e.pointerId,{sp,type:e.pointerType});
   const touchPan=false;
   if(ptrs.size===2){stroke=null;const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.sp[0]-b.sp[0],a.sp[1]-b.sp[1]),m:[(a.sp[0]+b.sp[0])/2,(a.sp[1]+b.sp[1])/2],v:{...view}};return}
   if(tool==='hand'||touchPan||e.button===1||e.button===2){panStart={sp,v:{...view}};return}
@@ -2168,11 +2171,18 @@ function attachMic(btn,field,onFinal){
 let voice=null;
 function pickVoice(){const v=speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang));voice=v.find(x=>/natural|online|neural/i.test(x.name))||v.find(x=>/google/i.test(x.name))||v.find(x=>/anna|petra|helena|katja/i.test(x.name))||v[0]||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+/* Safari/iPad: Sprache erst nach einer Berührung freischalten, Äußerung festhalten (sonst bricht Safari ab), kurz nach cancel warten */
+let spUnlocked=false;const spKeep=[];
+function spUnlock(){if(spUnlocked||!('speechSynthesis' in window))return;spUnlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='de-DE';speechSynthesis.speak(u)}catch(e){}if(!voice)pickVoice()}
+document.addEventListener('pointerup',spUnlock,{capture:true});document.addEventListener('touchend',spUnlock,{capture:true});document.addEventListener('keydown',spUnlock,{capture:true});
+function sayU(u){if(!('speechSynthesis' in window))return;if(!voice)pickVoice();if(voice&&!u.voice)u.voice=voice;spKeep.push(u);if(spKeep.length>6)spKeep.shift();
+  const go=()=>{try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)};
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,80)}else go()}
 function stopSpeak(){if('speechSynthesis' in window)speechSynthesis.cancel()}
 function speak(text){
   if(!('speechSynthesis' in window)||!$('spk').classList.contains('on'))return;
-  stopSpeak();const clean=text.replace(/```[\s\S]*?```/g,'').replace(/\*\*/g,'').replace(/^\s*[-•]\s+/gm,'').trim();if(!clean)return;
-  const u=new SpeechSynthesisUtterance(clean);u.lang='de-DE';if(voice)u.voice=voice;u.rate=1.02;u.pitch=1.05;speechSynthesis.speak(u);
+  const clean=text.replace(/```[\s\S]*?```/g,'').replace(/\*\*/g,'').replace(/^\s*[-•]\s+/gm,'').trim();if(!clean)return;
+  const u=new SpeechSynthesisUtterance(clean);u.lang='de-DE';if(voice)u.voice=voice;u.rate=1.02;u.pitch=1.05;sayU(u);
 }
 function setSpk(on){$('spk').classList.toggle('on',on);if($('optSpeak'))$('optSpeak').checked=on;$('spk').setAttribute('aria-pressed',on);try{localStorage.setItem('lumo-spk',on?'1':'0')}catch(e){}if(!on)stopSpeak()}
 try{setSpk(localStorage.getItem('lumo-spk')==='1')}catch(e){}
@@ -2545,7 +2555,7 @@ function msgActs(d,text){const w=document.createElement('div');w.className='acts
   const mk=(icon,label,fn)=>{const b=document.createElement('button');b.type='button';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<img class="i8" src="'+I8+icon+'.png" alt="" width="16" height="16">';b.addEventListener('click',()=>fn(b));w.appendChild(b);return b};
   const plain=stripCode(text).replace(/\[\[[^\]]+\]\]/g,'');
   mk('copy','Kopieren',async b=>{try{await navigator.clipboard.writeText(plain)}catch(e){}b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1200)});
-  mk('speaker','Vorlesen',()=>{stopSpeak();if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(plain);if(voice)u.voice=voice;u.lang='de-DE';u.rate=1;speechSynthesis.speak(u)});
+  mk('speaker','Vorlesen',()=>{stopSpeak();if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(plain);if(voice)u.voice=voice;u.lang='de-DE';u.rate=1;sayU(u)});
   mk('refresh','Neu antworten',()=>regen(d));
   const up=mk('like','Gute Antwort',()=>rate(d,1,up,dn)),dn=mk('dislike','Schlechte Antwort',()=>rate(d,-1,up,dn));
   return w}
@@ -2581,7 +2591,7 @@ function vpRun(sc){clearTimeout(vpS.t);vpStopAudio();const next=()=>{if(vpS.play
     au.onended=fin;au.onerror=()=>{vpS.au=null;vpS.t=setTimeout(()=>vpGo(vpS.i+1),vpDur(sc)*1000)};
     au.onloadedmetadata=()=>{const b=$('vpSeg').children[vpS.i];if(b&&b.firstChild&&isFinite(au.duration))b.firstChild.style.animationDuration=(au.duration+0.9)+'s'};
     au.play().catch(()=>{vpS.t=setTimeout(()=>vpGo(vpS.i+1),vpDur(sc)*1000)});vpS.t=setTimeout(fin,(vpDur(sc)+25)*1000);return}
-  if(vpS.snd&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance(sc.say);if(voice)u.voice=voice;u.lang='de-DE';u.rate=.98;let ended=false;u.onend=()=>{if(!ended){ended=true;next()}};speechSynthesis.speak(u);vpS.t=setTimeout(()=>{if(!ended){ended=true;next()}},vpDur(sc)*1000+4000)}
+  if(vpS.snd&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance(sc.say);if(voice)u.voice=voice;u.lang='de-DE';u.rate=.98;let ended=false;u.onend=()=>{if(!ended){ended=true;next()}};sayU(u);vpS.t=setTimeout(()=>{if(!ended){ended=true;next()}},vpDur(sc)*1000+4000)}
   else vpS.t=setTimeout(()=>vpGo(vpS.i+1),vpDur(sc)*1000)}
 function vpEnd(){vpStopAudio();vpS.play=false;vpBtns();const v=LUMO_VIDEOS[vpS.k];[...$('vpSeg').children].forEach(b=>b.className='done');
   $('vpStage').innerHTML='<div class="vpend"><b>Video fertig!</b><span>Willst du testen, ob du es verstanden hast?</span><div><button type="button" class="btn main" id="vpAsk">Lumo, frag mich ab</button><button type="button" class="btn soft" id="vpAgain">Nochmal ansehen</button></div></div>';$('vpCap').textContent=v.title;
@@ -2633,7 +2643,7 @@ async function vaAsk(t){vaState('think','Lumo denkt nach …');let a='';
   if(!va.on)return;const clean=stripCode(String(a||'')).replace(/\[\[[^\]]+\]\]/g,'').replace(/^\s*[-•]\s+/gm,'').trim();$('vaLumo').textContent=clean;
   vaState('speak','Lumo spricht …');stopSpeak();
   if(!('speechSynthesis' in window)||!clean){vaListen();return}
-  const u=new SpeechSynthesisUtterance(clean);u.lang='de-DE';if(voice)u.voice=voice;u.rate=1.03;let done=false;const next=()=>{if(done)return;done=true;if(va.on)setTimeout(vaListen,300)};u.onend=next;u.onerror=next;speechSynthesis.speak(u);
+  const u=new SpeechSynthesisUtterance(clean);u.lang='de-DE';if(voice)u.voice=voice;u.rate=1.03;let done=false;const next=()=>{if(done)return;done=true;if(va.on)setTimeout(vaListen,300)};u.onend=next;u.onerror=next;sayU(u);
   setTimeout(next,Math.max(6000,clean.length*95))}
 function vaOpen(){if(split)setSplit(false);va.on=true;va.paused=false;$('va').hidden=false;$('vaLumo').textContent='Hallo! Was möchtest du lernen?';$('vaMute').textContent='Pause';vaListen()}
 function vaClose(){va.on=false;try{va.rec&&va.rec.abort()}catch(e){}stopSpeak();$('va').hidden=true}
