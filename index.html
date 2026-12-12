@@ -889,7 +889,6 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
                 <button class="ditem" id="goBoard"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/whiteboard.png" alt="" width="22" height="22">Whiteboard</button>
                 <button class="ditem" id="goFocus"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/stopwatch.png" alt="" width="22" height="22">Lerntracker</button>
                 <button class="ditem" id="goVideos"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/video-playlist.png" alt="" width="22" height="22">Lernvideos</button>
-                <button class="ditem" id="goMore"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/sparkling.png" alt="" width="22" height="22">Weitere Optionen</button>
               </nav>
               <div class="dsep"></div>
               <div class="chead"><span>Chats</span><button class="newc" id="newChat"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/plus-math.png" alt="" width="20" height="20">Neu</button></div>
@@ -1520,10 +1519,10 @@ $('openDrawer').addEventListener('click',()=>drawer(true));
 $('closeDrawer').addEventListener('click',()=>drawer(false));
 $('scrim').addEventListener('click',()=>drawer(false));
 function panel(id,title){if(split&&id!=='pChat'&&id!=='pBoard')setSplit(false);for(const p of['pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans','pProg','pFocus','pPlus','pVideos'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
-  $('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goMore').setAttribute('aria-current',['pMore','pTest','pCards','pPlans','pProg','pPlus'].includes(id));$('goVideos').setAttribute('aria-current',id==='pVideos');$('goFocus').setAttribute('aria-current',id==='pFocus');
+  $('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goVideos').setAttribute('aria-current',id==='pVideos');$('goFocus').setAttribute('aria-current',id==='pFocus');
   if(id==='pBoard')setTimeout(fitBoard,30);renderList();drawer(false)}
 $('goBoard').addEventListener('click',()=>{panel('pBoards','Whiteboards');listBoards()});
-$('goMore').addEventListener('click',openHub);
+
 $('newChat').addEventListener('click',()=>{chat=null;renderMsgs();panel('pChat','Neuer Chat');$('ask').focus()});
 function renderList(){
   const L=$('chatList');L.textContent='';
