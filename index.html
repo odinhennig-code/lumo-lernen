@@ -911,6 +911,96 @@ body.solo .vp,body.solo .sk{padding-top:calc(14px + env(safe-area-inset-top));pa
 .app.wide.bmode .drawer{position:absolute;transform:translateX(-102%);box-shadow:none;width:min(300px,84%)}
 .app.wide.bmode .drawer.open{transform:none;box-shadow:8px 0 30px rgba(14,30,74,.15)}
 .app.wide.bmode #openDrawer{display:flex}.app.wide.bmode #closeDrawer{display:flex}.app.wide.bmode .scrim{display:block}
+/* ================= Tablet & Computer: eigenes Design wie eine echte Lernseite ================= */
+.app.wide .drawer .dnav .ditem svg{width:22px;height:22px;flex:none}
+/* --- Tablet: schmale Leiste mit Symbolen --- */
+.app.tab .drawer{width:96px;padding:14px 8px;gap:2px;align-items:stretch;background:#F6F8FC;border-right:1px solid #E6ECF5;overflow:visible;z-index:9}
+.app.tab .dhead{justify-content:center;padding:2px 0 12px}
+.app.tab .dhead .logo .word{font-size:0}.app.tab .dhead .logo .word .o{display:inline-block;width:30px;height:30px;border-width:7px}
+.app.tab .dnav{display:flex;flex-direction:column;gap:4px}
+.app.tab .ditem{flex-direction:column;justify-content:center;gap:4px;height:64px;padding:0 2px;font-size:11.5px;font-weight:800;text-align:center;border-radius:16px;color:#5A6B92;line-height:1.1}
+.app.tab .ditem img,.app.tab .ditem svg{width:24px!important;height:24px!important}
+.app.tab .ditem[aria-current=true]{background:#fff;color:var(--navy);box-shadow:0 0 0 1px #E3EAF5,0 6px 16px -10px rgba(14,30,74,.35)}
+.app.tab .ditem[aria-current=true] img{filter:none}
+.app.tab .dsep{display:none}
+.app.tab .chead,.app.tab .clist{display:none}
+.app.tab .drawer.fly .chead,.app.tab .drawer.fly .clist{display:flex;position:absolute;left:96px;width:300px;background:#fff;box-shadow:12px 0 32px -16px rgba(14,30,74,.35);animation:fadeIn .2s both}
+.app.tab .drawer.fly .chead{top:0;height:60px;padding:0 14px;align-items:center;justify-content:space-between;border-bottom:1px solid #EEF2F8;z-index:2}
+.app.tab .drawer.fly .clist{top:60px;bottom:0;flex-direction:column;overflow:auto;padding:8px}
+.app.tab .dplus{margin-top:auto;width:56px;height:56px;padding:0;align-self:center;justify-content:center;border-radius:18px}
+.app.tab .dplus>span:last-child{display:none}.app.tab .dplus .pc{width:36px;height:36px}
+.app.tab .ucard{width:56px;height:56px;padding:0;align-self:center;justify-content:center;border-radius:50%;background:transparent;box-shadow:none}
+.app.tab .ucard .ut,.app.tab .ucard>img{display:none}.app.tab .ucard .uav{width:44px;height:44px;font-size:19px}
+.app.tab .dfoot{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
+.app.tab .dfoot .ditem{height:52px;font-size:10.5px}
+/* --- Computer: breite Seitenleiste mit Text --- */
+.app.desk .drawer{width:264px;padding:18px 14px;background:#F7F9FD;border-right:1px solid #E6ECF5}
+.app.desk .ditem{height:42px;font-size:14.5px;color:#4A5B82}
+.app.desk .ditem[aria-current=true]{background:#fff;color:var(--navy);box-shadow:0 0 0 1px #E3EAF5}
+/* --- Kopfzeile auf großen Geräten --- */
+.app.wide .top{height:64px;padding:0 24px}
+.app.wide .ttl{font-size:18px;text-align:left;flex:1}
+/* --- Startseite --- */
+#pHome{overflow:auto;background:radial-gradient(900px 420px at 85% -60px,#E7EEFF 0,transparent 70%),#FBFCFE}
+.home{max-width:1200px;margin:0 auto;padding:26px 32px 56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-content:start}
+.hhero{grid-column:span 8;position:relative;overflow:hidden;border-radius:28px;padding:30px 30px 24px;color:#fff;background:radial-gradient(110% 120% at 100% 0,#3D7BF7 0,#1B3A9A 45%,#0E1E4A 100%);box-shadow:0 26px 50px -30px rgba(14,30,74,.8);animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both}
+.hhero::before{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:36px solid rgba(255,194,61,.9);opacity:.9;animation:floaty 6s ease-in-out infinite}
+.hhero::after{content:'';position:absolute;right:120px;bottom:-90px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hhero>*{position:relative;z-index:1}
+.hhero .hgr{font-weight:800;color:#B9CBF5;font-size:15px}
+.hhero h1{margin:4px 0 18px;font:900 34px/1.15 'Nunito',sans-serif;letter-spacing:-.02em;max-width:460px}
+.hask{display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;padding:6px 6px 6px 18px;max-width:620px;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.hask input{flex:1;min-width:0;border:0;outline:0;background:none;font:700 16px 'Nunito',sans-serif;color:var(--navy);height:44px}
+.hask button{width:46px;height:46px;border:0;border-radius:14px;background:linear-gradient(135deg,#FFC23D,#F29E0C);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.hask button svg{width:22px;height:22px}
+.hsug{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hsug button{border:0;border-radius:999px;padding:8px 14px;font:800 13px 'Nunito',sans-serif;color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);cursor:pointer;transition:background .15s}
+.hsug button:hover{background:rgba(255,255,255,.22)}
+.hstats{grid-column:span 4;display:flex;flex-direction:column;gap:12px}
+.hst{flex:1;display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 0 0 1px #E6EDF7,0 12px 28px -22px rgba(14,30,74,.4);animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both;border:0;text-align:left;font-family:'Nunito',sans-serif;color:var(--navy);cursor:pointer}
+.hst:nth-child(2){animation-delay:.06s}.hst:nth-child(3){animation-delay:.12s}
+.hst .hi2{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.hst .hi2 svg{width:26px;height:26px}
+.hst b{display:block;font:900 22px 'Nunito',sans-serif;line-height:1.1}.hst small{display:block;color:#6A7BA6;font-weight:700;font-size:13px}
+.hst .hbar{height:7px;border-radius:7px;background:#EEF2F8;margin-top:7px;overflow:hidden}.hst .hbar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#3D7BF7,#7AA7FF);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.hst .hgrow{flex:1;min-width:0}
+.hsec{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:.1s}
+.hsh{display:flex;align-items:baseline;justify-content:space-between}
+.hsh h2{margin:0;font:900 20px 'Nunito',sans-serif;letter-spacing:-.01em}
+.hsh button{border:0;background:none;font:800 14px 'Nunito',sans-serif;color:var(--blue);cursor:pointer}
+.hcont{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.hcc{display:flex;flex-direction:column;gap:10px;border:0;background:#fff;border-radius:20px;padding:16px;text-align:left;font-family:'Nunito',sans-serif;color:var(--navy);cursor:pointer;box-shadow:0 0 0 1px #E6EDF7;transition:transform .16s,box-shadow .2s}
+.hcc:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #DCE6F5,0 16px 30px -20px rgba(14,30,74,.4)}
+.hcc .hci{width:38px;height:38px;border-radius:12px;background:#EEF3FF;display:flex;align-items:center;justify-content:center}.hcc .hci svg{width:20px;height:20px}
+.hcc b{font-size:15px;font-weight:900;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hcc small{color:#8A99BC;font-weight:700;font-size:12.5px}
+.hcc.new{background:#F4F7FD;box-shadow:inset 0 0 0 1.5px #DCE5F4;border:0;align-items:flex-start}
+.hsubj{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.hsb{position:relative;overflow:hidden;height:108px;border:0;border-radius:22px;padding:14px;color:#fff;text-align:left;font:900 17px 'Nunito',sans-serif;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .16s}
+.hsb:hover{transform:translateY(-3px) rotate(-.5deg)}
+.hsb svg{width:30px;height:30px}
+.hsb::after{content:'';position:absolute;right:-22px;bottom:-22px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.16)}
+.hvid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,280px);gap:14px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.hvid .vcard{width:100%;margin:0}
+.htools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.htl{display:flex;flex-direction:column;align-items:flex-start;gap:12px;border:0;border-radius:22px;padding:18px;background:#fff;box-shadow:0 0 0 1px #E6EDF7;text-align:left;font-family:'Nunito',sans-serif;color:var(--navy);cursor:pointer;transition:transform .16s,box-shadow .2s}
+.htl:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #DCE6F5,0 16px 30px -20px rgba(14,30,74,.4)}
+.htl .hti{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center}.htl .hti svg{width:24px;height:24px}
+.htl b{font-size:16px;font-weight:900}.htl small{color:#6A7BA6;font-weight:700;font-size:13px;margin-top:-8px}
+.hplusb{grid-column:1/-1;display:flex;align-items:center;gap:18px;border:0;border-radius:24px;padding:20px 24px;color:#fff;text-align:left;cursor:pointer;font-family:'Nunito',sans-serif;background:linear-gradient(120deg,#17255C,#3B2A8C 55%,#6C3BD1);position:relative;overflow:hidden;box-shadow:0 22px 40px -26px rgba(59,42,140,.9)}
+.hplusb::after{content:'';position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);animation:shine 4s ease-in-out infinite}
+.hplusb .pc{width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,#FFD66B,#E08A00);display:flex;align-items:center;justify-content:center;flex:none}
+.hplusb .pc img{width:30px;height:30px}
+.hplusb b{display:block;font-size:19px;font-weight:900}.hplusb small{display:block;color:#CFC8F5;font-weight:700;font-size:14px}
+.hplusb em{margin-left:auto;font-style:normal;background:#fff;color:#3B2A8C;font-weight:900;border-radius:999px;padding:10px 18px;flex:none}
+.isplus .hplusb{display:none}
+.app.onhome .splitb{display:none!important}
+.hhero::before{opacity:.75}
+/* Tablet hochkant und kleiner: einspaltig */
+.app.mid .home{padding:22px 22px 44px;gap:16px}.app.mid .hhero{grid-column:1/-1}.app.mid .hstats{grid-column:1/-1;flex-direction:row}.app.mid .hst{padding:14px}.app.mid .htools{grid-template-columns:repeat(2,minmax(0,1fr))}.app.mid .hhero h1{font-size:30px}
+.app:not(.wide) #pHome .home{padding:16px;gap:14px}
+.app:not(.wide) #goHome,.app:not(.wide) #goChat{display:none}
+.app.tab .ditem .lt{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Rechtliches */
 .legal{position:absolute;inset:0;z-index:45;background:#fff;display:flex;flex-direction:column;animation:fadeUp .3s both}
 .legal[hidden]{display:none}
@@ -1045,9 +1135,12 @@ body.solo .legal .lgh{padding-top:calc(10px + env(safe-area-inset-top))}
             <aside class="drawer" id="drawer" aria-label="Menü">
               <div class="dhead"><div class="logo mini" aria-label="Lumo"><div class="word">lum<span class="o"></span></div></div><button class="ib" id="closeDrawer" aria-label="Menü schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
               <nav class="dnav">
-                <button class="ditem" id="goBoard"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/whiteboard.png" alt="" width="22" height="22">Whiteboard</button>
-                <button class="ditem" id="goFocus"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/stopwatch.png" alt="" width="22" height="22">Lerntracker</button>
-                <button class="ditem" id="goVideos"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/video-playlist.png" alt="" width="22" height="22">Lernvideos</button>
+                <button class="ditem" id="goHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Start</button>
+                <button class="ditem" id="goChat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>Chat</button>
+                <button class="ditem" id="goBoard"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/whiteboard.png" alt="" width="22" height="22"><span class="lt">Whiteboard</span></button>
+                <button class="ditem" id="goFocus"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/stopwatch.png" alt="" width="22" height="22"><span class="lt">Lerntracker</span></button>
+                <button class="ditem" id="goCards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><span class="lt">Karteikarten</span></button>
+                <button class="ditem" id="goVideos"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/video-playlist.png" alt="" width="22" height="22"><span class="lt">Lernvideos</span></button>
               </nav>
               <div class="dsep"></div>
               <div class="chead"><span>Chats</span><button class="newc" id="newChat"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/plus-math.png" alt="" width="20" height="20">Neu</button></div>
@@ -1064,6 +1157,7 @@ body.solo .legal .lgh{padding-top:calc(10px + env(safe-area-inset-top))}
               <header class="top"><button class="ib" id="openDrawer" aria-label="Menü öffnen"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/menu.png" alt="" width="22" height="22"></button><div class="ttl" id="paneTitle">Chat</div><button class="streak" id="streakBtn" type="button" aria-label="Streak und Level"><img class="i8 fl" src="https://img.icons8.com/fluency-systems-regular/96/fire-element.png" alt="" width="18" height="18"><b id="stNum">0</b></button><button class="splitb" id="splitBtn" type="button" aria-pressed="false" title="Tafel daneben"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/whiteboard.png" alt="" width="18" height="18"><span>Tafel daneben</span></button><span class="ib-sp" id="ibSp"></span><button class="ib trb" id="trBtn" hidden aria-label="Transkript zeigen" title="Transkript zeigen"><img src="https://img.icons8.com/fluency-systems-regular/96/document.png" alt="" width="22" height="22"></button></header>
               <div class="xpt" id="xpt" aria-live="polite"></div>
               <div class="trbox" id="trBox" hidden><div class="trcard"><div class="trhead"><b>Transkript</b><span class="trsp"></span><button class="btn main" id="trCopy" type="button">Kopieren</button><button class="tb" id="trClose" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><p class="trhint">Nur für dich als Admin. Kopieren und Claude schicken, dann kann Claude Lumo verbessern.</p><textarea id="trText" readonly></textarea></div></div>
+              <div class="panel" id="pHome"><div class="home" id="homeIn"></div></div>
               <div class="panel on" id="pChat">
                 <div class="msgs" id="msgs"></div>
                 <div class="crban" id="crBan" hidden><span id="crBanT"></span><button type="button" id="crBanB">Plus ansehen</button></div>
@@ -1345,7 +1439,7 @@ const preview=new URLSearchParams(location.search).has('vorschau');
 const solo=()=>!preview||standalone||window.innerWidth<700;
 function size(){
   const W=app.clientWidth,H=app.clientHeight;
-  app.classList.toggle('wide',W>=900);
+  app.classList.toggle('wide',W>=740);app.classList.toggle('tab',W>=740&&W<1280);app.classList.toggle('desk',W>=1280);app.classList.toggle('mid',W<1100);
   $('splashLogo').style.setProperty('--s',Math.round(Math.min(W*0.3,H*0.2,170))+'px');
   $('ringWrap').style.setProperty('--r',Math.round(Math.min(W*0.7,H*0.45,340)));
 }
@@ -1709,13 +1803,14 @@ function drawer(o){$('drawer').classList.toggle('open',o);$('scrim').classList.t
 $('openDrawer').addEventListener('click',()=>drawer(true));
 $('closeDrawer').addEventListener('click',()=>drawer(false));
 $('scrim').addEventListener('click',()=>drawer(false));
-function panel(id,title){if(split&&id!=='pChat'&&id!=='pBoard')setSplit(false);bmode(id==='pBoard');for(const p of['pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans','pProg','pFocus','pPlus','pVideos'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
-  $('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goVideos').setAttribute('aria-current',id==='pVideos');$('goFocus').setAttribute('aria-current',id==='pFocus');
+function panel(id,title){if(split&&id!=='pChat'&&id!=='pBoard')setSplit(false);bmode(id==='pBoard');$('drawer').classList.remove('fly');document.querySelector('.app').classList.toggle('onhome',id==='pHome');for(const p of['pHome','pChat','pBoard','pBoards','pMore','pTest','pCards','pPlans','pProg','pFocus','pPlus','pVideos'])$(p).classList.toggle('on',p===id);$('paneTitle').textContent=title;
+  $('goHome').setAttribute('aria-current',id==='pHome');$('goChat').setAttribute('aria-current',id==='pChat'&&!split);$('goCards').setAttribute('aria-current',id==='pCards');$('goBoard').setAttribute('aria-current',id==='pBoard'||id==='pBoards');$('goVideos').setAttribute('aria-current',id==='pVideos');$('goFocus').setAttribute('aria-current',id==='pFocus');
   if(id==='pBoard')setTimeout(fitBoard,30);renderList();drawer(false)}
 $('goBoard').addEventListener('click',()=>{panel('pBoards','Whiteboards');listBoards()});
 
 $('newChat').addEventListener('click',()=>{chat=null;renderMsgs();panel('pChat','Neuer Chat');$('ask').focus()});
 function renderList(){
+  if(typeof homeRecent==='function'&&$('pHome').classList.contains('on'))homeRecent();
   const L=$('chatList');L.textContent='';
   if(!chats.length){const e=document.createElement('div');e.className='cempty';e.textContent='Noch keine Chats';L.appendChild(e);return}
   const td=berlin(new Date()),yd=berlin(new Date(Date.now()-864e5));let grp='';
@@ -1792,7 +1887,7 @@ const LV_NEED=L=>100+(L-1)*50;
 function lvlInfo(xp){let L=1,rest=xp;while(rest>=LV_NEED(L)){rest-=LV_NEED(L);L++}return{L,rest,need:LV_NEED(L)}}
 const dayOf=ms=>berlin(new Date(ms));
 function liveStreak(){const t=dayOf(Date.now()),y=dayOf(Date.now()-864e5);return me.last===t||me.last===y?me.streak:0}
-function renderMe(){const st=liveStreak(),li=lvlInfo(me.xp),today=me.last===dayOf(Date.now());
+function renderMe(){if(typeof homeStats==='function')homeStats();const st=liveStreak(),li=lvlInfo(me.xp),today=me.last===dayOf(Date.now());
   $('stNum').textContent=st;$('streakBtn').classList.toggle('lit',today);$('streakBtn').title=today?'Heute schon gelernt!':'Lerne heute, damit deine Streak weiterläuft';
   $('uName').textContent=userName||'Du';avPaint($('uAv'));$('uLvl').textContent='Level '+li.L+' · '+st+' Tage Streak';
   $('pStreak').textContent=st;$('pBest').textContent=Math.max(me.best,st);$('pXp').textContent=me.xp;$('pLvl').textContent='Level '+li.L;$('pNext').textContent=li.rest+' / '+li.need+' XP bis Level '+(li.L+1);$('pBar').style.width=(li.rest/li.need*100)+'%';
@@ -1837,7 +1932,7 @@ function abOpen(){const k=AB[abI].k;if(k==='test')openTest(false);else if(k==='c
 $('abL').addEventListener('click',()=>abGo(Math.max(0,abI-1)));$('abR').addEventListener('click',()=>abGo(Math.min(AB.length-1,abI+1)));$('abGo').addEventListener('click',abOpen);
 function startMain(user){
   uid=user&&user.id?user.id:'gast';
-  const md=(user&&user.user_metadata)||{};userName=String(md.first_name||md.given_name||md.name||md.full_name||'').split(' ')[0];avUse(user);loadMe();$('devGroup').hidden=true;checkAdmin(uid);chat=null;renderMsgs();loadChats();panel('pChat','Chat');show('main');
+  const md=(user&&user.user_metadata)||{};userName=String(md.first_name||md.given_name||md.name||md.full_name||'').split(' ')[0];avUse(user);loadMe();$('devGroup').hidden=true;checkAdmin(uid);chat=null;renderMsgs();loadChats();if(document.querySelector('.app').classList.contains('wide'))openHome();else panel('pChat','Chat');show('main');
 }
 const ta=$('ask');
 ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px'});
@@ -2463,7 +2558,7 @@ function renderCredit(){const c=credit;if(c.credits_max==null)return;const inf=c
   $('crLeft').textContent=inf?'Unbegrenzt':c.credits_left+' von '+c.credits_max+' Credits übrig';$('crBar').style.width=(inf?100:c.credits_left/c.credits_max*100)+'%';
   $('setPlus').hidden=c.plus||c.admin;$('optMyPlus').checked=!!c.plus;
   const out=!inf&&c.credits_left<=0;$('ask').placeholder=out?'Keine Credits mehr. Neue gibt es um 0 Uhr.':'Frag Lumo etwas …';$('ucard').classList.toggle('low',!inf&&c.credits_left<=5);
-  document.querySelectorAll('.lockp').forEach(x=>x.hidden=isPlus());plusAds();
+  document.querySelectorAll('.lockp').forEach(x=>x.hidden=isPlus());plusAds();if(typeof homeStats==='function')homeStats();
 }
 async function loadCredit(){if(!sb)return;try{const{data}=await sb.functions.invoke('chat',{body:{status:true}});setCredit(data)}catch(e){}}
 function openPlus(){if(!$('main').classList.contains('on'))show('main');panel('pPlus','Lumo Plus')}
@@ -2693,6 +2788,82 @@ window.addEventListener('appinstalled',()=>{instEv=null;$('installRow').hidden=t
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone){$('installRow').hidden=false;$('installSub').textContent='Im Safari: Teilen-Knopf, dann „Zum Home-Bildschirm“'}
 $('installRow').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$('installRow').hidden=true});
 $('restart').addEventListener('click',splash);
+/* ================= Startseite für Tablet und Computer ================= */
+const HI={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>',
+  cards:'<rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>',test:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/>',
+  plan:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+  send:'<path d="M5 12h14M13 6l6 6-6 6"/>',flame:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/>',
+  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  math:'<path d="M5 7h6M8 4v6M14 7h5M5 17h6M14.5 14.5l4 4M18.5 14.5l-4 4"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',leaf:'<path d="M5 20c0-9 6-15 15-15 0 9-5 15-14 15"/><path d="M5 20 14 11"/>',
+  flask:'<path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7 15h10"/>',atom:'<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',map:'<path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',chip:'<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+  board:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+const svgI=(n,w)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(HI[n]||HI.book)+'</svg>';
+const SUBJ={Mathe:['#4C86FF','#1E4FC7','math'],Deutsch:['#FF8F5E','#E0480F','book'],Englisch:['#9273FF','#5B34E0','globe'],Biologie:['#2CC9A9','#0F8A72','leaf'],
+  Physik:['#FFB52E','#E07A00','atom'],Chemie:['#FF6B97','#C2185B','flask'],Geschichte:['#C08A5A','#7A4F27','clock'],Erdkunde:['#3BB8E8','#0E7FB0','map'],Französisch:['#5C7CFA','#3049C9','globe'],
+  Latein:['#8C7AE6','#5A45B8','book'],Spanisch:['#FF7A59','#D64524','globe'],Sachunterricht:['#2CC9A9','#0F8A72','leaf'],Musik:['#F06595','#B8326A','music'],Informatik:['#20C997','#0C8A66','chip']};
+const SUGG=['Erklär mir Brüche','Frag mich Englisch-Vokabeln ab','Wie funktioniert Fotosynthese?','Hilf mir bei einem Aufsatz','Was ist der Satz des Pythagoras?'];
+let homeProf=null,homeProfLoaded=false;
+function hEl(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function hAgo(at){const d=berlin(new Date(at||Date.now())),td=berlin(new Date()),yd=berlin(new Date(Date.now()-864e5));return d===td?'Heute':d===yd?'Gestern':new Date(at).toLocaleDateString('de-DE',{day:'numeric',month:'short',timeZone:'Europe/Berlin'})}
+function homeAsk(t){t=String(t||'').trim();if(!t)return;chat=null;renderMsgs();panel('pChat','Neuer Chat');sendChat(t)}
+function homeStart(f){chat=null;renderMsgs();panel('pChat','Neuer Chat');ta.value='Ich möchte '+f+' üben: ';ta.dispatchEvent(new Event('input'));ta.focus()}
+function homeStats(){const S=$('hStats');if(!S)return;const st=liveStreak(),li=lvlInfo(me.xp||0),c=credit||{};
+  const cl=c.credits_max>=9999?'∞':(c.credits_left!=null?c.credits_left:'–');
+  S.querySelector('[data-k=st] b').textContent=st+(st===1?' Tag':' Tage');
+  S.querySelector('[data-k=lv] b').textContent='Level '+li.L;S.querySelector('[data-k=lv] .hbar i').style.width=Math.round(li.rest/li.need*100)+'%';
+  S.querySelector('[data-k=lv] small').textContent=li.rest+' / '+li.need+' XP';
+  S.querySelector('[data-k=cr] b').textContent=cl+(c.credits_max&&c.credits_max<9999?' / '+c.credits_max:'');}
+function homeRecent(){const R=$('hRecent');if(!R)return;R.textContent='';
+  const nb=hEl('button','hcc new','<span class="hci">'+svgI('plus',2.4)+'</span><b>Neuer Chat</b><small>Frag Lumo etwas Neues</small>');nb.type='button';nb.addEventListener('click',()=>{chat=null;renderMsgs();panel('pChat','Neuer Chat');ta.focus()});R.appendChild(nb);
+  for(const c of chats.slice(0,5)){const b=hEl('button','hcc','<span class="hci">'+svgI('chat')+'</span>');b.type='button';const t=document.createElement('b');t.textContent=c.title;const s=document.createElement('small');s.textContent=hAgo(c.at)+' · '+Math.ceil((c.msgs||[]).length/2)+' Fragen';b.append(t,s);
+    b.addEventListener('click',()=>{chat=c;renderMsgs();panel('pChat',c.title)});R.appendChild(b)}}
+async function renderHome(){
+  const H=$('homeIn');if(!H)return;
+  if(!homeProfLoaded){homeProfLoaded=true;try{homeProf=await loadProfile()}catch(e){}}
+  const h=+new Date().toLocaleString('de-DE',{hour:'numeric',hour12:false,timeZone:'Europe/Berlin'});
+  const gr=h<11?'Guten Morgen':h<17?'Hallo':h<22?'Guten Abend':'Noch wach';
+  const fae=((homeProf&&homeProf.faecher)||[]).filter(f=>f!=='Sport'&&f!=='Kunst');const subj=(fae.length?fae:['Mathe','Deutsch','Englisch','Biologie']).slice(0,8);
+  H.textContent='';
+  /* Begrüßung + Frage */
+  const hero=hEl('section','hhero');const g=hEl('div','hgr');g.textContent=gr+(userName?', '+userName:'')+(gr==='Noch wach'?'?':'')+' 👋';
+  const h1=hEl('h1');h1.textContent='Was möchtest du heute lernen?';
+  const f=hEl('form','hask','<input id="hAskIn" type="text" autocomplete="off" placeholder="Frag Lumo etwas …" aria-label="Frage an Lumo"><button type="submit" aria-label="Fragen">'+svgI('send',2.6).replace('currentColor','#0E1E4A')+'</button>');
+  f.addEventListener('submit',e=>{e.preventDefault();homeAsk($('hAskIn').value)});
+  const sg=hEl('div','hsug');for(const t of SUGG.slice(0,4)){const b=hEl('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>homeAsk(t));sg.appendChild(b)}
+  hero.append(g,h1,f,sg);H.appendChild(hero);
+  /* Werte */
+  const S=hEl('div','hstats');S.id='hStats';
+  const st=(k,ic,bg,fg,label,extra)=>{const b=hEl('button','hst','<span class="hi2" style="background:'+bg+';color:'+fg+'">'+svgI(ic)+'</span><span class="hgrow"><b>–</b><small>'+label+'</small>'+(extra||'')+'</span>');b.type='button';b.dataset.k=k;return b};
+  const s1=st('st','flame','#FFF1E6','#F2700C','Streak'),s2=st('lv','star','#EEF3FF','#3D7BF7','XP','<span class="hbar"><i></i></span>'),s3=st('cr','bolt','#FFF7DD','#D99400','Credits heute');
+  s1.addEventListener('click',openProg);s2.addEventListener('click',openProg);s3.addEventListener('click',()=>isPlus()?openProg():openPlus());
+  S.append(s1,s2,s3);H.appendChild(S);homeStats();
+  /* Weitermachen */
+  const sec=(title,more,fn)=>{const s=hEl('section','hsec');const hh=hEl('div','hsh');const t=hEl('h2');t.textContent=title;hh.appendChild(t);if(more){const m=hEl('button');m.type='button';m.textContent=more;m.addEventListener('click',fn);hh.appendChild(m)}s.appendChild(hh);H.appendChild(s);return s};
+  const r=sec('Weitermachen');const R=hEl('div','hcont');R.id='hRecent';r.appendChild(R);homeRecent();
+  /* Fächer */
+  const fs=sec('Deine Fächer');const FG=hEl('div','hsubj');
+  for(const fa of subj){const c=SUBJ[fa]||['#6A7BA6','#3B4B73','book'];const b=hEl('button','hsb',svgI(c[2],2.2));b.type='button';b.style.background='linear-gradient(135deg,'+c[0]+','+c[1]+')';const t=hEl('span');t.textContent=fa;b.appendChild(t);b.addEventListener('click',()=>homeStart(fa));FG.appendChild(b)}
+  fs.appendChild(FG);
+  /* Videos */
+  const ks=Object.keys(LUMO_VIDEOS);let vk=ks.filter(k=>subj.includes(LUMO_VIDEOS[k].fach));if(vk.length<4)vk=ks;
+  const vs=sec('Lernvideos für dich','Alle ansehen',openVideos);const V=hEl('div','hvid');for(const k of vk.slice(0,10))V.appendChild(videoCard(k));vs.appendChild(V);
+  /* Werkzeuge */
+  const ts=sec('Lernwerkzeuge');const T=hEl('div','htools');
+  for(const[ic,bg,fg,t,sub,fn]of[['test','#EEF3FF','#3D7BF7','Testklassenarbeit','Probe für die nächste Arbeit',()=>openTest(false)],['cards','#E9FBF5','#13A07F','Karteikarten','Lernen mit Wiederholung',openCards],['plan','#F3EEFF','#7048E8','Lernpläne','Schritt für Schritt zum Ziel',openPlans],['timer','#FFF1E6','#F2700C','Lerntracker','Fokuszeit mit Musik',openFocus]]){
+    const b=hEl('button','htl','<span class="hti" style="background:'+bg+';color:'+fg+'">'+svgI(ic)+'</span><b>'+t+'</b><small>'+sub+'</small>');b.type='button';b.addEventListener('click',fn);T.appendChild(b)}
+  ts.appendChild(T);
+  /* Plus */
+  const pb=hEl('button','hplusb','<span class="pc"><img class="i8 w" src="'+I8+'crown.png" alt="" width="30" height="30"></span><span><b>Lumo Plus</b><small>150 Credits am Tag, Profi-Zeichnungen und alle Extras</small></span><em>Ansehen</em>');pb.type='button';pb.addEventListener('click',openPlus);H.appendChild(pb);
+}
+function openHome(){panel('pHome','Start');renderHome()}
+$('goHome').addEventListener('click',openHome);
+$('goChat').addEventListener('click',()=>{const d=$('drawer');if($('pChat').classList.contains('on')&&document.querySelector('.app').classList.contains('tab')){d.classList.toggle('fly');return}panel('pChat',chat?chat.title:'Neuer Chat');if(document.querySelector('.app').classList.contains('tab'))d.classList.add('fly')});
+$('goCards').addEventListener('click',openCards);
+document.addEventListener('pointerdown',e=>{const d=$('drawer');if(d.classList.contains('fly')&&!e.target.closest('.chead,.clist,#goChat'))d.classList.remove('fly')},true);
+
 /* ================= Profilbilder ================= */
 const AV_BG=[['#5B8DEF','#1E3A8A'],['#34D3B4','#0F766E'],['#FF9A62','#E0480F'],['#B794FF','#6D28D9'],['#FF7EB3','#BE185D'],['#6EC8FF','#1D6FD6'],
   ['#FFD66B','#E08A00'],['#1B1F55','#7C3AED'],['#00C9A7','#845EF7'],['#FF5F6D','#FFC371'],['#2B2F3A','#5A6275'],['#43E97B','#22B8CF']];
