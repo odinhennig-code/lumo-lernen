@@ -1433,6 +1433,7 @@ for(var b=0;b<m.addedNodes.length;b++){var n=m.addedNodes[b];if(n.nodeType!==1)c
               <div class="group" id="devGroup" hidden>
                 <div class="gt">Entwickler</div>
                 <label class="srow"><span class="si"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/crown.png" alt="" width="20" height="20"></span><span class="st">Plus für mich (Test)<small>Schaltet Plus 30 Tage für dein Konto frei</small></span><input type="checkbox" class="sw" id="optMyPlus"></label>
+                <label class="srow"><span class="si"><img class="i8" src="https://img.icons8.com/fluency-systems-regular/96/visible.png" alt="" width="20" height="20"></span><span class="st">App wie Free-Nutzer ansehen<small>Zeigt Plus-Werbung und Sperren, nur zum Anschauen</small></span><input type="checkbox" class="sw" id="optAsFree"></label>
                 <button class="srow" type="button" id="openDev"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span><span class="st">Entwicklereinstellungen<small>KI-Schlüssel, Kosten, Modell, Warnungen</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
               </div>
               <div class="group">
@@ -2629,7 +2630,8 @@ function applyBoardAnswer(a,t){
 
 /* ================= Credits, Plus, Themes ================= */
 let credit={credits_left:null,credits_max:null,plus:false,admin:false};
-const isPlus=()=>!!(credit.plus||credit.admin);
+const asFree=()=>{try{return localStorage.getItem('lumo-asfree')==='1'}catch(e){return false}};
+const isPlus=()=>!asFree()&&!!(credit.plus||credit.admin);
 function setCredit(d){if(!d||d.credits_max==null)return;credit={...credit,...d};renderCredit()}
 function renderCredit(){const c=credit;if(c.credits_max==null)return;const inf=c.credits_max>=9999;
   $('uCr').textContent=inf?'Unbegrenzte Credits':c.credits_left+' / '+c.credits_max+' Credits heute';
@@ -3005,6 +3007,7 @@ $('avSave').addEventListener('click',async()=>{
 });
 
 /* ================= Plus-Werbung ================= */
+$('optAsFree').checked=asFree();$('optAsFree').addEventListener('change',e=>{try{localStorage.setItem('lumo-asfree',e.target.checked?'1':'0')}catch(_){}plusAds();if($('pHome').classList.contains('on'))renderHome()});
 $('dPlus').addEventListener('click',openPlus);$('upgBtn').addEventListener('click',openPlus);
 $('crBanB').addEventListener('click',openPlus);
 function plusAds(){const c=credit,app=document.querySelector('.app');app.classList.toggle('isplus',isPlus());
